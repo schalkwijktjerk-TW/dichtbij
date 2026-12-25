@@ -36,8 +36,12 @@ body[data-tab=map] #loc,body[data-tab=map] #search{background:var(--bg);box-shad
 #search svg{flex:none;color:var(--mute)}
 #q{flex:1;height:100%;border:0;background:transparent;font-size:16px;outline:none}
 #clear{display:none;place-items:center;width:36px;height:36px;border-radius:50%}
-#chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:10px 12px 10px;margin:0 -12px}
-#chips::-webkit-scrollbar{display:none}
+#chips,#types{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:10px 12px 10px;margin:0 -12px}
+#types{padding-bottom:2px}
+#chips[hidden]{display:none}
+#chips::-webkit-scrollbar,#types::-webkit-scrollbar{display:none}
+.chip .dot{width:9px;height:9px;border-radius:50%;background:var(--c)}
+.chip[aria-pressed=true] .dot{box-shadow:0 0 0 2px var(--bg)}
 .chip{flex:none;display:flex;align-items:center;gap:6px;height:34px;padding:0 14px;border-radius:17px;border:1px solid var(--line);background:var(--bg);font-size:14px;font-weight:600;white-space:nowrap}
 body[data-tab=map] .chip{border-color:transparent;box-shadow:0 2px 8px rgba(0,0,0,.15)}
 .chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
@@ -67,7 +71,7 @@ body[data-tab=map] #feed{display:none}
 .row b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-weight:700;line-height:1.25}
 .row small{display:block;margin-top:2px;color:var(--mute);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .row em{font-style:normal;color:var(--mute);font-size:13px}
-.hrow{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:0 16px 10px}
+.hrow{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:16px;scrollbar-width:none;padding:0 16px 10px}
 .hrow::-webkit-scrollbar{display:none}
 .pcard{flex:none;width:148px;text-align:left;scroll-snap-align:start}
 .pt{display:grid;place-items:center;aspect-ratio:4/3;border-radius:12px;background:var(--c);color:#fff;font-size:30px;font-weight:800}
@@ -174,7 +178,8 @@ body:not([data-tab=map]) #maphint{display:none}
       <button type="button" id="clear" aria-label="Zoekopdracht wissen"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
     </form>
   </div>
-  <div id="chips" role="toolbar" aria-label="Filters"></div>
+  <div id="types" role="toolbar" aria-label="Wat wil je zien"></div>
+  <div id="chips" role="toolbar" aria-label="Wanneer en voor wie"></div>
 </header>
 
 <main id="feed" aria-live="polite"></main>
@@ -201,14 +206,6 @@ body:not([data-tab=map]) #maphint{display:none}
   </div>
 </div>
 
-<div id="filters" class="sheet" role="dialog" aria-modal="true" aria-labelledby="ftitle">
-  <div>
-    <h3 id="ftitle">Welke plekken wil je zien?</h3>
-    <p>Plekken staan onder Ontdekken bij In de buurt, en op de kaart als je inzoomt op een wijk.</p>
-    <div id="cats"></div>
-    <button class="done" type="button" id="fdone">Klaar</button>
-  </div>
-</div>
 
 <div id="toast" role="status"></div>
 
@@ -221,7 +218,7 @@ const PLACE_CATS = [
   {id:'drink',  label:'Cafés en bars',   c:'#e0a100'},
   {id:'museum', label:'Musea',           c:'#0a5cff'},
   {id:'culture',label:'Theater en film', c:'#c2187a'},
-  {id:'sight',  label:'Bezienswaardig',  c:'#00a0a0'},
+  {id:'sight',  label:'Activiteiten',    c:'#00a0a0'},
   {id:'park',   label:'Parken',          c:'#00a05a'}
 ];
 const OVERPASS = {
@@ -233,9 +230,9 @@ const OVERPASS = {
   park:   ['way["leisure"="park"]["name"]','relation["leisure"="park"]["name"]']
 };
 const ENDPOINTS = ['https://overpass-api.de/api/interpreter','https://overpass.kumi.systems/api/interpreter'];
-const RADIUS_KM = 5, PLACES_ZOOM = 13, PAGE = 40, NEAR_M = 1500;
+const RADIUS_KM = 5, PLACES_ZOOM = 13, PAGE = 40, NEAR_M = 1500, NEAR_BIG = 2500;
 const AMS = {lat: 52.3702, lon: 4.8952};
-const WHEN = [{id:'today', label:'Vandaag'}, {id:'weekend', label:'Weekend'}, {id:'2w', label:'2 weken'}, {id:'all', label:'Alles'}];
+const WHEN = [{id:'today', label:'Vandaag'}, {id:'weekend', label:'Weekend'}, {id:'2w', label:'2 weken'}, {id:'all', label:'Alle data'}];
 const AUD = [{id:'kids', label:'Kinderen'}, {id:'night', label:'Uitgaan 18+'}];
 const KIND_COLOR = {Concert:'#7b2ff7', Muziek:'#7b2ff7', Clubnacht:'#222', Nachtleven:'#222', Expositie:'#0a5cff', Voorstelling:'#c2187a',
   Theater:'#c2187a', Festival:'#e6261f', Tour:'#00a0a0', Film:'#444', Markt:'#ff7a1a', Talk:'#00805a'};
@@ -270,7 +267,12 @@ const ICON = {
 let tab = 'feed';
 let when = store.get('when', '2w'); if (!WHEN.some(w => w.id === when)) when = '2w';
 let aud = store.get('aud2', ''); if (!AUD.some(a => a.id === aud)) aud = '';
-let placeCats = new Set(store.get('pcats2', PLACE_CATS.map(c => c.id)));
+const TYPES = [{id:'all', label:'Alles', c:'#111'}, {id:'event', label:'Evenementen', c:'#e6261f'}, ...PLACE_CATS];
+let cat = store.get('cat', 'all'); if (!TYPES.some(t => t.id === cat)) cat = 'all';
+const isPlaceCat = c => PLACE_CATS.some(p => p.id === c);
+const catsFor = c => new Set(c === 'all' ? PLACE_CATS.map(p => p.id) : isPlaceCat(c) ? [c] : []);
+let placeCats = catsFor(cat);
+let nearLoading = false;
 let plShown = [];                 // plekken op de kaart
 let near = [], nearKey = '';      // plekken in de buurt voor Ontdekken
 let saved = new Set(store.get('saved', []));
@@ -348,6 +350,7 @@ function areaAround(lat, lon, r){
 const normTxt = s => String(s || '').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '');
 function filtered(){
   if (query) return query.evs;
+  if (isPlaceCat(cat)) return [];
   const r = range();
   return agenda.events.filter(e => typeof e.lat === 'number' && inRange(e, r) && (!aud || audienceOf(e) === aud));
 }
@@ -403,6 +406,7 @@ function rowCard(e, withDay = true){
 // ---------- Ontdekken ----------
 const foot = () => `<div class="foot">Evenementen: I amsterdam Uitagenda en podia${esc(agenda.stand || '')}. Plekken: OpenStreetMap. Kaart: OpenFreeMap.</div>`;
 function renderFeed(){
+  if (isPlaceCat(cat) && !query) return renderPlaceList();
   evRefs = [];
   const {list, r} = nearby();
   const short = list.filter(e => !isLong(e)), long = list.filter(isLong);
@@ -415,7 +419,7 @@ function renderFeed(){
     html += query ? '<div class="empty"><b>Niets gevonden</b>Probeer een ander woord.</div>'
       : `<div class="empty"><b>Hier is niets gevonden</b>Kies een andere periode, of kijk in Amsterdam.<br><button type="button" data-goams>Bekijk Amsterdam</button></div>`;
   }
-  let shownN = 0, cur = '', nearDone = !!query;
+  let shownN = 0, cur = '', nearDone = !!query || cat === 'event';
   const now = new Date();
   const nearRow = () => { nearDone = true; return nearHtml(); };
   for (const e of short){
@@ -432,6 +436,19 @@ function renderFeed(){
   if (long.length && shownN >= short.length){
     html += `<h2>Doorlopend</h2><ul class="rows">${long.slice(0, 80).map(e => rowCard(e)).join('')}</ul>`;
   }
+  $('feed').innerHTML = html + foot();
+}
+function renderPlaceList(){
+  const t = TYPES.find(x => x.id === cat);
+  const list = near.filter(p => p.cat === cat);
+  const here = where ? (where.type === 'me' ? 'rond jou' : 'in ' + where.name) : '';
+  let html = `<div class="intro"><h1>${esc(t.label)} ${esc(here)}</h1><p>${nearLoading ? 'Laden...' : `${list.length} plekken binnen ${(NEAR_BIG / 1000).toString().replace('.', ',')} km`}</p></div>`;
+  if (!where) html += '<div class="empty"><b>Kies een plek</b>Tik bovenaan op de locatie.</div>';
+  else if (!list.length && !nearLoading) html += '<div class="empty"><b>Niets gevonden</b>Hier staan geen plekken van deze soort in OpenStreetMap.</div>';
+  html += `<ul class="rows" style="margin-top:8px">${list.map(p => `<li><button class="row" data-place="${esc(p.id)}">
+    <span class="th" style="--c:${catColor[p.cat]}">${esc((p.name || '?').charAt(0).toUpperCase())}</span>
+    <span><b>${esc(p.name)}</b><small>${esc([p.type, p.cuisine].filter(Boolean).join(' · '))}</small>${p.hours ? `<small>${esc(p.hours)}</small>` : ''}</span>
+    <em>${fmtDist(km(p, origin()))}</em></button></li>`).join('')}</ul>`;
   $('feed').innerHTML = html + foot();
 }
 function nearHtml(){
@@ -705,25 +722,27 @@ function drawChips(){
   $('chips').innerHTML =
     WHEN.map(w => `<button class="chip" data-when="${w.id}" aria-pressed="${w.id === when}">${w.label}</button>`).join('') +
     '<span class="chip sep"></span>' +
-    AUD.map(a => `<button class="chip" data-aud="${a.id}" aria-pressed="${a.id === aud}">${a.label}</button>`).join('') +
-    `<button class="chip" id="more" aria-pressed="false">${ICON.filter} Plekken</button>`;
+    AUD.map(a => `<button class="chip" data-aud="${a.id}" aria-pressed="${a.id === aud}">${a.label}</button>`).join('');
+  $('chips').hidden = isPlaceCat(cat);
+  $('types').innerHTML = TYPES.map(t => `<button class="chip" data-type="${t.id}" aria-pressed="${t.id === cat}">${t.id === 'all' ? '' : `<i class="dot" style="--c:${t.c}"></i>`}${t.label}</button>`).join('');
 }
+$('types').addEventListener('click', e => {
+  const b = e.target.closest('[data-type]'); if (!b) return;
+  cat = b.dataset.type; store.set('cat', cat);
+  placeCats = catsFor(cat); nearKey = ''; placesKey = ''; near = [];
+  query = null; $('q').value = ''; $('clear').style.display = 'none';
+  feedLimit = PAGE; markSelected(null); drawChips();
+  $('feed').scrollTop = 0;
+  render(); loadPlaces();
+  if (tab === 'map') renderCarousel(true);
+});
 $('chips').addEventListener('click', e => {
   const b = e.target.closest('.chip'); if (!b || b.classList.contains('sep')) return;
-  if (b.id === 'more'){ $('filters').classList.add('open'); return; }
   if (b.dataset.when){ when = b.dataset.when; store.set('when', when); }
   if (b.dataset.aud){ aud = aud === b.dataset.aud ? '' : b.dataset.aud; store.set('aud2', aud); }
   drawChips(); feedLimit = PAGE; markSelected(null); render();
 });
 drawChips();
-$('cats').innerHTML = PLACE_CATS.map(c => `<label style="--c:${c.c}"><input type="checkbox" id="cat-${c.id}" data-cat="${c.id}" ${placeCats.has(c.id) ? 'checked' : ''}><i></i>${c.label}</label>`).join('');
-$('cats').addEventListener('change', e => {
-  const id = e.target.dataset.cat; if (!id) return;
-  e.target.checked ? placeCats.add(id) : placeCats.delete(id);
-  store.set('pcats2', [...placeCats]);
-  placesKey = ''; nearKey = ''; updateMap(); loadPlaces(); loadNear();
-});
-$('fdone').addEventListener('click', () => { $('filters').classList.remove('open'); if (!isWide() && tab !== 'map' && placeCats.size) setTab('map'); });
 document.querySelectorAll('.sheet').forEach(s => s.addEventListener('click', e => { if (e.target === s) s.classList.remove('open'); }));
 addEventListener('keydown', e => { if (e.key === 'Escape'){ document.querySelectorAll('.sheet.open').forEach(s => s.classList.remove('open')); closeDetail(); } });
 new ResizeObserver(() => document.documentElement.style.setProperty('--top', $('top').offsetHeight + 'px')).observe($('top'));
@@ -835,13 +854,19 @@ async function loadPlaces(){
   updateMap();
   if (!selected) renderCarousel(false);
 }
+const DAYS_NL = {Mo:'ma', Tu:'di', We:'wo', Th:'do', Fr:'vr', Sa:'za', Su:'zo', PH:'feestdagen'};
+function hoursNl(h){
+  if (!h) return '';
+  if (h.trim() === '24/7') return 'Dag en nacht open';
+  return h.replace(/\b(Mo|Tu|We|Th|Fr|Sa|Su|PH)\b/g, d => DAYS_NL[d]).replace(/\boff\b/g, 'dicht').replace(/;\s*/g, '; ');
+}
 function parsePlaces(data){
   return data.elements.map(el => {
     const t = el.tags || {}, lat = el.lat ?? el.center?.lat, lon = el.lon ?? el.center?.lon;
     if (lat == null) return null;
     const kind = t.amenity || t.tourism || t.historic || t.leisure;
     return {id: el.type[0] + el.id, cat: classify(t), lat, lon, name: t.name, type: TYPE_NL[kind] || kind,
-      cuisine: t.cuisine?.split(';').slice(0, 2).join(', ').replace(/_/g, ' '), hours: t.opening_hours,
+      cuisine: t.cuisine?.split(';').slice(0, 2).join(', ').replace(/_/g, ' '), hours: hoursNl(t.opening_hours),
       web: t.website || t['contact:website'],
       addr: [t['addr:street'] && `${t['addr:street']} ${t['addr:housenumber'] || ''}`.trim(), t['addr:city']].filter(Boolean).join(', ')};
   }).filter(Boolean);
@@ -849,20 +874,24 @@ function parsePlaces(data){
 // Plekken op loopafstand voor Ontdekken: de dichtstbijzijnde, afwisselend per soort.
 async function loadNear(){
   if (!where) return;
-  const cats = [...placeCats].filter(c => OVERPASS[c] && c !== 'park').sort();
+  const single = isPlaceCat(cat);
+  const cats = [...placeCats].filter(c => OVERPASS[c] && (single || c !== 'park')).sort();
   const key = cats.join() + '|' + where.lat.toFixed(3) + ',' + where.lon.toFixed(3);
   if (key === nearKey) return;
   nearKey = key;
-  if (!cats.length){ near = []; if (tab === 'feed') keepScroll(renderFeed); return; }
+  if (!cats.length){ near = []; updateMap(); if (tab === 'feed') keepScroll(renderFeed); return; }
+  const radius = single ? NEAR_BIG : NEAR_M, max = single ? 80 : 24;
+  nearLoading = true; if (tab === 'feed' && single) renderFeed();
   let data;
-  try { data = await overpass(`[out:json][timeout:20];(${cats.flatMap(c => OVERPASS[c]).map(s => s + `(around:${NEAR_M},${where.lat.toFixed(5)},${where.lon.toFixed(5)});`).join('')});out center tags 300;`); }
-  catch { return; }
+  try { data = await overpass(`[out:json][timeout:20];(${cats.flatMap(c => OVERPASS[c]).map(s => s + `(around:${radius},${where.lat.toFixed(5)},${where.lon.toFixed(5)});`).join('')});out center tags 400;`); }
+  catch { nearLoading = false; if (key === nearKey){ nearKey = ''; if (tab === 'feed') renderFeed(); toast('Plekken laden lukte niet, probeer het zo opnieuw.'); } return; }
+  nearLoading = false;
   if (key !== nearKey) return;
   const by = {};
   for (const p of parsePlaces(data).sort((a, b) => km(a, where) - km(b, where))) (by[p.cat] ||= []).push(p);
   near = [];
   const order = PLACE_CATS.map(c => c.id).filter(c => cats.includes(c));
-  for (let i = 0; near.length < 24 && Object.values(by).some(l => l[i]); i++) for (const c of order) if (by[c]?.[i] && near.length < 24) near.push(by[c][i]);
+  for (let i = 0; near.length < max && Object.values(by).some(l => l[i]); i++) for (const c of order) if (by[c]?.[i] && near.length < max) near.push(by[c][i]);
   updateMap();
   if (tab === 'feed') keepScroll(renderFeed);
 }

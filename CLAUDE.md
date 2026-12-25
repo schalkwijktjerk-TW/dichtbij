@@ -18,6 +18,7 @@ Uitgangspunten:
   - Opent direct op de laatst bekende locatie (localStorage), vraagt meteen de echte locatie en toont 5 km rondom.
   - Evenementen komen uit `events.json`, gegroepeerd per locatie. Filter: vandaag, dit weekend, 2 weken (standaard), alles. Doorlopende items (meer dan 2 dagen) staan onderaan de lijst onder "Doorlopend".
   - Plekken (restaurants, cafés, musea, theater, bezienswaardigheden, parken) komen live uit OpenStreetMap via Overpass. Standaard staan alle soorten aan. Ontdekken toont na de eerste dag een rij "In de buurt" (dichtstbijzijnde binnen 1,5 km, afwisselend per soort); die staan ook direct als kleine stippen op de kaart. Vanaf zoomniveau 13 laadt de kaart alle plekken in beeld, met namen vanaf zoom 15,5. Plekken hebben een eigen kaartlaag onder de evenementen.
+  - Filterrij "Wat": Alles, Evenementen, Restaurants, Cafés en bars, Musea, Activiteiten, Theater en film, Parken. Bij een plek-soort toont Ontdekken een lijst van die plekken binnen 2,5 km en de kaart alleen die plekken; de chips voor periode en doelgroep verdwijnen dan.
   - Zoekveld zoekt eerst in de evenementen (titel, locatie, soort), anders een plaats via Nominatim.
   - Knoppen "Mijn buurt" en "Amsterdam". Zijn er rond de locatie te weinig evenementen, dan zoomt de app verder uit tot de dichtstbijzijnde (max 30 km).
   - Filter "Voor wie" (Iedereen, Kinderen en gezin, Uitgaan 18+) wordt afgeleid uit titel, soort en link in `audienceOf()`: de bronnen hebben geen leeftijdsveld.
