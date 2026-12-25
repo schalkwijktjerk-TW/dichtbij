@@ -8,7 +8,6 @@ Live: https://schalkwijktjerk-tw.github.io/dichtbij/
 
 - **Evenementen:** de I amsterdam Uitagenda plus agenda's van podia, elke nacht opgehaald door `crawler/crawl.py` en opgeslagen in `events.json`. Dubbele evenementen worden samengevoegd.
 - **Plekken:** OpenStreetMap via de Overpass API (geen beoordelingen).
-- **Extra evenementen (optioneel):** Ticketmaster Discovery API, met je eigen gratis key die je in de app plakt.
 - **Kaart:** OpenFreeMap met MapLibre GL JS.
 
 ## Hoe het werkt

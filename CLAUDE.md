@@ -17,7 +17,10 @@ Uitgangspunten:
   - Opent direct op de laatst bekende locatie (localStorage), vraagt meteen de echte locatie en toont 5 km rondom.
   - Evenementen komen uit `events.json`, gegroepeerd per locatie. Filter: vandaag, dit weekend, 2 weken (standaard), alles. Doorlopende items (meer dan 2 dagen) staan onderaan de lijst onder "Doorlopend".
   - Plekken (restaurants enzovoort) komen live uit OpenStreetMap via Overpass, pas vanaf zoomniveau 14.
-  - Ticketmaster is optioneel: de gebruiker plakt een eigen gratis key in de app.
+  - Zoekveld zoekt eerst in de evenementen (titel, locatie, soort), anders een plaats via Nominatim.
+  - Knoppen "Mijn buurt" en "Amsterdam". Zijn er rond de locatie te weinig evenementen, dan zoomt de app verder uit tot de dichtstbijzijnde (max 30 km).
+  - Filter "Voor wie" (Iedereen, Kinderen en gezin, Uitgaan 18+) wordt afgeleid uit titel, soort en link in `audienceOf()`: de bronnen hebben geen leeftijdsveld.
+  - Ticketmaster is bewust uit de app gehaald.
 - `crawler/crawl.py`: haalt evenementen op en schrijft `events.json`. Alleen Python-standaardbibliotheek.
   - Bronnen staan in `crawler/venues.json`. Per bron een `s_<parser>` functie.
   - Hoofdbron: I amsterdam Uitagenda (ongeveer 4.300 items, robots.txt staat `?page=` toe). Detailpagina's hebben schema.org Event met coördinaten. Tijden staan als `+00:00` maar zijn Amsterdamse kloktijd; `wall()` corrigeert dat.
