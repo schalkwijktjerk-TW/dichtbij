@@ -67,6 +67,12 @@ body[data-tab=map] #feed{display:none}
 .row b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-weight:700;line-height:1.25}
 .row small{display:block;margin-top:2px;color:var(--mute);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .row em{font-style:normal;color:var(--mute);font-size:13px}
+.hrow{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:0 16px 10px}
+.hrow::-webkit-scrollbar{display:none}
+.pcard{flex:none;width:148px;text-align:left;scroll-snap-align:start}
+.pt{display:grid;place-items:center;aspect-ratio:4/3;border-radius:12px;background:var(--c);color:#fff;font-size:30px;font-weight:800}
+.pcard b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:6px;font-size:15px;line-height:1.25}
+.pcard small{display:block;color:var(--mute);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .more{display:block;margin:8px 16px 0;width:calc(100% - 32px);height:46px;border-radius:23px;border:1px solid var(--line);font-weight:700}
 .empty{padding:40px 24px;text-align:center;color:var(--mute)}
 .empty b{display:block;color:var(--ink);font-size:18px;margin-bottom:6px}
@@ -197,8 +203,8 @@ body:not([data-tab=map]) #maphint{display:none}
 
 <div id="filters" class="sheet" role="dialog" aria-modal="true" aria-labelledby="ftitle">
   <div>
-    <h3 id="ftitle">Plekken op de kaart</h3>
-    <p>Plekken verschijnen op de kaart als je inzoomt.</p>
+    <h3 id="ftitle">Welke plekken wil je zien?</h3>
+    <p>Plekken staan onder Ontdekken bij In de buurt, en op de kaart als je inzoomt op een wijk.</p>
     <div id="cats"></div>
     <button class="done" type="button" id="fdone">Klaar</button>
   </div>
@@ -227,7 +233,7 @@ const OVERPASS = {
   park:   ['way["leisure"="park"]["name"]','relation["leisure"="park"]["name"]']
 };
 const ENDPOINTS = ['https://overpass-api.de/api/interpreter','https://overpass.kumi.systems/api/interpreter'];
-const RADIUS_KM = 5, PLACES_ZOOM = 14, PAGE = 40;
+const RADIUS_KM = 5, PLACES_ZOOM = 13, PAGE = 40, NEAR_M = 1500;
 const AMS = {lat: 52.3702, lon: 4.8952};
 const WHEN = [{id:'today', label:'Vandaag'}, {id:'weekend', label:'Weekend'}, {id:'2w', label:'2 weken'}, {id:'all', label:'Alles'}];
 const AUD = [{id:'kids', label:'Kinderen'}, {id:'night', label:'Uitgaan 18+'}];
@@ -264,7 +270,9 @@ const ICON = {
 let tab = 'feed';
 let when = store.get('when', '2w'); if (!WHEN.some(w => w.id === when)) when = '2w';
 let aud = store.get('aud2', ''); if (!AUD.some(a => a.id === aud)) aud = '';
-let placeCats = new Set(store.get('pcats', ['food', 'museum']));
+let placeCats = new Set(store.get('pcats2', PLACE_CATS.map(c => c.id)));
+let plShown = [];                 // plekken op de kaart
+let near = [], nearKey = '';      // plekken in de buurt voor Ontdekken
 let saved = new Set(store.get('saved', []));
 let agenda = {events: []};
 let places = [];
@@ -407,20 +415,31 @@ function renderFeed(){
     html += query ? '<div class="empty"><b>Niets gevonden</b>Probeer een ander woord.</div>'
       : `<div class="empty"><b>Hier is niets gevonden</b>Kies een andere periode, of kijk in Amsterdam.<br><button type="button" data-goams>Bekijk Amsterdam</button></div>`;
   }
-  let shownN = 0, cur = '';
+  let shownN = 0, cur = '', nearDone = !!query;
   const now = new Date();
+  const nearRow = () => { nearDone = true; return nearHtml(); };
   for (const e of short){
     if (shownN >= feedLimit) break;
     const d = evStart(e) < now ? now : evStart(e), k = dayKey(d);
-    if (k !== cur){ html += (cur ? '</div>' : '') + `<h2>${esc(dayLabel(d))}</h2><div class="grid">`; cur = k; }
+    if (k !== cur){
+      html += (cur ? '</div>' : '') + (cur && !nearDone ? nearRow() : '') + `<h2>${esc(dayLabel(d))}</h2><div class="grid">`; cur = k;
+    }
     html += bigCard(e); shownN++;
   }
   if (cur) html += '</div>';
+  if (!nearDone) html += nearRow();
   if (short.length > feedLimit) html += `<button class="more" type="button" data-more>Meer laden (${short.length - feedLimit})</button>`;
   if (long.length && shownN >= short.length){
     html += `<h2>Doorlopend</h2><ul class="rows">${long.slice(0, 80).map(e => rowCard(e)).join('')}</ul>`;
   }
   $('feed').innerHTML = html + foot();
+}
+function nearHtml(){
+  const list = near.filter(p => placeCats.has(p.cat));
+  if (!list.length) return '';
+  return `<h2>In de buurt</h2><div class="hrow">${list.slice(0, 24).map(p => `<button class="pcard" data-place="${esc(p.id)}">
+    <span class="pt" style="--c:${catColor[p.cat]}">${esc((p.name || '?').charAt(0).toUpperCase())}</span>
+    <b>${esc(p.name)}</b><small>${esc([p.type, fmtDist(km(p, origin()))].filter(Boolean).join(' · '))}</small></button>`).join('')}</div>`;
 }
 function renderSaved(){
   evRefs = [];
@@ -451,15 +470,31 @@ function fc(list){
     properties:{id: f.id, cat: f.cat, n: f.evs ? f.evs.length : 1}}))};
 }
 function updateMap(){
-  mapGroups = [...groups(filtered()), ...(query ? [] : places.filter(p => placeCats.has(p.cat)))];
+  mapGroups = groups(filtered());
+  const seen = new Set();
+  plShown = query ? [] : [...near, ...places].filter(p => placeCats.has(p.cat) && !seen.has(p.id) && seen.add(p.id));
   map.getSource('pois')?.setData(fc(mapGroups));
-  markSelected(selected && mapGroups.some(g => g.id === selected.id) ? selected : null);
+  map.getSource('places')?.setData({type:'FeatureCollection', features: plShown.map(p => ({type:'Feature',
+    geometry:{type:'Point', coordinates:[p.lon, p.lat]}, properties:{id: p.id, cat: p.cat, name: p.name}}))});
+  markSelected(selected && (mapGroups.some(g => g.id === selected.id) || plShown.includes(selected)) ? selected : null);
 }
 function markSelected(g){
   selected = g;
-  if (map.getLayer('sel')) map.setFilter('sel', ['all', ['!', ['has', 'point_count']], ['==', ['get', 'id'], g ? g.id : '']]);
+  const id = g ? g.id : '';
+  if (map.getLayer('sel')) map.setFilter('sel', ['all', ['!', ['has', 'point_count']], ['==', ['get', 'id'], id]]);
+  if (map.getLayer('pl-sel')) map.setFilter('pl-sel', ['==', ['get', 'id'], id]);
 }
+const placeById = id => plShown.find(p => p.id === id) || near.find(p => p.id === id) || places.find(p => p.id === id);
 map.on('style.load', () => {
+  map.addSource('places', {type: 'geojson', data: {type: 'FeatureCollection', features: []}});
+  map.addLayer({id:'pl-sel', type:'circle', source:'places', filter:['==',['get','id'],''],
+    paint:{'circle-radius':16,'circle-color':'#111','circle-opacity':.12,'circle-stroke-color':'#111','circle-stroke-width':1.5}});
+  map.addLayer({id:'pl', type:'circle', source:'places',
+    paint:{'circle-color':['match',['get','cat'],...Object.entries(catColor).flat(),'#888'],'circle-opacity':.85,
+      'circle-radius':['interpolate',['linear'],['zoom'],13,3.5,17,7],'circle-stroke-color':'#fff','circle-stroke-width':1.5}});
+  map.addLayer({id:'pl-label', type:'symbol', source:'places', minzoom:15.5,
+    layout:{'text-field':['get','name'],'text-font':['Noto Sans Regular'],'text-size':11,'text-offset':[0,0.9],'text-anchor':'top','text-max-width':8},
+    paint:{'text-color':'#333','text-halo-color':'#fff','text-halo-width':1.4}});
   map.addSource('pois', {type: 'geojson', data: fc([]), cluster: true, clusterRadius: 44, clusterMaxZoom: 16,
     clusterProperties: {total: ['+', ['get', 'n']]}});
   map.addLayer({id:'clusters', type:'circle', source:'pois', filter:['has','point_count'],
@@ -486,10 +521,15 @@ map.on('click', 'pts', e => {
   const g = mapGroups.find(x => x.id === e.features[0].properties.id); if (!g) return;
   markSelected(g); renderCarousel(true);
 });
-map.on('click', e => {
-  if (!map.queryRenderedFeatures(e.point, {layers: ['pts', 'clusters']}).length && selected){ markSelected(null); renderCarousel(true); }
+map.on('click', 'pl', e => {
+  if (map.queryRenderedFeatures(e.point, {layers: ['pts', 'clusters']}).length) return;
+  const p = placeById(e.features[0].properties.id); if (!p) return;
+  markSelected(p); renderCarousel(true);
 });
-['clusters','pts'].forEach(l => {
+map.on('click', e => {
+  if (!map.queryRenderedFeatures(e.point, {layers: ['pts', 'clusters', 'pl']}).length && selected){ markSelected(null); renderCarousel(true); }
+});
+['clusters','pts','pl'].forEach(l => {
   map.on('mouseenter', l, () => map.getCanvas().style.cursor = 'pointer');
   map.on('mouseleave', l, () => map.getCanvas().style.cursor = '');
 });
@@ -509,7 +549,7 @@ function renderCarousel(scrollStart){
     const inView = mapGroups.filter(g => g.evs && b.contains([g.lon, g.lat]));
     slides = inView.flatMap(g => g.evs).sort(byTime).slice(0, 40).map(e => ({e}));
     if (!slides.length){
-      const pl = mapGroups.filter(g => !g.evs && b.contains([g.lon, g.lat])).sort((a, d) => km(a, {lat: c.lat, lon: c.lng}) - km(d, {lat: c.lat, lon: c.lng}));
+      const pl = plShown.filter(g => b.contains([g.lon, g.lat])).sort((a, d) => km(a, {lat: c.lat, lon: c.lng}) - km(d, {lat: c.lat, lon: c.lng}));
       slides = pl.slice(0, 20).map(p => ({p}));
     }
   }
@@ -605,6 +645,7 @@ function setTab(t){
   if (t === 'map'){ map.resize(); renderCarousel(true); loadPlaces(); }
 }
 function render(){
+  loadNear();
   $('savedlabel').textContent = saved.size ? `Bewaard (${saved.size})` : 'Bewaard';
   if (tab === 'saved') renderSaved(); else renderFeed();
   updateMap();
@@ -655,7 +696,7 @@ async function onClick(ev){
   const c = t.closest('[data-ev]');
   if (c) return showEvent(evRefs[+c.dataset.ev]);
   const p = t.closest('[data-place]');
-  if (p){ const g = mapGroups.find(x => x.id === p.dataset.place); if (g) showPlace(g); }
+  if (p){ const g = placeById(p.dataset.place); if (g) showPlace(g); }
 }
 ['feed', 'carousel', 'detail'].forEach(id => $(id).addEventListener('click', onClick));
 
@@ -679,8 +720,8 @@ $('cats').innerHTML = PLACE_CATS.map(c => `<label style="--c:${c.c}"><input type
 $('cats').addEventListener('change', e => {
   const id = e.target.dataset.cat; if (!id) return;
   e.target.checked ? placeCats.add(id) : placeCats.delete(id);
-  store.set('pcats', [...placeCats]);
-  placesKey = ''; updateMap(); loadPlaces();
+  store.set('pcats2', [...placeCats]);
+  placesKey = ''; nearKey = ''; updateMap(); loadPlaces(); loadNear();
 });
 $('fdone').addEventListener('click', () => { $('filters').classList.remove('open'); if (!isWide() && tab !== 'map' && placeCats.size) setTab('map'); });
 document.querySelectorAll('.sheet').forEach(s => s.addEventListener('click', e => { if (e.target === s) s.classList.remove('open'); }));
@@ -790,7 +831,12 @@ async function loadPlaces(){
   try { data = await overpass(`[out:json][timeout:20];(${cats.flatMap(c => OVERPASS[c]).map(s => s + `(${bbox});`).join('')});out center tags 400;`); }
   catch { toast('Plekken laden lukte niet, probeer het zo opnieuw.'); return; }
   if (key !== placesKey) return;
-  places = data.elements.map(el => {
+  places = parsePlaces(data);
+  updateMap();
+  if (!selected) renderCarousel(false);
+}
+function parsePlaces(data){
+  return data.elements.map(el => {
     const t = el.tags || {}, lat = el.lat ?? el.center?.lat, lon = el.lon ?? el.center?.lon;
     if (lat == null) return null;
     const kind = t.amenity || t.tourism || t.historic || t.leisure;
@@ -799,9 +845,28 @@ async function loadPlaces(){
       web: t.website || t['contact:website'],
       addr: [t['addr:street'] && `${t['addr:street']} ${t['addr:housenumber'] || ''}`.trim(), t['addr:city']].filter(Boolean).join(', ')};
   }).filter(Boolean);
-  updateMap();
-  if (!selected) renderCarousel(false);
 }
+// Plekken op loopafstand voor Ontdekken: de dichtstbijzijnde, afwisselend per soort.
+async function loadNear(){
+  if (!where) return;
+  const cats = [...placeCats].filter(c => OVERPASS[c] && c !== 'park').sort();
+  const key = cats.join() + '|' + where.lat.toFixed(3) + ',' + where.lon.toFixed(3);
+  if (key === nearKey) return;
+  nearKey = key;
+  if (!cats.length){ near = []; if (tab === 'feed') keepScroll(renderFeed); return; }
+  let data;
+  try { data = await overpass(`[out:json][timeout:20];(${cats.flatMap(c => OVERPASS[c]).map(s => s + `(around:${NEAR_M},${where.lat.toFixed(5)},${where.lon.toFixed(5)});`).join('')});out center tags 300;`); }
+  catch { return; }
+  if (key !== nearKey) return;
+  const by = {};
+  for (const p of parsePlaces(data).sort((a, b) => km(a, where) - km(b, where))) (by[p.cat] ||= []).push(p);
+  near = [];
+  const order = PLACE_CATS.map(c => c.id).filter(c => cats.includes(c));
+  for (let i = 0; near.length < 24 && Object.values(by).some(l => l[i]); i++) for (const c of order) if (by[c]?.[i] && near.length < 24) near.push(by[c][i]);
+  updateMap();
+  if (tab === 'feed') keepScroll(renderFeed);
+}
+function keepScroll(fn){ const y = $('feed').scrollTop; fn(); $('feed').scrollTop = y; }
 
 // ---------- start ----------
 if (where){ $('locname').textContent = 'Rond mij'; }
