@@ -1,0 +1,49 @@
+# Dichtbij: projectcontext
+
+Lees dit eerst. Dit bestand vat samen wat er besloten en gebouwd is, zodat elke sessie verder kan waar de vorige stopte.
+
+## Het concept
+
+Je bent in een stad en wilt weten wat er te doen is. Die informatie zit verspreid over losse platforms (Google Maps voor restaurants, Ticketmaster en Fever voor evenementen, Time Out voor tips). Dichtbij zet alles op één kaart rond je eigen locatie: evenementen (groot en klein, zoals Amsterdam Winterparadijs, markten, exposities, concerten in kleine zalen), restaurants, cafés, musea en parken.
+
+Uitgangspunten:
+- De kaart is het startpunt, niet een lijst of zoekbalk.
+- Kleine lokale evenementen zijn het onderscheidende deel. Grote concerten vind je overal al.
+- Eerst één stad (Amsterdam) echt compleet, dan pas uitbreiden.
+
+## Hoe het nu werkt
+
+- `index.html`: de hele app (MapLibre GL JS 5.24.0, OpenFreeMap-tegels). Geen build-stap.
+  - Opent direct op de laatst bekende locatie (localStorage), vraagt meteen de echte locatie en toont 5 km rondom.
+  - Evenementen komen uit `events.json`, gegroepeerd per locatie. Filter: vandaag, dit weekend, 2 weken (standaard), alles. Doorlopende items (meer dan 2 dagen) staan onderaan de lijst onder "Doorlopend".
+  - Plekken (restaurants enzovoort) komen live uit OpenStreetMap via Overpass, pas vanaf zoomniveau 14.
+  - Ticketmaster is optioneel: de gebruiker plakt een eigen gratis key in de app.
+- `crawler/crawl.py`: haalt evenementen op en schrijft `events.json`. Alleen Python-standaardbibliotheek.
+  - Bronnen staan in `crawler/venues.json`. Per bron een `s_<parser>` functie.
+  - Hoofdbron: I amsterdam Uitagenda (ongeveer 4.300 items, robots.txt staat `?page=` toe). Detailpagina's hebben schema.org Event met coördinaten. Tijden staan als `+00:00` maar zijn Amsterdamse kloktijd; `wall()` corrigeert dat.
+  - Podia: Paradiso (homepage plus sitemap, detailpagina's met JSON-LD), Melkweg (Next.js-data), Bimhuis (HTML), De Balie (WordPress REST), Tolhuistuin (JSON in de pagina), De Nieuwe Anita (HTML), OCCII (JSON-LD), Pllek (HTML).
+  - Podia gaan voor de Uitagenda; dubbele evenementen (zelfde genormaliseerde titel en dag) worden overgeslagen.
+  - `crawler/cache.json` onthoudt detailpagina's 7 dagen, zodat een nachtelijke run alleen nieuwe pagina's ophaalt. Maximaal 2500 detailpagina's per run.
+  - Respecteert robots.txt, 1 seconde tussen verzoeken per site, eigen User-Agent `DichtbijBot`.
+- `.github/workflows/site.yml`: elke nacht crawler draaien, `events.json` en `cache.json` committen, site publiceren op GitHub Pages (Source moet op "GitHub Actions" staan). Bij een push naar `main` alleen publiceren.
+
+Lokaal testen: `python crawler/crawl.py` (opties: `--only paradiso,melkweg` en `--max-details N`). De app lokaal openen via een webserver (`python -m http.server`), niet via file://, omdat `events.json` met fetch geladen wordt.
+
+## Bewuste keuzes
+
+- Geen interne API's van sites gebruiken (bijvoorbeeld de GraphQL-koppeling van Paradiso met ingebouwde token). Alleen publieke pagina's, sitemaps en open koppelingen.
+- Sites die automatische bezoekers blokkeren (Bitterzoet) laten we weg tot er toestemming is.
+- Eye Filmmuseum ontbreekt: films met tientallen voorstellingen vragen een andere aanpak.
+- Eventbrite en Facebook-evenementen zijn niet meer via een API op te halen; niet scrapen.
+- Claude laten uitlezen (LLM-extractie) is uitgesteld tot er meer dan zo'n 20 losse podia zijn; dan wordt onderhoud van losse parsers duurder dan de API.
+
+## Open punten
+
+- Coördinaten van podia in `venues.json` zijn handmatig en kunnen ongeveer 100 m afwijken.
+- Meer podia en een tweede stad toevoegen.
+- Beoordelingen voor restaurants ontbreken (OpenStreetMap heeft die niet; Google Places is betaald).
+- Een eigen naam en merkcheck: "Dichtbij" is een werknaam.
+
+## Schrijfstijl
+
+Communicatie en teksten in het Nederlands. Gebruik geen lange gedachtestreep (em dash) in tekst of code.

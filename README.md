@@ -6,7 +6,7 @@ Live: https://schalkwijktjerk-tw.github.io/dichtbij/
 
 ## Bronnen
 
-- **Evenementen:** agenda's van podia, elke nacht opgehaald door `crawler/crawl.py` en opgeslagen in `events.json`.
+- **Evenementen:** de I amsterdam Uitagenda plus agenda's van podia, elke nacht opgehaald door `crawler/crawl.py` en opgeslagen in `events.json`. Dubbele evenementen worden samengevoegd.
 - **Plekken:** OpenStreetMap via de Overpass API (geen beoordelingen).
 - **Extra evenementen (optioneel):** Ticketmaster Discovery API, met je eigen gratis key die je in de app plakt.
 - **Kaart:** OpenFreeMap met MapLibre GL JS.
@@ -17,7 +17,9 @@ Live: https://schalkwijktjerk-tw.github.io/dichtbij/
 2. GitHub Actions (`.github/workflows/site.yml`) draait elke nacht de crawler, slaat `events.json` op en publiceert de site op GitHub Pages.
 3. De app (`index.html`) laadt `events.json` en toont per podium de evenementen op de kaart.
 
-De crawler respecteert robots.txt, wacht 1 seconde tussen verzoeken per site en houdt bij een fout de vorige gegevens van dat podium.
+De crawler respecteert robots.txt, wacht 1 seconde tussen verzoeken per site en houdt bij een fout de vorige gegevens van die bron. `crawler/cache.json` onthoudt detailpagina's een week, zodat een nachtelijke run alleen nieuwe pagina's ophaalt.
+
+Zie `CLAUDE.md` voor de achtergrond en gemaakte keuzes.
 
 ## Podium toevoegen
 
