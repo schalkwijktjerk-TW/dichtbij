@@ -1,5 +1,6 @@
 [
   {"id": "iamsterdam", "name": "I amsterdam Uitagenda", "url": "https://www.iamsterdam.com/uit/agenda", "parser": "iamsterdam", "aggregator": true},
+  {"id": "visitamstelveen", "name": "Visit Amstelveen", "url": "https://www.visitamstelveen.nl/nl/agenda", "parser": "visitamstelveen", "aggregator": true},
   {"id": "paradiso", "name": "Paradiso", "lat": 52.36225, "lon": 4.88385, "url": "https://www.paradiso.nl/", "parser": "paradiso"},
   {"id": "melkweg", "name": "Melkweg", "lat": 52.3648, "lon": 4.8811, "url": "https://www.melkweg.nl/nl/agenda/", "parser": "melkweg"},
   {"id": "bimhuis", "name": "Bimhuis", "lat": 52.3784, "lon": 4.9126, "url": "https://www.bimhuis.nl/agenda/", "parser": "bimhuis"},

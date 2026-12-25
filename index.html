@@ -199,6 +199,8 @@ body:not([data-tab=map]) #maphint{display:none}
     <h3 id="loctitle">Waar wil je kijken?</h3>
     <button class="opt" type="button" data-loc="me"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.5" fill="currentColor"/><path d="M12 1v4M12 19v4M1 12h4M19 12h4"/></svg>Mijn locatie</button>
     <button class="opt" type="button" data-loc="ams"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 21V9l8-6 8 6v12M9 21v-6h6v6"/></svg>Amsterdam</button>
+    <button class="opt" type="button" data-loc="amv"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 21V9l8-6 8 6v12M9 21v-6h6v6"/></svg>Amstelveen</button>
+    <button class="opt" type="button" data-loc="aal"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 21V9l8-6 8 6v12M9 21v-6h6v6"/></svg>Aalsmeer</button>
     <form id="placeform">
       <input id="placeq" type="search" placeholder="Andere plaats of adres" autocomplete="off" aria-label="Andere plaats of adres">
       <button type="submit">Kies</button>
@@ -232,6 +234,7 @@ const OVERPASS = {
 const ENDPOINTS = ['https://overpass-api.de/api/interpreter','https://overpass.kumi.systems/api/interpreter'];
 const RADIUS_KM = 5, PLACES_ZOOM = 13, PAGE = 40, NEAR_M = 1500, NEAR_BIG = 2500;
 const AMS = {lat: 52.3702, lon: 4.8952};
+const CITIES = {ams: {lat: 52.3702, lon: 4.8952, name: 'Amsterdam'}, amv: {lat: 52.3027, lon: 4.8587, name: 'Amstelveen'}, aal: {lat: 52.2630, lon: 4.7620, name: 'Aalsmeer'}};
 const WHEN = [{id:'today', label:'Vandaag'}, {id:'weekend', label:'Weekend'}, {id:'2w', label:'2 weken'}, {id:'all', label:'Alle data'}];
 const AUD = [{id:'kids', label:'Kinderen'}, {id:'night', label:'Uitgaan 18+'}];
 const KIND_COLOR = {Concert:'#7b2ff7', Muziek:'#7b2ff7', Clubnacht:'#222', Nachtleven:'#222', Expositie:'#0a5cff', Voorstelling:'#c2187a',
@@ -778,7 +781,7 @@ $('loc').addEventListener('click', () => { $('locsheet').classList.add('open'); 
 $('locsheet').addEventListener('click', e => {
   const b = e.target.closest('[data-loc]'); if (!b) return;
   $('locsheet').classList.remove('open');
-  if (b.dataset.loc === 'me') locate(true); else setWhere({type: 'ams', ...AMS, name: 'Amsterdam'});
+  if (b.dataset.loc === 'me') locate(true); else setWhere({type: 'city', ...CITIES[b.dataset.loc]});
 });
 $('placeform').addEventListener('submit', async e => {
   e.preventDefault();

@@ -6,7 +6,7 @@ Live: https://schalkwijktjerk-tw.github.io/dichtbij/
 
 ## Bronnen
 
-- **Evenementen:** de I amsterdam Uitagenda plus agenda's van podia, elke nacht opgehaald door `crawler/crawl.py` en opgeslagen in `events.json`. Dubbele evenementen worden samengevoegd.
+- **Evenementen:** de I amsterdam Uitagenda, de Visit Amstelveen-agenda en agenda's van podia, elke nacht opgehaald door `crawler/crawl.py` en opgeslagen in `events.json`. Dubbele evenementen worden samengevoegd.
 - **Plekken:** OpenStreetMap via de Overpass API (geen beoordelingen).
 - **Kaart:** OpenFreeMap met MapLibre GL JS.
 
