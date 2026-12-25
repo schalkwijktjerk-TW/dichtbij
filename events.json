@@ -1,8 +1,8 @@
 {
- "generated": "2026-12-25T14:01+01:00",
+ "generated": "2026-12-25T14:14+01:00",
  "status": {
   "paradiso": 25,
-  "melkweg": 261,
+  "melkweg": "fout: AttributeError: 'NoneType' object has no attribute 'group'",
   "bimhuis": 20,
   "debalie": 34,
   "tolhuistuin": 40,
@@ -96,12 +96,14 @@
   {
    "title": "Yogales Amsterdam met uitzicht | Vinyasa Flow",
    "start": "2026-12-27T00:00+01:00",
+   "allDay": true,
    "url": "https://pllek.nl/yoga/yogales-amsterdam-met-uitzicht-vinyasa-flow-2/",
    "venue": "pllek"
   },
   {
    "title": "Ruige Rakkers Pllek | Technika10",
    "start": "2026-12-27T00:00+01:00",
+   "allDay": true,
    "url": "https://pllek.nl/ruige-rakkers/ruige-rakkers-pllek-technika10-2/",
    "venue": "pllek"
   },
@@ -310,6 +312,7 @@
   {
    "title": "Dine & DJ | DJ Marcelo Umaña",
    "start": "2027-01-02T00:00+01:00",
+   "allDay": true,
    "url": "https://pllek.nl/dine-dj/dine-dj-dj-marcelo-umana-7/",
    "venue": "pllek"
   },
@@ -338,12 +341,14 @@
   {
    "title": "Kids Workshop: Interactief viool concert voor kids! + jam sessie",
    "start": "2027-01-03T00:00+01:00",
+   "allDay": true,
    "url": "https://pllek.nl/workshop/kids-workshop-interactief-viool-concert-voor-kids-jam-sessie/",
    "venue": "pllek"
   },
   {
    "title": "Yogales Amsterdam met uitzicht | Vinyasa Flow",
    "start": "2027-01-03T00:00+01:00",
+   "allDay": true,
    "url": "https://pllek.nl/yoga/yogales-amsterdam-met-uitzicht-vinyasa-flow-5/",
    "venue": "pllek"
   },
@@ -516,12 +521,14 @@
   {
    "title": "Ademworkshop Amsterdam",
    "start": "2027-01-09T00:00+01:00",
+   "allDay": true,
    "url": "https://pllek.nl/workshop/ademsessie-amsterdam-2/",
    "venue": "pllek"
   },
   {
    "title": "Dine & DJ | DJ Marcelo Umaña",
    "start": "2027-01-09T00:00+01:00",
+   "allDay": true,
    "url": "https://pllek.nl/dine-dj/dine-dj-dj-marcelo-umana-7/",
    "venue": "pllek"
   },
@@ -586,12 +593,14 @@
   {
    "title": "Yogales Amsterdam met uitzicht | Vinyasa Flow",
    "start": "2027-01-10T00:00+01:00",
+   "allDay": true,
    "url": "https://pllek.nl/yoga/yogales-amsterdam-met-uitzicht-vinyasa-flow-5/",
    "venue": "pllek"
   },
   {
    "title": "Ruige Rakkers Pllek | Circus Kristal",
    "start": "2027-01-10T00:00+01:00",
+   "allDay": true,
    "url": "https://pllek.nl/ruige-rakkers/ruige-rakkers-circus-kristal/",
    "venue": "pllek"
   },
@@ -696,6 +705,7 @@
   {
    "title": "Dine & DJ | DJ Marcelo Umaña",
    "start": "2027-01-15T00:00+01:00",
+   "allDay": true,
    "url": "https://pllek.nl/dine-dj/dine-dj-dj-marcelo-umana-7/",
    "venue": "pllek"
   },
@@ -756,6 +766,7 @@
   {
    "title": "Dine & DJ | DJ Marcelo Umaña",
    "start": "2027-01-16T00:00+01:00",
+   "allDay": true,
    "url": "https://pllek.nl/dine-dj/dine-dj-dj-marcelo-umana-7/",
    "venue": "pllek"
   },
@@ -827,18 +838,21 @@
   {
    "title": "Nutty Anita",
    "start": "2027-01-17T00:00+01:00",
+   "allDay": true,
    "url": "https://denieuweanita.nl/agenda/nutty-anita-4/",
    "venue": "anita"
   },
   {
    "title": "Yogales Amsterdam met uitzicht | Vinyasa Flow",
    "start": "2027-01-17T00:00+01:00",
+   "allDay": true,
    "url": "https://pllek.nl/yoga/yogales-amsterdam-met-uitzicht-vinyasa-flow-5/",
    "venue": "pllek"
   },
   {
    "title": "Ruige Rakkers Pllek | Technika10",
    "start": "2027-01-17T00:00+01:00",
+   "allDay": true,
    "url": "https://pllek.nl/ruige-rakkers/ruige-rakkers-pllek-technika10/",
    "venue": "pllek"
   },
@@ -998,6 +1012,7 @@
   {
    "title": "Dine & DJ | DJ Marcelo Umaña",
    "start": "2027-01-22T00:00+01:00",
+   "allDay": true,
    "url": "https://pllek.nl/dine-dj/dine-dj-dj-marcelo-umana-7/",
    "venue": "pllek"
   },
@@ -1050,6 +1065,7 @@
   {
    "title": "Dine & DJ | DJ Marcelo Umaña",
    "start": "2027-01-23T00:00+01:00",
+   "allDay": true,
    "url": "https://pllek.nl/dine-dj/dine-dj-dj-marcelo-umana-7/",
    "venue": "pllek"
   },
@@ -1109,12 +1125,14 @@
   {
    "title": "Yogales Amsterdam met uitzicht | Vinyasa Flow",
    "start": "2027-01-24T00:00+01:00",
+   "allDay": true,
    "url": "https://pllek.nl/yoga/yogales-amsterdam-met-uitzicht-vinyasa-flow-5/",
    "venue": "pllek"
   },
   {
    "title": "Ruige Rakkers Pllek | Circus Kristal",
    "start": "2027-01-24T00:00+01:00",
+   "allDay": true,
    "url": "https://pllek.nl/ruige-rakkers/ruige-rakkers-pllek-circus-kristal/",
    "venue": "pllek"
   },
@@ -1266,6 +1284,7 @@
   {
    "title": "Dine & DJ | DJ Marcelo Umaña",
    "start": "2027-01-29T00:00+01:00",
+   "allDay": true,
    "url": "https://pllek.nl/dine-dj/dine-dj-dj-marcelo-umana-7/",
    "venue": "pllek"
   },
@@ -1308,12 +1327,14 @@
   {
    "title": "Ademworkshop Amsterdam",
    "start": "2027-01-30T00:00+01:00",
+   "allDay": true,
    "url": "https://pllek.nl/workshop/ademsessie-amsterdam/",
    "venue": "pllek"
   },
   {
    "title": "Dine & DJ | DJ Marcelo Umaña",
    "start": "2027-01-30T00:00+01:00",
+   "allDay": true,
    "url": "https://pllek.nl/dine-dj/dine-dj-dj-marcelo-umana-7/",
    "venue": "pllek"
   },
@@ -1368,12 +1389,14 @@
   {
    "title": "Yogales Amsterdam met uitzicht | Vinyasa Flow",
    "start": "2027-01-31T00:00+01:00",
+   "allDay": true,
    "url": "https://pllek.nl/yoga/yogales-amsterdam-met-uitzicht-vinyasa-flow-5/",
    "venue": "pllek"
   },
   {
    "title": "ART BATTLE PLLEK",
    "start": "2027-01-31T00:00+01:00",
+   "allDay": true,
    "url": "https://pllek.nl/link-in-bio/art-battle-pllek-2/",
    "venue": "pllek"
   },
@@ -2020,6 +2043,7 @@
   {
    "title": "Ensemble MooP (Live) bij Pllek",
    "start": "2027-02-23T00:00+01:00",
+   "allDay": true,
    "url": "https://pllek.nl/uitgelicht/ensemble-moop/",
    "venue": "pllek"
   },
@@ -2033,6 +2057,7 @@
   {
    "title": "Ensemble MooP (Live) bij Pllek",
    "start": "2027-02-24T00:00+01:00",
+   "allDay": true,
    "url": "https://pllek.nl/uitgelicht/ensemble-moop/",
    "venue": "pllek"
   },
