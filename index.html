@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<title>Dichtbij</title>
+<meta name="description" content="Kaart met wereldbol waarop je in de buurt van je locatie evenementen, restaurants, musea en bezienswaardigheden ziet.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.24.0/dist/maplibre-gl.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1116);--ink:light-dark(#111,#f2f2f2);--mute:light-dark(#5b6270,#9aa3b2);--line:light-dark(#e6e8ec,#262b34);--acc:#e6261f}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow:hidden}
+#map{position:fixed;inset:0}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #0a5cff;outline-offset:2px}
+
+#panel{position:fixed;top:12px;left:12px;width:min(380px,calc(100% - 24px));max-height:calc(100% - 24px);display:flex;flex-direction:column;background:var(--bg);border-radius:16px;box-shadow:0 8px 30px rgba(0,0,0,.18);z-index:2;overflow:hidden}
+header{padding:16px 16px 8px}
+h1{margin:0;font-size:32px;font-weight:800;line-height:1.05}
+h1 span{color:var(--acc)}
+.sub{margin:4px 0 0;color:var(--mute);font-size:14px}
+form{display:flex;gap:8px;padding:8px 16px}
+form input{flex:1;height:44px;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:var(--bg);font-size:16px}
+.btn{height:44px;border:0;border-radius:10px;padding:0 14px;background:var(--ink);color:var(--bg);font-weight:600;white-space:nowrap}
+.btn.alt{display:grid;place-items:center;width:44px;padding:0;background:transparent;color:var(--ink);border:1px solid var(--line)}
+#chips{display:flex;flex-wrap:wrap;gap:6px;padding:4px 16px 10px}
+.chip{display:flex;align-items:center;gap:6px;min-height:36px;padding:0 12px;border-radius:99px;border:1px solid var(--line);background:transparent;font-size:14px;font-weight:600}
+.chip i{width:10px;height:10px;border-radius:50%;background:var(--c)}
+.chip[aria-pressed=false]{opacity:.45}
+#status{padding:8px 16px;font-size:14px;color:var(--mute);border-top:1px solid var(--line)}
+#list{list-style:none;margin:0;padding:0;overflow-y:auto;flex:1}
+#list li button{display:grid;grid-template-columns:12px 1fr auto;gap:10px;align-items:start;width:100%;text-align:left;padding:10px 16px;border:0;border-top:1px solid var(--line);background:transparent}
+#list li button:hover{background:light-dark(#f5f6f8,#171b22)}
+#list i{width:12px;height:12px;border-radius:50%;margin-top:6px}
+#list b{display:block;font-weight:600}
+#list small{color:var(--mute);font-size:13px}
+#list em{font-style:normal;font-size:13px;color:var(--mute);margin-top:3px}
+details{border-top:1px solid var(--line);padding:10px 16px;font-size:14px}
+summary{cursor:pointer;font-weight:600;min-height:28px}
+details p{margin:6px 0;color:var(--mute)}
+details input{width:100%;height:44px;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:var(--bg);font-size:16px}
+details a{color:inherit}
+.foot{padding:8px 16px 12px;font-size:13px;color:var(--mute)}
+
+#here{position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:3;display:none;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);z-index:4;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:14px;display:none;max-width:calc(100% - 32px)}
+#toggle{display:none}
+
+.me{width:18px;height:18px;border-radius:50%;background:#0a5cff;border:3px solid #fff;box-shadow:0 0 0 6px rgba(10,92,255,.25)}
+.maplibregl-popup-content{background:var(--bg);color:var(--ink);border-radius:12px;padding:12px 14px;font:15px/1.45 Figtree,system-ui,sans-serif;max-width:280px}
+.maplibregl-popup-tip{border-top-color:var(--bg)!important;border-bottom-color:var(--bg)!important}
+.maplibregl-popup-close-button{font-size:20px;width:32px;height:32px;color:var(--mute)}
+.pop h3{margin:0 24px 2px 0;font-size:17px;line-height:1.2}
+.pop .t{font-size:13px;font-weight:600}
+.pop p{margin:6px 0 0;font-size:14px}
+.pop a{color:inherit;font-weight:600}
+.pop .links{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
+
+@media(max-width:700px){
+  #panel{top:auto;bottom:0;left:0;width:100%;max-height:62%;border-radius:16px 16px 0 0}
+  #panel.closed #list,#panel.closed details,#panel.closed .foot,#panel.closed #chips{display:none}
+  #toggle{display:block;width:100%;height:28px;border:0;background:transparent}
+  #toggle::before{content:"";display:block;width:44px;height:5px;border-radius:3px;background:var(--line);margin:0 auto}
+  header{padding-top:4px}
+  h1{font-size:26px}
+  .sub{display:none}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div id="map" aria-label="Kaart"></div>
+
+<aside id="panel">
+  <button id="toggle" aria-label="Lijst tonen of verbergen"></button>
+  <header>
+    <h1>Dicht<span>bij</span></h1>
+    <p class="sub">Zoom in op een plek en zie wat er te doen is.</p>
+  </header>
+  <form id="search">
+    <input id="q" type="search" placeholder="Stad of adres, bijv. Amsterdam" autocomplete="off" aria-label="Zoek een plaats">
+    <button class="btn" type="submit">Zoek</button>
+    <button class="btn alt" type="button" id="locate" aria-label="Mijn locatie" title="Mijn locatie"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.5" fill="currentColor"/><path d="M12 1v4M12 19v4M1 12h4M19 12h4"/></svg></button>
+  </form>
+  <div id="chips" role="group" aria-label="Categorieën"></div>
+  <div id="status">Zoek een stad of gebruik je locatie.</div>
+  <ul id="list"></ul>
+  <details id="settings">
+    <summary>Evenementen aanzetten</summary>
+    <p>Evenementen komen van Ticketmaster. Vraag gratis een API key aan op <a href="https://developer.ticketmaster.com/" target="_blank" rel="noopener">developer.ticketmaster.com</a> en plak de Consumer Key hier. Hij blijft alleen in deze browser.</p>
+    <input id="tmkey" type="password" placeholder="Ticketmaster Consumer Key" autocomplete="off">
+  </details>
+  <div class="foot">Plekken: OpenStreetMap (geen beoordelingen). Kaart: OpenFreeMap.</div>
+</aside>
+
+<button id="here" class="btn">Zoek in dit gebied</button>
+<div id="toast" role="status"></div>
+
+<script src="https://unpkg.com/maplibre-gl@5.24.0/dist/maplibre-gl.js"></script>
+<script>
+{
+const CATS = [
+  {id:'event',  label:'Evenementen',     c:'#e6261f'},
+  {id:'food',   label:'Restaurants',     c:'#ff7a1a'},
+  {id:'drink',  label:'Cafés en bars',   c:'#ffb400'},
+  {id:'museum', label:'Musea',           c:'#0a5cff'},
+  {id:'culture',label:'Theater en film', c:'#c2187a'},
+  {id:'sight',  label:'Bezienswaardig',  c:'#00a0a0'},
+  {id:'park',   label:'Parken',          c:'#00a05a'}
+];
+const OVERPASS = {
+  food:   ['nwr["amenity"="restaurant"]["name"]'],
+  drink:  ['nwr["amenity"~"^(cafe|bar|pub|biergarten)$"]["name"]'],
+  museum: ['nwr["tourism"~"^(museum|gallery)$"]["name"]'],
+  culture:['nwr["amenity"~"^(theatre|cinema|arts_centre|nightclub)$"]["name"]'],
+  sight:  ['nwr["tourism"~"^(attraction|viewpoint|zoo|theme_park)$"]["name"]','nwr["historic"~"^(monument|castle|windmill)$"]["name"]'],
+  park:   ['way["leisure"="park"]["name"]','relation["leisure"="park"]["name"]']
+};
+const ENDPOINTS = ['https://overpass-api.de/api/interpreter','https://overpass.kumi.systems/api/interpreter'];
+const MAX_AREA_KM2 = 60;
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store = {
+  get(k, d){ try { const v = localStorage.getItem('dichtbij.'+k); return v === null ? d : JSON.parse(v); } catch { return d; } },
+  set(k, v){ try { localStorage.setItem('dichtbij.'+k, JSON.stringify(v)); } catch {} }
+};
+const catById = Object.fromEntries(CATS.map(c => [c.id, c]));
+let active = new Set(store.get('cats', CATS.map(c => c.id)));
+let features = [];
+let me = null;
+let meMarker = null;
+let searched = false;
+
+function toast(msg, ms = 3500){
+  const t = $('toast'); t.textContent = msg; t.style.display = 'block';
+  clearTimeout(toast.h); toast.h = setTimeout(() => t.style.display = 'none', ms);
+}
+
+// ---------- kaart ----------
+const map = new maplibregl.Map({
+  container: 'map',
+  style: 'https://tiles.openfreemap.org/styles/liberty',
+  center: [5, 30], zoom: 1.4, attributionControl: {compact: true}
+});
+map.addControl(new maplibregl.NavigationControl({visualizePitch: true}), 'top-right');
+
+let spinning = true;
+function spin(){
+  if (!spinning || map.getZoom() > 3) return;
+  const c = map.getCenter(); c.lng -= 6;
+  map.easeTo({center: c, duration: 1000, easing: n => n});
+}
+['mousedown','touchstart','wheel','dragstart'].forEach(e => map.on(e, () => { spinning = false; }));
+map.on('moveend', () => { spin(); maybeShowHere(); });
+
+map.on('style.load', () => {
+  map.setProjection({type: 'globe'});
+  map.addSource('pois', {type: 'geojson', data: fc([]), cluster: true, clusterRadius: 42, clusterMaxZoom: 15});
+  map.addLayer({id:'clusters', type:'circle', source:'pois', filter:['has','point_count'],
+    paint:{'circle-color':'#111','circle-opacity':.85,'circle-stroke-color':'#fff','circle-stroke-width':2,
+      'circle-radius':['step',['get','point_count'],16,20,20,80,26]}});
+  map.addLayer({id:'cluster-n', type:'symbol', source:'pois', filter:['has','point_count'],
+    layout:{'text-field':['get','point_count_abbreviated'],'text-font':['Noto Sans Bold'],'text-size':13},
+    paint:{'text-color':'#fff'}});
+  map.addLayer({id:'pts', type:'circle', source:'pois', filter:['!',['has','point_count']],
+    paint:{'circle-color':['match',['get','cat'],...CATS.flatMap(c => [c.id, c.c]),'#888'],
+      'circle-radius':['interpolate',['linear'],['zoom'],12,5,17,9],
+      'circle-stroke-color':'#fff','circle-stroke-width':2}});
+  setTimeout(spin, 400);
+});
+
+map.on('click', 'clusters', e => {
+  const f = e.features[0];
+  map.getSource('pois').getClusterExpansionZoom(f.properties.cluster_id)
+    .then(z => map.easeTo({center: f.geometry.coordinates, zoom: z}));
+});
+map.on('click', 'pts', e => openPopup(e.features[0].properties.id));
+['clusters','pts'].forEach(l => {
+  map.on('mouseenter', l, () => map.getCanvas().style.cursor = 'pointer');
+  map.on('mouseleave', l, () => map.getCanvas().style.cursor = '');
+});
+
+function fc(list){
+  return {type:'FeatureCollection', features: list.filter(f => active.has(f.cat)).map(f => ({
+    type:'Feature', geometry:{type:'Point', coordinates:[f.lon, f.lat]}, properties:{id:f.id, cat:f.cat}}))};
+}
+
+// ---------- categorieën ----------
+$('chips').innerHTML = CATS.map(c =>
+  `<button class="chip" data-id="${c.id}" style="--c:${c.c}" aria-pressed="${active.has(c.id)}"><i></i>${c.label}</button>`).join('');
+$('chips').addEventListener('click', e => {
+  const b = e.target.closest('.chip'); if (!b) return;
+  const id = b.dataset.id;
+  active.has(id) ? active.delete(id) : active.add(id);
+  b.setAttribute('aria-pressed', active.has(id));
+  store.set('cats', [...active]);
+  const have = new Set(features.map(f => f.cat));
+  if (active.has(id) && !have.has(id) && searched) runSearch();
+  else render();
+});
+
+// ---------- zoeken ----------
+function areaKm2(b){
+  const lat = (b.getNorth() + b.getSouth()) / 2 * Math.PI / 180;
+  return Math.abs(b.getNorth() - b.getSouth()) * 111 * Math.abs(b.getEast() - b.getWest()) * 111 * Math.cos(lat);
+}
+function maybeShowHere(){
+  $('here').style.display = (map.getZoom() >= 11 && searched) ? 'block' : 'none';
+}
+$('here').addEventListener('click', runSearch);
+
+async function overpass(query){
+  for (const url of ENDPOINTS){
+    try {
+      const r = await fetch(url, {method:'POST', body:'data=' + encodeURIComponent(query),
+        headers:{'Content-Type':'application/x-www-form-urlencoded'}});
+      if (r.ok) return await r.json();
+    } catch {}
+  }
+  throw new Error('Overpass niet bereikbaar');
+}
+
+function classify(t){
+  if (t.amenity === 'restaurant') return 'food';
+  if (/^(cafe|bar|pub|biergarten)$/.test(t.amenity)) return 'drink';
+  if (/^(museum|gallery)$/.test(t.tourism)) return 'museum';
+  if (/^(theatre|cinema|arts_centre|nightclub)$/.test(t.amenity)) return 'culture';
+  if (t.leisure === 'park') return 'park';
+  return 'sight';
+}
+const TYPE_NL = {restaurant:'Restaurant',cafe:'Café',bar:'Bar',pub:'Kroeg',biergarten:'Biertuin',museum:'Museum',gallery:'Galerie',
+  theatre:'Theater',cinema:'Bioscoop',arts_centre:'Cultuurcentrum',nightclub:'Club',attraction:'Attractie',viewpoint:'Uitzichtpunt',
+  zoo:'Dierentuin',theme_park:'Pretpark',monument:'Monument',castle:'Kasteel',windmill:'Molen',park:'Park'};
+
+async function fetchPlaces(b){
+  const cats = [...active].filter(c => OVERPASS[c]);
+  if (!cats.length) return [];
+  const bbox = [b.getSouth(), b.getWest(), b.getNorth(), b.getEast()].map(n => n.toFixed(5)).join(',');
+  const q = `[out:json][timeout:25];(${cats.flatMap(c => OVERPASS[c]).map(s => s + `(${bbox});`).join('')});out center tags 600;`;
+  const data = await overpass(q);
+  return data.elements.map(el => {
+    const t = el.tags || {};
+    const lat = el.lat ?? el.center?.lat, lon = el.lon ?? el.center?.lon;
+    if (lat == null) return null;
+    const kind = t.amenity || t.tourism || t.historic || t.leisure;
+    return {
+      id: el.type[0] + el.id, cat: classify(t), lat, lon, name: t.name,
+      type: TYPE_NL[kind] || kind, cuisine: t.cuisine?.split(';').slice(0, 2).join(', ').replace(/_/g, ' '),
+      hours: t.opening_hours, web: t.website || t['contact:website'],
+      addr: [t['addr:street'] && `${t['addr:street']} ${t['addr:housenumber'] || ''}`.trim(), t['addr:city']].filter(Boolean).join(', ')
+    };
+  }).filter(Boolean);
+}
+
+async function fetchEvents(b){
+  const key = $('tmkey').value.trim();
+  if (!active.has('event') || !key) return [];
+  const c = b.getCenter();
+  const radius = Math.max(2, Math.min(50, Math.round(Math.sqrt(areaKm2(b)) / 1.5)));
+  const start = new Date().toISOString().slice(0, 19) + 'Z';
+  const url = `https://app.ticketmaster.com/discovery/v2/events.json?apikey=${encodeURIComponent(key)}` +
+    `&latlong=${c.lat.toFixed(4)},${c.lng.toFixed(4)}&radius=${radius}&unit=km&size=100&sort=date,asc&startDateTime=${start}`;
+  const r = await fetch(url);
+  if (r.status === 401) throw new Error('Ticketmaster key klopt niet');
+  if (!r.ok) throw new Error('Ticketmaster gaf fout ' + r.status);
+  const data = await r.json();
+  const seen = new Set();
+  return (data._embedded?.events || []).map(ev => {
+    const v = ev._embedded?.venues?.[0];
+    const lat = +v?.location?.latitude, lon = +v?.location?.longitude;
+    if (!lat || !lon) return null;
+    const k = ev.name + v.name;
+    if (seen.has(k)) return null; seen.add(k);
+    const d = ev.dates?.start;
+    const when = d?.localDate ? new Date(d.localDate + 'T' + (d.localTime || '12:00:00'))
+      .toLocaleString('nl-NL', {weekday:'short', day:'numeric', month:'short', ...(d.localTime ? {hour:'2-digit', minute:'2-digit'} : {})}) : '';
+    return {id: 'e' + ev.id, cat: 'event', lat, lon, name: ev.name, type: ev.classifications?.[0]?.segment?.name || 'Evenement',
+      when, venue: v.name, web: ev.url};
+  }).filter(Boolean);
+}
+
+async function runSearch(){
+  const b = map.getBounds();
+  if (map.getZoom() < 11 || areaKm2(b) > MAX_AREA_KM2 * 4){
+    toast('Zoom verder in om te zoeken.'); return;
+  }
+  searched = true; maybeShowHere();
+  $('status').textContent = 'Zoeken...';
+  const [p, e] = await Promise.allSettled([fetchPlaces(b), fetchEvents(b)]);
+  features = [...(e.value || []), ...(p.value || [])];
+  if (p.status === 'rejected') toast('Plekken laden lukte niet, probeer het zo opnieuw.');
+  if (e.status === 'rejected') toast(e.reason.message);
+  render();
+}
+
+// ---------- lijst ----------
+function dist(f){
+  const o = me || map.getCenter();
+  const lat = (o.lat ?? o[1]), lon = (o.lng ?? o.lon);
+  const dx = (f.lon - lon) * 111.32 * Math.cos(lat * Math.PI / 180), dy = (f.lat - lat) * 110.57;
+  return Math.hypot(dx, dy);
+}
+const fmtDist = km => km < 1 ? Math.round(km * 1000 / 10) * 10 + ' m' : km.toFixed(1).replace('.', ',') + ' km';
+
+function render(){
+  const src = map.getSource('pois');
+  if (src) src.setData(fc(features));
+  const list = features.filter(f => active.has(f.cat))
+    .map(f => ({f, d: dist(f)}))
+    .sort((a, b) => (b.f.cat === 'event') - (a.f.cat === 'event') || a.d - b.d);
+  $('status').textContent = searched
+    ? (list.length ? `${list.length} dingen te doen${me ? ', gesorteerd op afstand' : ''}` : 'Niets gevonden hier. Zoom uit of kies meer categorieën.') +
+      (active.has('event') && !$('tmkey').value.trim() ? '. Evenementen staan uit, zie onderaan.' : '')
+    : 'Zoek een stad of gebruik je locatie.';
+  $('list').innerHTML = list.slice(0, 200).map(({f, d}) => `<li><button data-id="${esc(f.id)}">
+    <i style="background:${catById[f.cat].c}"></i>
+    <span><b>${esc(f.name)}</b><small>${esc(f.cat === 'event' ? [f.when, f.venue].filter(Boolean).join(' · ') : [f.type, f.cuisine].filter(Boolean).join(' · '))}</small></span>
+    <em>${fmtDist(d)}</em></button></li>`).join('');
+}
+$('list').addEventListener('click', e => {
+  const b = e.target.closest('button[data-id]'); if (!b) return;
+  const f = features.find(x => x.id === b.dataset.id); if (!f) return;
+  map.flyTo({center: [f.lon, f.lat], zoom: Math.max(map.getZoom(), 16)});
+  openPopup(f.id);
+  if (innerWidth <= 700) $('panel').classList.add('closed');
+});
+
+let popup;
+function openPopup(id){
+  const f = features.find(x => x.id === id); if (!f) return;
+  const route = `https://www.google.com/maps/dir/?api=1&destination=${f.lat},${f.lon}`;
+  const info = f.cat === 'event'
+    ? `<p>${esc(f.when)}<br>${esc(f.venue)}</p>`
+    : `${f.cuisine ? `<p>${esc(f.cuisine)}</p>` : ''}${f.addr ? `<p>${esc(f.addr)}</p>` : ''}${f.hours ? `<p>Open: ${esc(f.hours)}</p>` : ''}`;
+  const web = f.web && /^https?:\/\//i.test(f.web) ? `<a href="${esc(f.web)}" target="_blank" rel="noopener">${f.cat === 'event' ? 'Tickets' : 'Website'}</a>` : '';
+  popup?.remove();
+  popup = new maplibregl.Popup({offset: 12, maxWidth: '300px'}).setLngLat([f.lon, f.lat]).setHTML(
+    `<div class="pop"><div class="t" style="color:${catById[f.cat].c}">${esc(f.type)}</div><h3>${esc(f.name)}</h3>${info}
+     <div class="links">${web}<a href="${route}" target="_blank" rel="noopener">Route</a></div></div>`).addTo(map);
+}
+
+// ---------- plaats zoeken en locatie ----------
+$('search').addEventListener('submit', async e => {
+  e.preventDefault();
+  const q = $('q').value.trim(); if (!q) return;
+  $('status').textContent = 'Plaats zoeken...';
+  try {
+    const r = await fetch(`https://nominatim.openstreetmap.org/search?format=json&limit=1&accept-language=nl&q=${encodeURIComponent(q)}`);
+    const [hit] = await r.json();
+    if (!hit) { toast('Plaats niet gevonden.'); render(); return; }
+    spinning = false;
+    const [s, n, w, ea] = hit.boundingbox.map(Number);
+    const small = (n - s) < 0.12;
+    map.flyTo({center: [+hit.lon, +hit.lat], zoom: small ? 15 : 14, duration: 3500});
+    map.once('moveend', runSearch);
+  } catch { toast('Zoeken lukte niet.'); render(); }
+});
+
+function locate(auto){
+  if (!navigator.geolocation){ if (!auto) toast('Je browser deelt geen locatie.'); return; }
+  navigator.geolocation.getCurrentPosition(pos => {
+    spinning = false;
+    me = {lat: pos.coords.latitude, lon: pos.coords.longitude, lng: pos.coords.longitude};
+    if (!meMarker){ const el = document.createElement('div'); el.className = 'me'; meMarker = new maplibregl.Marker({element: el}); }
+    meMarker.setLngLat([me.lon, me.lat]).addTo(map);
+    map.flyTo({center: [me.lon, me.lat], zoom: 15, duration: 4000});
+    map.once('moveend', runSearch);
+  }, () => { if (!auto) toast('Locatie niet beschikbaar. Zoek een stad.'); }, {enableHighAccuracy: true, timeout: 10000});
+}
+$('locate').addEventListener('click', () => locate(false));
+map.once('load', () => setTimeout(() => locate(true), 1500));
+
+// ---------- overig ----------
+$('tmkey').value = store.get('tmkey', '');
+$('tmkey').addEventListener('change', () => { store.set('tmkey', $('tmkey').value.trim()); if (searched) runSearch(); });
+$('toggle').addEventListener('click', () => $('panel').classList.toggle('closed'));
+}
+</script>
+</body>
+</html>
