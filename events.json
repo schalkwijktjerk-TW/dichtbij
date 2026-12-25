@@ -1,0 +1,2546 @@
+{
+ "generated": "2026-12-25T14:01+01:00",
+ "status": {
+  "paradiso": 25,
+  "melkweg": 261,
+  "bimhuis": 20,
+  "debalie": 34,
+  "tolhuistuin": 40,
+  "anita": 51,
+  "occii": 22,
+  "pllek": 53
+ },
+ "venues": [
+  {
+   "id": "paradiso",
+   "name": "Paradiso",
+   "lat": 52.36225,
+   "lon": 4.88385,
+   "url": "https://www.paradiso.nl/"
+  },
+  {
+   "id": "melkweg",
+   "name": "Melkweg",
+   "lat": 52.3648,
+   "lon": 4.8811,
+   "url": "https://www.melkweg.nl/nl/agenda/"
+  },
+  {
+   "id": "bimhuis",
+   "name": "Bimhuis",
+   "lat": 52.3784,
+   "lon": 4.9126,
+   "url": "https://www.bimhuis.nl/agenda/"
+  },
+  {
+   "id": "debalie",
+   "name": "De Balie",
+   "lat": 52.3633,
+   "lon": 4.8834,
+   "url": "https://debalie.nl/"
+  },
+  {
+   "id": "tolhuistuin",
+   "name": "Tolhuistuin",
+   "lat": 52.3845,
+   "lon": 4.9035,
+   "url": "https://tolhuistuin.nl/agenda"
+  },
+  {
+   "id": "anita",
+   "name": "De Nieuwe Anita",
+   "lat": 52.378,
+   "lon": 4.8705,
+   "url": "https://denieuweanita.nl/"
+  },
+  {
+   "id": "occii",
+   "name": "OCCII",
+   "lat": 52.3523,
+   "lon": 4.8578,
+   "url": "https://occii.org/"
+  },
+  {
+   "id": "pllek",
+   "name": "Pllek",
+   "lat": 52.4005,
+   "lon": 4.892,
+   "url": "https://pllek.nl/agenda/"
+  }
+ ],
+ "events": [
+  {
+   "title": "No Need To Pretend",
+   "start": "2026-10-11T11:00+02:00",
+   "end": "2026-12-30T09:00+01:00",
+   "url": "https://www.melkweg.nl/nl/agenda/no-need-to-pretend-11-10-2026",
+   "kind": "Expositie",
+   "venue": "melkweg"
+  },
+  {
+   "title": "Laugh Maroc",
+   "start": "2026-12-25T19:00+01:00",
+   "end": "2026-12-25T21:00+01:00",
+   "url": "https://www.paradiso.nl/programma/laugh-maroc/2892709",
+   "price": 28.2,
+   "venue": "paradiso"
+  },
+  {
+   "title": "Hang Youth: Hardkoor Nachtmis",
+   "start": "2026-12-26T22:00+01:00",
+   "end": "2026-12-27T00:00+01:00",
+   "url": "https://www.paradiso.nl/programma/hang-youth-hardkoor-nachtmis/2913084",
+   "price": 31.3,
+   "venue": "paradiso"
+  },
+  {
+   "title": "Yogales Amsterdam met uitzicht | Vinyasa Flow",
+   "start": "2026-12-27T00:00+01:00",
+   "url": "https://pllek.nl/yoga/yogales-amsterdam-met-uitzicht-vinyasa-flow-2/",
+   "venue": "pllek"
+  },
+  {
+   "title": "Ruige Rakkers Pllek | Technika10",
+   "start": "2026-12-27T00:00+01:00",
+   "url": "https://pllek.nl/ruige-rakkers/ruige-rakkers-pllek-technika10-2/",
+   "venue": "pllek"
+  },
+  {
+   "title": "Toon Tellegen & het Wisselend Toonkwintet – God onder de mensen",
+   "start": "2026-12-27T14:00+01:00",
+   "url": "https://www.bimhuis.nl/agenda/toon-tellegen-het-wisselend-toonkwintet-god-onder-de-mensen/",
+   "venue": "bimhuis"
+  },
+  {
+   "title": "30 Jaar Excelsior Recordings",
+   "start": "2026-12-27T15:00+01:00",
+   "end": "2026-12-27T17:00+01:00",
+   "url": "https://www.paradiso.nl/programma/30-jaar-excelsior-recordings/2902321",
+   "price": 28.7,
+   "venue": "paradiso"
+  },
+  {
+   "title": "30 Jaar Excelsior Recordings",
+   "start": "2026-12-27T16:00+01:00",
+   "url": "https://tolhuistuin.nl/evenementen/30-jaar-excelsior-recordings",
+   "kind": "Muziek",
+   "venue": "tolhuistuin"
+  },
+  {
+   "title": "Dollyfesto",
+   "start": "2026-12-27T20:00+01:00",
+   "end": "2026-12-27T22:00+01:00",
+   "url": "https://www.paradiso.nl/programma/dollyfesto/2960385",
+   "venue": "paradiso"
+  },
+  {
+   "title": "Evelyn Dupuy",
+   "start": "2026-12-27T21:00+01:00",
+   "url": "https://www.bimhuis.nl/agenda/evelyn-dupuy/",
+   "venue": "bimhuis"
+  },
+  {
+   "title": "Fiber Factory",
+   "start": "2026-12-28T18:00+01:00",
+   "url": "https://denieuweanita.nl/agenda/fiber-factory-7/",
+   "venue": "anita"
+  },
+  {
+   "title": "Caesar + Trio Henk Koorn",
+   "start": "2026-12-28T18:30+01:00",
+   "end": "2026-12-28T20:30+01:00",
+   "url": "https://www.paradiso.nl/programma/caesar/2943442",
+   "price": 23.7,
+   "venue": "paradiso"
+  },
+  {
+   "title": "Cinemanita",
+   "start": "2026-12-28T20:00+01:00",
+   "url": "https://denieuweanita.nl/agenda/cinemanita-60/",
+   "venue": "anita"
+  },
+  {
+   "title": "Mo van der Does’ Motet",
+   "start": "2026-12-28T20:30+01:00",
+   "url": "https://www.bimhuis.nl/agenda/mo-van-der-does-motet-3/",
+   "venue": "bimhuis"
+  },
+  {
+   "title": "Het Amsterdams Ballongezelschap",
+   "start": "2026-12-28T21:00+01:00",
+   "end": "2026-12-28T23:00+01:00",
+   "url": "https://www.paradiso.nl/programma/het-amsterdams-ballongezelschap/2943090",
+   "price": 64.0,
+   "venue": "paradiso"
+  },
+  {
+   "title": "Cheeky Monday: JESSEE!",
+   "start": "2026-12-28T23:00+01:00",
+   "end": "2026-12-29T04:00+01:00",
+   "url": "https://www.melkweg.nl/nl/agenda/cheeky-monday-jessee-28-12-2026",
+   "kind": "Clubnacht",
+   "venue": "melkweg"
+  },
+  {
+   "title": "Maria Iskariot, Kaat van Stralen en Grote Geelstaart",
+   "start": "2026-12-29T18:00+01:00",
+   "end": "2026-12-29T20:00+01:00",
+   "url": "https://www.paradiso.nl/programma/maria-iskariot-kaat-van-stralen-en-grote-geelstaart/2905984",
+   "price": 21.2,
+   "venue": "paradiso"
+  },
+  {
+   "title": "Rosie Stuart",
+   "start": "2026-12-29T19:00+01:00",
+   "end": "2026-12-29T21:00+01:00",
+   "url": "https://www.paradiso.nl/programma/rosie-stuart/2959764",
+   "price": 14.5,
+   "venue": "paradiso"
+  },
+  {
+   "title": "Vrij Spel + Timm Knipt!",
+   "start": "2026-12-29T19:30+01:00",
+   "url": "https://denieuweanita.nl/agenda/vrij-spel-timm-knipt-10/",
+   "venue": "anita"
+  },
+  {
+   "title": "Boi Akih Entangled & Voices of the Moluccas",
+   "start": "2026-12-29T20:30+01:00",
+   "url": "https://www.bimhuis.nl/agenda/boi-akih-entangled-voices-of-the-moluccas/",
+   "venue": "bimhuis"
+  },
+  {
+   "title": "Techno Tuesday: Inez Akker",
+   "start": "2026-12-29T23:30+01:00",
+   "end": "2026-12-30T05:00+01:00",
+   "url": "https://www.melkweg.nl/nl/agenda/techno-tuesday-inez-akker-29-12-2026",
+   "kind": "Clubnacht",
+   "venue": "melkweg"
+  },
+  {
+   "title": "Honey I'm Home + thrilled, turmeric",
+   "start": "2026-12-30T18:30+01:00",
+   "end": "2026-12-30T20:30+01:00",
+   "url": "https://www.paradiso.nl/programma/honey-im-home/2841259",
+   "price": 17.5,
+   "venue": "paradiso"
+  },
+  {
+   "title": "Voorheen Nacht van het Absurdisme",
+   "start": "2026-12-30T18:30+01:00",
+   "end": "2026-12-30T20:30+01:00",
+   "url": "https://www.paradiso.nl/programma/voorheen-nacht-van-het-absurdisme/2923753",
+   "price": 31.8,
+   "venue": "paradiso"
+  },
+  {
+   "title": "All Ellington",
+   "start": "2026-12-30T20:30+01:00",
+   "url": "https://www.bimhuis.nl/agenda/all-ellington-10/",
+   "venue": "bimhuis"
+  },
+  {
+   "title": "Honey I'm Home",
+   "start": "2026-12-30T21:30+01:00",
+   "url": "https://tolhuistuin.nl/evenementen/honey-im-home",
+   "kind": "Muziek",
+   "venue": "tolhuistuin"
+  },
+  {
+   "title": "OUD & NIEUW 2026",
+   "start": "2026-12-31T18:30+01:00",
+   "url": "https://pllek.nl/uitgelicht/oud-nieuw-2026/",
+   "venue": "pllek"
+  },
+  {
+   "title": "Amsterdam BeatClub Stardust NYE",
+   "start": "2026-12-31T20:00+01:00",
+   "end": "2026-12-31T22:00+01:00",
+   "url": "https://www.paradiso.nl/programma/amsterdam-beatclub-stardust-nye/2943006",
+   "price": 45.4,
+   "venue": "paradiso"
+  },
+  {
+   "title": "Het Goede Voornemen",
+   "start": "2026-12-31T20:00+01:00",
+   "end": "2026-12-31T22:00+01:00",
+   "url": "https://www.paradiso.nl/programma/het-goede-voornemen/2950706",
+   "price": 28.2,
+   "venue": "paradiso"
+  },
+  {
+   "title": "We Love 80s Oud & Nieuw",
+   "start": "2026-12-31T21:00+01:00",
+   "end": "2026-12-31T23:00+01:00",
+   "url": "https://www.paradiso.nl/programma/we-love-80s-oud-nieuw/2932040",
+   "price": 45.4,
+   "venue": "paradiso"
+  },
+  {
+   "title": "WaveCave",
+   "start": "2026-12-31T21:00+01:00",
+   "end": "2026-12-31T23:00+01:00",
+   "url": "https://www.paradiso.nl/programma/wavecave/2960363",
+   "price": 45.4,
+   "venue": "paradiso"
+  },
+  {
+   "title": "Het Goede Voornemen",
+   "start": "2026-12-31T21:00+01:00",
+   "end": "2027-01-01T06:00+01:00",
+   "url": "https://tolhuistuin.nl/evenementen/het-goede-voornemen-5",
+   "price": 28.2,
+   "kind": "Muziek",
+   "venue": "tolhuistuin"
+  },
+  {
+   "title": "De beurskrach van 2027",
+   "start": "2026-12-31T21:00+01:00",
+   "url": "https://denieuweanita.nl/agenda/de-beurskrach-van-2027/",
+   "venue": "anita"
+  },
+  {
+   "title": "Encore New Years Eve 2026",
+   "start": "2026-12-31T22:00+01:00",
+   "end": "2027-01-01T06:00+01:00",
+   "url": "https://www.melkweg.nl/nl/agenda/encore-new-years-eve-2026-31-12-2026",
+   "kind": "Clubnacht",
+   "venue": "melkweg"
+  },
+  {
+   "title": "Dine & DJ | DJ Marcelo Umaña",
+   "start": "2027-01-02T00:00+01:00",
+   "url": "https://pllek.nl/dine-dj/dine-dj-dj-marcelo-umana-7/",
+   "venue": "pllek"
+  },
+  {
+   "title": "Indiestad Nieuwjaarsborrel - Elephant, Eskalatie, The Bird Experience, Insane Revenue Service e.a.",
+   "start": "2027-01-02T17:30+01:00",
+   "end": "2027-01-02T19:30+01:00",
+   "url": "https://www.paradiso.nl/programma/indiestad-nieuwjaarsborrel-elephant-eskalatie-the-bird-experience-insane-revenue-service-e-a/2954246",
+   "price": 15.0,
+   "venue": "paradiso"
+  },
+  {
+   "title": "EHBO ft. Han Bennink, Benjamin Herman, Ernst Glerum & Oscar Jan Hoogland",
+   "start": "2027-01-02T20:30+01:00",
+   "url": "https://www.bimhuis.nl/agenda/ehbo-ft-han-bennink-benjamin-herman-ernst-glerum-oscar-jan-hoogland-2/",
+   "venue": "bimhuis"
+  },
+  {
+   "title": "Paradiso's Studentendisco",
+   "start": "2027-01-02T22:00+01:00",
+   "end": "2027-01-03T00:00+01:00",
+   "url": "https://www.paradiso.nl/programma/paradisos-studentendisco/2952660",
+   "price": 5.5,
+   "venue": "paradiso"
+  },
+  {
+   "title": "Kids Workshop: Interactief viool concert voor kids! + jam sessie",
+   "start": "2027-01-03T00:00+01:00",
+   "url": "https://pllek.nl/workshop/kids-workshop-interactief-viool-concert-voor-kids-jam-sessie/",
+   "venue": "pllek"
+  },
+  {
+   "title": "Yogales Amsterdam met uitzicht | Vinyasa Flow",
+   "start": "2027-01-03T00:00+01:00",
+   "url": "https://pllek.nl/yoga/yogales-amsterdam-met-uitzicht-vinyasa-flow-5/",
+   "venue": "pllek"
+  },
+  {
+   "title": "Is This It? De Popquiz Matinee",
+   "start": "2027-01-03T15:00+01:00",
+   "url": "https://denieuweanita.nl/agenda/is-this-it-de-popquiz-matinee-7/",
+   "venue": "anita"
+  },
+  {
+   "title": "Is This It? De Popquiz",
+   "start": "2027-01-03T19:00+01:00",
+   "url": "https://denieuweanita.nl/agenda/is-this-it-de-popquiz-16/",
+   "venue": "anita"
+  },
+  {
+   "title": "Raymond van het Groenewoud",
+   "start": "2027-01-03T19:30+01:00",
+   "end": "2027-01-03T21:30+01:00",
+   "url": "https://www.paradiso.nl/programma/raymond-van-het-groenewoud/2896797",
+   "price": 36.8,
+   "venue": "paradiso"
+  },
+  {
+   "title": "Peter Beets & the New Jazz Orchestra: Bach to the Blues",
+   "start": "2027-01-03T20:30+01:00",
+   "url": "https://www.bimhuis.nl/agenda/peter-beets-the-new-jazz-orchestra-bach-to-the-blues/",
+   "venue": "bimhuis"
+  },
+  {
+   "title": "Fiber Factory",
+   "start": "2027-01-04T18:00+01:00",
+   "url": "https://denieuweanita.nl/agenda/fiber-factory-8/",
+   "venue": "anita"
+  },
+  {
+   "title": "Holly Humberstone + Liang Lawrence",
+   "start": "2027-01-04T18:30+01:00",
+   "end": "2027-01-04T20:30+01:00",
+   "url": "https://www.paradiso.nl/programma/holly-humberstone/2948173",
+   "price": 31.3,
+   "venue": "paradiso"
+  },
+  {
+   "title": "Cinemanita",
+   "start": "2027-01-04T20:00+01:00",
+   "url": "https://denieuweanita.nl/agenda/cinemanita-79/",
+   "venue": "anita"
+  },
+  {
+   "title": "De Republiek",
+   "start": "2027-01-04T20:30+01:00",
+   "url": "https://debalie.nl/programma/de-republiek-102-04-01-2027/",
+   "venue": "debalie"
+  },
+  {
+   "title": "Timm Knipt!",
+   "start": "2027-01-05T18:00+01:00",
+   "url": "https://denieuweanita.nl/agenda/timm-knipt-24/",
+   "venue": "anita"
+  },
+  {
+   "title": "Martin’s Monthly Pencil Parlour",
+   "start": "2027-01-05T19:30+01:00",
+   "url": "https://denieuweanita.nl/agenda/martins-monthly-pencil-parlour-13/",
+   "venue": "anita"
+  },
+  {
+   "title": "Tuesday Jam",
+   "start": "2027-01-05T22:00+01:00",
+   "url": "https://www.bimhuis.nl/agenda/tuesday-jam-299/",
+   "venue": "bimhuis"
+  },
+  {
+   "title": "Glen Matlock - Opening 50 Jaar Punk in Paradiso",
+   "start": "2027-01-06T19:00+01:00",
+   "end": "2027-01-06T21:00+01:00",
+   "url": "https://www.paradiso.nl/programma/opening-50-jaar-punk-in-paradiso/2959307",
+   "price": 19.77,
+   "venue": "paradiso"
+  },
+  {
+   "title": "Jett Rebel",
+   "start": "2027-01-07T18:30+01:00",
+   "end": "2027-01-07T20:30+01:00",
+   "url": "https://www.paradiso.nl/programma/jett-rebel/2885165",
+   "price": 33.3,
+   "venue": "paradiso"
+  },
+  {
+   "title": "Zonneprijs #4 Scout • Elaine • Angelo Benson • marion",
+   "start": "2027-01-07T18:30+01:00",
+   "end": "2027-01-07T20:30+01:00",
+   "url": "https://www.paradiso.nl/programma/zonneprijs-4/2917950",
+   "price": 5.0,
+   "venue": "paradiso"
+  },
+  {
+   "title": "Joost Oomen & Kruidkoek",
+   "start": "2027-01-07T18:30+01:00",
+   "end": "2027-01-07T20:30+01:00",
+   "url": "https://www.paradiso.nl/programma/joost-oomen-kruidkoek/2932084",
+   "price": 21.2,
+   "venue": "paradiso"
+  },
+  {
+   "title": "Nutty Anita’s presents Martin Angolo",
+   "start": "2027-01-07T19:30+01:00",
+   "url": "https://denieuweanita.nl/agenda/nutty-anitas-presents-martin-angolo/",
+   "venue": "anita"
+  },
+  {
+   "title": "Gijs Idema’s Time-Lapse",
+   "start": "2027-01-07T20:30+01:00",
+   "url": "https://www.bimhuis.nl/agenda/gijs-idemas-time-lapse/",
+   "venue": "bimhuis"
+  },
+  {
+   "title": "Johnny & The Dinosaurs",
+   "start": "2027-01-08T18:30+01:00",
+   "end": "2027-01-08T20:30+01:00",
+   "url": "https://www.paradiso.nl/programma/johnny-the-dinosaurs/2949035",
+   "price": 15.0,
+   "venue": "paradiso"
+  },
+  {
+   "title": "ONE FINE MESS",
+   "start": "2027-01-08T19:00+01:00",
+   "end": "2027-01-08T23:59+01:00",
+   "url": "https://tolhuistuin.nl/evenementen/one-fine-mess-11",
+   "kind": "Muziek",
+   "venue": "tolhuistuin"
+  },
+  {
+   "title": "Van Dik Hout",
+   "start": "2027-01-08T19:30+01:00",
+   "end": "2027-01-08T21:30+01:00",
+   "url": "https://www.paradiso.nl/programma/van-dik-hout/2793300",
+   "price": 39.3,
+   "venue": "paradiso"
+  },
+  {
+   "title": "Total Joy + Tom Bruins + Sunset Society DJ…",
+   "start": "2027-01-08T20:00+01:00",
+   "url": "https://denieuweanita.nl/agenda/total-joy-tba-sunset-society-dj-team/",
+   "venue": "anita"
+  },
+  {
+   "title": "Martin Fondse ft. Femi Dawkins & Woodcraft – Wild Card",
+   "start": "2027-01-08T20:30+01:00",
+   "url": "https://www.bimhuis.nl/agenda/martin-fondse-ft-femi-dawkins-woodcraft-wild-card/",
+   "venue": "bimhuis"
+  },
+  {
+   "title": "gladde paling presenteert: VISSA",
+   "start": "2027-01-08T22:00+01:00",
+   "end": "2027-01-09T05:00+01:00",
+   "url": "https://www.melkweg.nl/nl/agenda/gladde-paling-presenteert-vissa-08-01-2027",
+   "kind": "Clubnacht",
+   "venue": "melkweg"
+  },
+  {
+   "title": "ICONIC",
+   "start": "2027-01-08T22:59+01:00",
+   "end": "2027-01-09T00:59+01:00",
+   "url": "https://www.paradiso.nl/programma/iconic/2924506",
+   "price": 10.5,
+   "venue": "paradiso"
+  },
+  {
+   "title": "Ademworkshop Amsterdam",
+   "start": "2027-01-09T00:00+01:00",
+   "url": "https://pllek.nl/workshop/ademsessie-amsterdam-2/",
+   "venue": "pllek"
+  },
+  {
+   "title": "Dine & DJ | DJ Marcelo Umaña",
+   "start": "2027-01-09T00:00+01:00",
+   "url": "https://pllek.nl/dine-dj/dine-dj-dj-marcelo-umana-7/",
+   "venue": "pllek"
+  },
+  {
+   "title": "HUMAN | De publieke tribune",
+   "start": "2027-01-09T14:30+01:00",
+   "end": "2027-01-09T16:00+01:00",
+   "url": "https://tolhuistuin.nl/evenementen/de-publieke-tribune-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2",
+   "kind": "Talk",
+   "venue": "tolhuistuin"
+  },
+  {
+   "title": "MATES & MASCara + DATE My MATE + FRXCTOSE DJ TEAM",
+   "start": "2027-01-09T17:00+01:00",
+   "end": "2027-01-09T23:00+01:00",
+   "url": "https://occii.org/events/mates-mascara-2027/",
+   "price": 10.5,
+   "venue": "occii"
+  },
+  {
+   "title": "Loïs Lane",
+   "start": "2027-01-09T19:00+01:00",
+   "url": "https://www.melkweg.nl/nl/agenda/lois-lane-09-01-2027",
+   "kind": "Concert",
+   "venue": "melkweg"
+  },
+  {
+   "title": "Samya presents: Filmhits Sing-Along",
+   "start": "2027-01-09T19:00+01:00",
+   "url": "https://www.melkweg.nl/nl/agenda/samya-presents-filmhits-sing-along-09-01-2027",
+   "kind": "Concert",
+   "venue": "melkweg"
+  },
+  {
+   "title": "Hart Verloren",
+   "start": "2027-01-09T20:00+01:00",
+   "end": "2027-01-10T00:00+01:00",
+   "url": "https://www.melkweg.nl/nl/agenda/hart-verloren-09-01-2027",
+   "kind": "Clubnacht",
+   "venue": "melkweg"
+  },
+  {
+   "title": "Fromas!",
+   "start": "2027-01-09T20:00+01:00",
+   "url": "https://denieuweanita.nl/agenda/fromas/",
+   "venue": "anita"
+  },
+  {
+   "title": "Jazzfest Minifest: ZHIN, Hermine Deurloo & Anton Goudsmit, NAUSYQA",
+   "start": "2027-01-09T20:30+01:00",
+   "url": "https://www.bimhuis.nl/agenda/jazzfest-minifest-zihn-hermine-deurloo-anton-goudsmit-nausqya/",
+   "venue": "bimhuis"
+  },
+  {
+   "title": "Homohop",
+   "start": "2027-01-09T23:00+01:00",
+   "end": "2027-01-10T05:00+01:00",
+   "url": "https://www.melkweg.nl/nl/agenda/homohop-09-01-2027",
+   "kind": "Clubnacht",
+   "venue": "melkweg"
+  },
+  {
+   "title": "Yogales Amsterdam met uitzicht | Vinyasa Flow",
+   "start": "2027-01-10T00:00+01:00",
+   "url": "https://pllek.nl/yoga/yogales-amsterdam-met-uitzicht-vinyasa-flow-5/",
+   "venue": "pllek"
+  },
+  {
+   "title": "Ruige Rakkers Pllek | Circus Kristal",
+   "start": "2027-01-10T00:00+01:00",
+   "url": "https://pllek.nl/ruige-rakkers/ruige-rakkers-circus-kristal/",
+   "venue": "pllek"
+  },
+  {
+   "title": "Indie Game Developers",
+   "start": "2027-01-10T13:30+01:00",
+   "url": "https://denieuweanita.nl/agenda/indie-game-developers-3/",
+   "venue": "anita"
+  },
+  {
+   "title": "Oorkaan familieconcert: BAAS met Guy Salamon Trio",
+   "start": "2027-01-10T14:30+01:00",
+   "url": "https://www.bimhuis.nl/agenda/oorkaan-familieconcert-baas-met-guy-salamon-trio/",
+   "venue": "bimhuis"
+  },
+  {
+   "title": "Amsterdamse Impro Jam",
+   "start": "2027-01-10T19:00+01:00",
+   "url": "https://denieuweanita.nl/agenda/amsterdamse-impro-jam-5/",
+   "venue": "anita"
+  },
+  {
+   "title": "Fiber Factory",
+   "start": "2027-01-11T18:00+01:00",
+   "url": "https://denieuweanita.nl/agenda/fiber-factory-9/",
+   "venue": "anita"
+  },
+  {
+   "title": "Cinemanita",
+   "start": "2027-01-11T20:00+01:00",
+   "url": "https://denieuweanita.nl/agenda/cinemanita-80/",
+   "venue": "anita"
+  },
+  {
+   "title": "Cheeky Monday: GRIDLOK!",
+   "start": "2027-01-11T23:00+01:00",
+   "end": "2027-01-12T04:00+01:00",
+   "url": "https://www.melkweg.nl/nl/agenda/cheeky-11-01-2027",
+   "kind": "Clubnacht",
+   "venue": "melkweg"
+  },
+  {
+   "title": "Timm Knipt!",
+   "start": "2027-01-12T18:00+01:00",
+   "url": "https://denieuweanita.nl/agenda/timm-knipt-25/",
+   "venue": "anita"
+  },
+  {
+   "title": "Afterhours",
+   "start": "2027-01-12T19:00+01:00",
+   "url": "https://www.melkweg.nl/nl/agenda/afterhours-12-01-2027",
+   "kind": "Concert",
+   "venue": "melkweg"
+  },
+  {
+   "title": "Gedaagd voor genocide",
+   "start": "2027-01-12T20:00+01:00",
+   "url": "https://debalie.nl/programma/gedaagd-voor-genocide-12-01-2027/",
+   "venue": "debalie"
+  },
+  {
+   "title": "Tuesday Jam",
+   "start": "2027-01-12T22:00+01:00",
+   "url": "https://www.bimhuis.nl/agenda/tuesday-jam-301/",
+   "venue": "bimhuis"
+  },
+  {
+   "title": "Techno Tuesday: Dexon",
+   "start": "2027-01-12T23:30+01:00",
+   "end": "2027-01-13T05:00+01:00",
+   "url": "https://www.melkweg.nl/nl/agenda/techno-tuesday-dexon-12-01-2027",
+   "kind": "Clubnacht",
+   "venue": "melkweg"
+  },
+  {
+   "title": "CinéDialoog: Alleen met jenever",
+   "start": "2027-01-13T20:00+01:00",
+   "url": "https://debalie.nl/programma/cinedialoog-alleen-met-jenever-13-01-2027/",
+   "venue": "debalie"
+  },
+  {
+   "title": "Het Metabolisme van Verlies",
+   "start": "2027-01-13T20:00+01:00",
+   "end": "2027-01-13T22:00+01:00",
+   "url": "https://tolhuistuin.nl/evenementen/het-metabolisme-van-verlies-2",
+   "price": 7.5,
+   "kind": "Talk",
+   "venue": "tolhuistuin"
+  },
+  {
+   "title": "De avond van de filmmuziek: DEAL & Meet Me in Venice",
+   "start": "2027-01-14T20:00+01:00",
+   "url": "https://debalie.nl/programma/de-avond-van-de-filmmuziek-deal-meet-me-in-venice-14-01-2027/",
+   "venue": "debalie"
+  },
+  {
+   "title": "Amir ElSaffar New Quartet",
+   "start": "2027-01-14T20:30+01:00",
+   "url": "https://www.bimhuis.nl/agenda/amir-elsaffar-new-quartet/",
+   "venue": "bimhuis"
+  },
+  {
+   "title": "Dine & DJ | DJ Marcelo Umaña",
+   "start": "2027-01-15T00:00+01:00",
+   "url": "https://pllek.nl/dine-dj/dine-dj-dj-marcelo-umana-7/",
+   "venue": "pllek"
+  },
+  {
+   "title": "Opening: Class of Fidelio",
+   "start": "2027-01-15T17:00+01:00",
+   "end": "2027-01-15T21:00+01:00",
+   "url": "https://www.melkweg.nl/nl/agenda/opening-class-of-fidelio-15-01-2027",
+   "kind": "Expositie",
+   "venue": "melkweg"
+  },
+  {
+   "title": "Plein Publiek: Dana Nechushtan",
+   "start": "2027-01-15T17:30+01:00",
+   "url": "https://debalie.nl/programma/plein-publiek-dana-nechushtan-15-01-2027/",
+   "venue": "debalie"
+  },
+  {
+   "title": "80's verantwoord",
+   "start": "2027-01-15T19:00+01:00",
+   "end": "2027-01-15T23:00+01:00",
+   "url": "https://www.melkweg.nl/nl/agenda/80s-verantwoord-15-01-2027",
+   "kind": "Clubnacht",
+   "venue": "melkweg"
+  },
+  {
+   "title": "CinéDialoog: How to Catch a Butterfly",
+   "start": "2027-01-15T19:30+01:00",
+   "url": "https://debalie.nl/programma/cinedialoog-how-to-catch-a-butterfly-15-01-2027/",
+   "venue": "debalie"
+  },
+  {
+   "title": "Jared Diamond: How to Save a Society",
+   "start": "2027-01-15T20:00+01:00",
+   "url": "https://debalie.nl/programma/jared-diamond-how-to-save-a-society-15-01-2027/",
+   "venue": "debalie"
+  },
+  {
+   "title": "Good Times: Disco from The Egg",
+   "start": "2027-01-15T20:00+01:00",
+   "url": "https://denieuweanita.nl/agenda/good-times-disco-from-the-egg/",
+   "venue": "anita"
+  },
+  {
+   "title": "VÉR (HU) + RETORSION (HU) + BLOED + IMRA",
+   "start": "2027-01-15T20:00+01:00",
+   "end": "2027-01-15T23:30+01:00",
+   "url": "https://occii.org/events/terror-over-amsterdam/",
+   "price": 12.5,
+   "venue": "occii"
+  },
+  {
+   "title": "Jelle Roozenburg’s Bonsai Orchestra",
+   "start": "2027-01-15T20:30+01:00",
+   "url": "https://www.bimhuis.nl/agenda/jelle-roozenburgs-bonsai-orchestra/",
+   "venue": "bimhuis"
+  },
+  {
+   "title": "Dine & DJ | DJ Marcelo Umaña",
+   "start": "2027-01-16T00:00+01:00",
+   "url": "https://pllek.nl/dine-dj/dine-dj-dj-marcelo-umana-7/",
+   "venue": "pllek"
+  },
+  {
+   "title": "Class of Fidelio",
+   "start": "2027-01-16T09:00+01:00",
+   "end": "2027-02-21T09:00+01:00",
+   "url": "https://www.melkweg.nl/nl/agenda/class-of-fidelio-16-01-2027",
+   "kind": "Expositie",
+   "venue": "melkweg"
+  },
+  {
+   "title": "HUMAN | De publieke tribune",
+   "start": "2027-01-16T14:30+01:00",
+   "end": "2027-01-16T16:00+01:00",
+   "url": "https://tolhuistuin.nl/evenementen/de-publieke-tribune-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2",
+   "kind": "Talk",
+   "venue": "tolhuistuin"
+  },
+  {
+   "title": "WRONG MAN (BE) + FEAR OF SIN (DE) + EXHALE + LEAP OF FAITH (DE) + FLYSSA (فليسة)",
+   "start": "2027-01-16T19:00+01:00",
+   "end": "2027-01-16T23:30+01:00",
+   "url": "https://occii.org/events/wak-4-yr/",
+   "price": 13.5,
+   "venue": "occii"
+  },
+  {
+   "title": "Smells Like Nirvana",
+   "start": "2027-01-16T19:30+01:00",
+   "url": "https://www.melkweg.nl/nl/agenda/smells-like-nirvana-16-01-2027",
+   "kind": "Concert",
+   "venue": "melkweg"
+  },
+  {
+   "title": "Meer of minder mening?",
+   "start": "2027-01-16T20:00+01:00",
+   "url": "https://debalie.nl/programma/meer-of-minder-mening-16-01-2027/",
+   "venue": "debalie"
+  },
+  {
+   "title": "De Delegatie album release + Slome Poema +…",
+   "start": "2027-01-16T20:00+01:00",
+   "url": "https://denieuweanita.nl/agenda/de-delegatie-album-release-slome-poema-bolster/",
+   "venue": "anita"
+  },
+  {
+   "title": "Moor Mother Translations Ensemble",
+   "start": "2027-01-16T20:30+01:00",
+   "url": "https://www.bimhuis.nl/agenda/moor-mother-translations-ensemble/",
+   "venue": "bimhuis"
+  },
+  {
+   "title": "Disco Snolly",
+   "start": "2027-01-16T21:00+01:00",
+   "end": "2027-01-17T02:00+01:00",
+   "url": "https://www.melkweg.nl/nl/agenda/disco-snolly-16-01-2027",
+   "kind": "Clubnacht",
+   "venue": "melkweg"
+  },
+  {
+   "title": "Cybersex presents:",
+   "start": "2027-01-16T23:00+01:00",
+   "end": "2027-01-17T05:00+01:00",
+   "url": "https://www.melkweg.nl/nl/agenda/cybersex-presents-16-01-2027",
+   "kind": "Clubnacht",
+   "venue": "melkweg"
+  },
+  {
+   "title": "Nutty Anita",
+   "start": "2027-01-17T00:00+01:00",
+   "url": "https://denieuweanita.nl/agenda/nutty-anita-4/",
+   "venue": "anita"
+  },
+  {
+   "title": "Yogales Amsterdam met uitzicht | Vinyasa Flow",
+   "start": "2027-01-17T00:00+01:00",
+   "url": "https://pllek.nl/yoga/yogales-amsterdam-met-uitzicht-vinyasa-flow-5/",
+   "venue": "pllek"
+  },
+  {
+   "title": "Ruige Rakkers Pllek | Technika10",
+   "start": "2027-01-17T00:00+01:00",
+   "url": "https://pllek.nl/ruige-rakkers/ruige-rakkers-pllek-technika10/",
+   "venue": "pllek"
+  },
+  {
+   "title": "NEW ENERGY | Kunst expositie",
+   "start": "2027-01-17T10:30+01:00",
+   "end": "2027-01-17T23:00+01:00",
+   "url": "https://tolhuistuin.nl/evenementen/new-energy-2",
+   "kind": "Kunst",
+   "venue": "tolhuistuin"
+  },
+  {
+   "title": "Philipp Rüttgers Trio – Re: Satie, Picturing the Invisible",
+   "start": "2027-01-17T14:30+01:00",
+   "url": "https://www.bimhuis.nl/agenda/philipp-ruttgers-trio-re-satie-picturing-the-invisible/",
+   "venue": "bimhuis"
+  },
+  {
+   "title": "Operatie Interview: Sharon Dijksma",
+   "start": "2027-01-17T16:00+01:00",
+   "url": "https://debalie.nl/programma/operatie-interview-sharon-dijksma-17-01-2027/",
+   "venue": "debalie"
+  },
+  {
+   "title": "Isaiah Rashad",
+   "start": "2027-01-17T19:00+01:00",
+   "url": "https://www.melkweg.nl/nl/agenda/isaiah-rashad-17-01-2027",
+   "kind": "Concert",
+   "venue": "melkweg"
+  },
+  {
+   "title": "Kassa Overall",
+   "start": "2027-01-17T20:30+01:00",
+   "url": "https://www.bimhuis.nl/agenda/kassa-overall/",
+   "venue": "bimhuis"
+  },
+  {
+   "title": "Sawyer Hill",
+   "start": "2027-01-17T20:30+01:00",
+   "url": "https://tolhuistuin.nl/evenementen/sawyer-hill",
+   "kind": "Muziek",
+   "venue": "tolhuistuin"
+  },
+  {
+   "title": "Fiber Factory",
+   "start": "2027-01-18T18:00+01:00",
+   "url": "https://denieuweanita.nl/agenda/fiber-factory-10/",
+   "venue": "anita"
+  },
+  {
+   "title": "Isaiah Rashad",
+   "start": "2027-01-18T19:00+01:00",
+   "url": "https://www.melkweg.nl/nl/agenda/isaiah-rashad-18-01-2027",
+   "kind": "Concert",
+   "venue": "melkweg"
+  },
+  {
+   "title": "Den Uyl-lezing 2027 door Femke Halsema",
+   "start": "2027-01-18T20:00+01:00",
+   "url": "https://debalie.nl/programma/den-uyl-lezing-2027-door-femke-halsema-18-01-2027/",
+   "venue": "debalie"
+  },
+  {
+   "title": "Cinemanita",
+   "start": "2027-01-18T20:00+01:00",
+   "url": "https://denieuweanita.nl/agenda/cinemanita-81/",
+   "venue": "anita"
+  },
+  {
+   "title": "Cheeky Monday: MRM COLLECTIVE!",
+   "start": "2027-01-18T23:00+01:00",
+   "end": "2027-01-19T04:00+01:00",
+   "url": "https://www.melkweg.nl/nl/agenda/cheeky-18-01-2027",
+   "kind": "Clubnacht",
+   "venue": "melkweg"
+  },
+  {
+   "title": "Timm Knipt!",
+   "start": "2027-01-19T18:00+01:00",
+   "url": "https://denieuweanita.nl/agenda/timm-knipt-26/",
+   "venue": "anita"
+  },
+  {
+   "title": "Reizen naar Droomland Koerdistan",
+   "start": "2027-01-19T20:00+01:00",
+   "url": "https://debalie.nl/programma/reizen-naar-droomland-koerdistan-19-01-2027/",
+   "venue": "debalie"
+  },
+  {
+   "title": "Tuesday Jam",
+   "start": "2027-01-19T22:00+01:00",
+   "url": "https://www.bimhuis.nl/agenda/tuesday-jam-304/",
+   "venue": "bimhuis"
+  },
+  {
+   "title": "Techno Tuesday: Juan Sanchez & Dexon extended sets",
+   "start": "2027-01-19T23:30+01:00",
+   "end": "2027-01-20T05:00+01:00",
+   "url": "https://www.melkweg.nl/nl/agenda/techno-tuesday-juan-sanchez-dexon-extended-sets-19-01-2027",
+   "kind": "Clubnacht",
+   "venue": "melkweg"
+  },
+  {
+   "title": "Temps Perdu #3",
+   "start": "2027-01-20T19:00+01:00",
+   "url": "https://denieuweanita.nl/agenda/temps-perdu-3/",
+   "venue": "anita"
+  },
+  {
+   "title": "Grand Theft Baudrillard: schiet de satire van GTA VI nog raak?",
+   "start": "2027-01-20T20:00+01:00",
+   "url": "https://debalie.nl/programma/grand-theft-baudrillard-schiet-de-satire-van-gta-vi-nog-raak-20-01-2027/",
+   "venue": "debalie"
+  },
+  {
+   "title": "Ayra Starr",
+   "start": "2027-01-21T19:00+01:00",
+   "url": "https://www.melkweg.nl/nl/agenda/ayra-starr-21-01-2027",
+   "kind": "Concert",
+   "venue": "melkweg"
+  },
+  {
+   "title": "Charlotte Cardin: Midnight, Mon Amour - The Film (2026)",
+   "start": "2027-01-21T19:00+01:00",
+   "end": "2027-01-21T20:30+01:00",
+   "url": "https://www.melkweg.nl/nl/agenda/charlotte-cardin-midnight-mon-amour-the-film-2026-21-01-2027",
+   "kind": "Film",
+   "venue": "melkweg"
+  },
+  {
+   "title": "Van o.o naar hard: hoe een nieuwe generatie aan het drinken wordt geholpen",
+   "start": "2027-01-21T19:30+01:00",
+   "url": "https://debalie.nl/programma/van-o-o-naar-hard-hoe-een-nieuwe-generatie-aan-het-drinken-wordt-geholpen-21-01-2027/",
+   "venue": "debalie"
+  },
+  {
+   "title": "Jim en Daans bovenstebeste pubquiz",
+   "start": "2027-01-21T19:30+01:00",
+   "url": "https://denieuweanita.nl/agenda/jim-en-daans-bovenstebeste-pubquiz-39/",
+   "venue": "anita"
+  },
+  {
+   "title": "How to Catch a Butterfly",
+   "start": "2027-01-21T20:00+01:00",
+   "end": "2027-01-21T21:30+01:00",
+   "url": "https://tolhuistuin.nl/evenementen/how-to-catch-a-butterfly",
+   "price": 11.5,
+   "kind": "Talk",
+   "venue": "tolhuistuin"
+  },
+  {
+   "title": "Tomeka Reid Quartet",
+   "start": "2027-01-21T20:30+01:00",
+   "url": "https://www.bimhuis.nl/agenda/tomeka-reid-quartet/",
+   "venue": "bimhuis"
+  },
+  {
+   "title": "Dine & DJ | DJ Marcelo Umaña",
+   "start": "2027-01-22T00:00+01:00",
+   "url": "https://pllek.nl/dine-dj/dine-dj-dj-marcelo-umana-7/",
+   "venue": "pllek"
+  },
+  {
+   "title": "Plein Publiek: Asmae Amaddaou",
+   "start": "2027-01-22T17:30+01:00",
+   "url": "https://debalie.nl/programma/plein-publiek-asmae-amaddaou-22-01-2027/",
+   "venue": "debalie"
+  },
+  {
+   "title": "Shortcutz International Audience Award",
+   "start": "2027-01-22T19:00+01:00",
+   "end": "2027-01-22T21:30+01:00",
+   "url": "https://www.melkweg.nl/nl/agenda/shortctuz-international-audience-award-22-01-2027",
+   "kind": "Film",
+   "venue": "melkweg"
+  },
+  {
+   "title": "Kyle Alessandro",
+   "start": "2027-01-22T19:30+01:00",
+   "url": "https://www.melkweg.nl/nl/agenda/kyle-alessandro-22-01-2027",
+   "kind": "Concert",
+   "soldOut": true,
+   "venue": "melkweg"
+  },
+  {
+   "title": "TENDER NOISE w/ OPERATOR Radio - LIVE:: XICO + SLOWBLINK + FROM2",
+   "start": "2027-01-22T19:30+01:00",
+   "end": "2027-01-22T23:59+01:00",
+   "url": "https://occii.org/events/tender-noise-with-operator-radio/",
+   "price": 8.5,
+   "venue": "occii"
+  },
+  {
+   "title": "Fiesta Macumba",
+   "start": "2027-01-22T23:30+01:00",
+   "end": "2027-01-23T05:00+01:00",
+   "url": "https://www.melkweg.nl/nl/agenda/fiesta-macumba-22-01-2027",
+   "kind": "Clubnacht",
+   "venue": "melkweg"
+  },
+  {
+   "title": "Italorator",
+   "start": "2027-01-22T23:59+01:00",
+   "end": "2027-01-23T06:00+01:00",
+   "url": "https://www.melkweg.nl/nl/agenda/italorator-22-01-2027",
+   "kind": "Clubnacht",
+   "venue": "melkweg"
+  },
+  {
+   "title": "Dine & DJ | DJ Marcelo Umaña",
+   "start": "2027-01-23T00:00+01:00",
+   "url": "https://pllek.nl/dine-dj/dine-dj-dj-marcelo-umana-7/",
+   "venue": "pllek"
+  },
+  {
+   "title": "HUMAN | De publieke tribune",
+   "start": "2027-01-23T14:30+01:00",
+   "end": "2027-01-23T16:00+01:00",
+   "url": "https://tolhuistuin.nl/evenementen/de-publieke-tribune-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2",
+   "kind": "Talk",
+   "venue": "tolhuistuin"
+  },
+  {
+   "title": "Qmusic the Party - 4 Uur Fout",
+   "start": "2027-01-23T18:30+01:00",
+   "end": "2027-01-23T23:00+01:00",
+   "url": "https://www.melkweg.nl/nl/agenda/qmusic-the-party-4-uur-fout-23-01-2027",
+   "kind": "Clubnacht",
+   "venue": "melkweg"
+  },
+  {
+   "title": "Biga*Ranx",
+   "start": "2027-01-23T19:30+01:00",
+   "url": "https://www.melkweg.nl/nl/agenda/bigaranx-23-01-2027",
+   "kind": "Concert",
+   "soldOut": true,
+   "venue": "melkweg"
+  },
+  {
+   "title": "LET THEM EAT GLITTER!",
+   "start": "2027-01-23T20:00+01:00",
+   "url": "https://denieuweanita.nl/agenda/let-them-eat-glitter/",
+   "venue": "anita"
+  },
+  {
+   "title": "Ragdawl presents: “Split Tape” Album Release w/ The Medicines, Lifeless Past & Raw Desire + DJ Duo NO FUN",
+   "start": "2027-01-23T20:00+01:00",
+   "end": "2027-01-23T23:59+01:00",
+   "url": "https://occii.org/events/ragdawl-presents-split-album-release-w-the-medicines-lifeless-past-raw-desire-dj-no-fun/",
+   "price": 11.5,
+   "venue": "occii"
+  },
+  {
+   "title": "Gilla Band",
+   "start": "2027-01-23T20:30+01:00",
+   "url": "https://tolhuistuin.nl/evenementen/gilla-band",
+   "kind": "Muziek",
+   "venue": "tolhuistuin"
+  },
+  {
+   "title": "Only 10s",
+   "start": "2027-01-23T23:30+01:00",
+   "end": "2027-01-24T04:00+01:00",
+   "url": "https://www.melkweg.nl/nl/agenda/only-10s-23-01-2027",
+   "kind": "Clubnacht",
+   "venue": "melkweg"
+  },
+  {
+   "title": "Yogales Amsterdam met uitzicht | Vinyasa Flow",
+   "start": "2027-01-24T00:00+01:00",
+   "url": "https://pllek.nl/yoga/yogales-amsterdam-met-uitzicht-vinyasa-flow-5/",
+   "venue": "pllek"
+  },
+  {
+   "title": "Ruige Rakkers Pllek | Circus Kristal",
+   "start": "2027-01-24T00:00+01:00",
+   "url": "https://pllek.nl/ruige-rakkers/ruige-rakkers-pllek-circus-kristal/",
+   "venue": "pllek"
+  },
+  {
+   "title": "Wage War",
+   "start": "2027-01-24T19:00+01:00",
+   "url": "https://www.melkweg.nl/nl/agenda/wage-war-24-01-2027",
+   "kind": "Concert",
+   "venue": "melkweg"
+  },
+  {
+   "title": "Charlotte Cardin: Midnight, Mon Amour - The Film (2026)",
+   "start": "2027-01-24T19:00+01:00",
+   "end": "2027-01-24T20:30+01:00",
+   "url": "https://www.melkweg.nl/nl/agenda/charlotte-cardin-midnight-mon-amour-the-film-2026-24-01-2027",
+   "kind": "Film",
+   "venue": "melkweg"
+  },
+  {
+   "title": "KÖFN",
+   "start": "2027-01-24T19:30+01:00",
+   "url": "https://www.melkweg.nl/nl/agenda/kofn-24-01-2027",
+   "kind": "Concert",
+   "venue": "melkweg"
+  },
+  {
+   "title": "Turkish movie night",
+   "start": "2027-01-24T19:30+01:00",
+   "url": "https://denieuweanita.nl/agenda/turkish-movie-night/",
+   "venue": "anita"
+  },
+  {
+   "title": "Comedy Corner",
+   "start": "2027-01-24T20:00+01:00",
+   "end": "2027-01-24T22:30+01:00",
+   "url": "https://tolhuistuin.nl/evenementen/comedy-corner",
+   "price": 15,
+   "kind": "Overig",
+   "venue": "tolhuistuin"
+  },
+  {
+   "title": "TWEEDE OOG presents: Hit Like a Girl (US)",
+   "start": "2027-01-24T20:00+01:00",
+   "end": "2027-01-24T23:30+01:00",
+   "url": "https://occii.org/events/tweede-oog-hit-like-a-girl/",
+   "price": 10.5,
+   "venue": "occii"
+  },
+  {
+   "title": "Fiber Factory",
+   "start": "2027-01-25T18:00+01:00",
+   "url": "https://denieuweanita.nl/agenda/fiber-factory-11/",
+   "venue": "anita"
+  },
+  {
+   "title": "Journalistiek theater: Niet dakloos genoeg",
+   "start": "2027-01-25T20:00+01:00",
+   "url": "https://debalie.nl/programma/journalistiek-theater-een-gezin-zonder-thuis-25-01-2027/",
+   "venue": "debalie"
+  },
+  {
+   "title": "Cinemanita",
+   "start": "2027-01-25T20:00+01:00",
+   "url": "https://denieuweanita.nl/agenda/cinemanita-82/",
+   "venue": "anita"
+  },
+  {
+   "title": "Cheeky Monday: ANT TC1!",
+   "start": "2027-01-25T23:00+01:00",
+   "end": "2027-01-26T04:00+01:00",
+   "url": "https://www.melkweg.nl/nl/agenda/cheeky-25-01-2027",
+   "kind": "Clubnacht",
+   "venue": "melkweg"
+  },
+  {
+   "title": "Stephen Lynch",
+   "start": "2027-01-26T19:00+01:00",
+   "url": "https://www.melkweg.nl/nl/agenda/stephen-lynch-26-01-2027",
+   "kind": "Concert",
+   "venue": "melkweg"
+  },
+  {
+   "title": "Vrij Spel + Timm Knipt!",
+   "start": "2027-01-26T19:30+01:00",
+   "url": "https://denieuweanita.nl/agenda/vrij-spel-timm-knipt-11/",
+   "venue": "anita"
+  },
+  {
+   "title": "Goede voornemens: meer vlees",
+   "start": "2027-01-26T20:00+01:00",
+   "url": "https://debalie.nl/programma/goede-voornemens-meer-vlees-26-01-2027/",
+   "venue": "debalie"
+  },
+  {
+   "title": "Slow Pulp",
+   "start": "2027-01-26T20:30+01:00",
+   "url": "https://tolhuistuin.nl/evenementen/slow-pulp",
+   "kind": "Muziek",
+   "venue": "tolhuistuin"
+  },
+  {
+   "title": "Techno Tuesday: Jayzo",
+   "start": "2027-01-26T23:30+01:00",
+   "end": "2027-01-27T05:00+01:00",
+   "url": "https://www.melkweg.nl/nl/agenda/techno-tuesday-jayzo-26-01-2027",
+   "kind": "Clubnacht",
+   "venue": "melkweg"
+  },
+  {
+   "title": "Billy Preston: That's The Way God Planned It (2025)",
+   "start": "2027-01-27T19:00+01:00",
+   "end": "2027-01-27T21:00+01:00",
+   "url": "https://www.melkweg.nl/nl/agenda/billy-preston-thats-the-way-god-planned-it-2025-27-01-2027",
+   "kind": "Film",
+   "venue": "melkweg"
+  },
+  {
+   "title": "Journalistiek theater: Niet dakloos genoeg",
+   "start": "2027-01-27T19:30+01:00",
+   "url": "https://debalie.nl/programma/journalistiek-theater-niet-dakloos-genoeg-27-01-2027/",
+   "venue": "debalie"
+  },
+  {
+   "title": "Best slecht… voor een Nederlandse film",
+   "start": "2027-01-27T20:00+01:00",
+   "url": "https://debalie.nl/programma/best-slecht-voor-een-nederlandse-film-27-01-2027/",
+   "venue": "debalie"
+  },
+  {
+   "title": "DJ Habibeats",
+   "start": "2027-01-28T19:00+01:00",
+   "url": "https://www.melkweg.nl/nl/agenda/dj-habibeats-28-01-2027",
+   "kind": "Concert",
+   "venue": "melkweg"
+  },
+  {
+   "title": "Adamlar",
+   "start": "2027-01-28T19:30+01:00",
+   "url": "https://www.melkweg.nl/nl/agenda/adamlar-28-01-2027",
+   "kind": "Concert",
+   "venue": "melkweg"
+  },
+  {
+   "title": "Wie mag hier zijn? De dubbele Haagse houding in het migratiedebat",
+   "start": "2027-01-28T20:00+01:00",
+   "url": "https://debalie.nl/programma/wie-mag-hier-zijn-de-dubbele-haagse-houding-in-het-migratiedebat-28-01-2027/",
+   "venue": "debalie"
+  },
+  {
+   "title": "Dine & DJ | DJ Marcelo Umaña",
+   "start": "2027-01-29T00:00+01:00",
+   "url": "https://pllek.nl/dine-dj/dine-dj-dj-marcelo-umana-7/",
+   "venue": "pllek"
+  },
+  {
+   "title": "Plein Publiek: Pete Wu",
+   "start": "2027-01-29T17:30+01:00",
+   "url": "https://debalie.nl/programma/plein-publiek-pete-wu-29-01-2027/",
+   "venue": "debalie"
+  },
+  {
+   "title": "MICO",
+   "start": "2027-01-29T19:00+01:00",
+   "url": "https://www.melkweg.nl/nl/agenda/mico-29-01-2027",
+   "kind": "Concert",
+   "venue": "melkweg"
+  },
+  {
+   "title": "Dagny",
+   "start": "2027-01-29T19:30+01:00",
+   "url": "https://www.melkweg.nl/nl/agenda/dagny-29-01-2027",
+   "kind": "Concert",
+   "venue": "melkweg"
+  },
+  {
+   "title": "SAWA SAWA – The night belongs to all of us",
+   "start": "2027-01-29T19:30+01:00",
+   "end": "2027-01-29T22:45+01:00",
+   "url": "https://www.melkweg.nl/nl/agenda/sawa-sawa-the-night-belongs-to-all-of-us-29-01-2027",
+   "kind": "Alles",
+   "venue": "melkweg"
+  },
+  {
+   "title": "Lagos in NL",
+   "start": "2027-01-29T23:30+01:00",
+   "end": "2027-01-30T05:00+01:00",
+   "url": "https://www.melkweg.nl/nl/agenda/lagos-in-nl-29-01-2027",
+   "kind": "Clubnacht",
+   "venue": "melkweg"
+  },
+  {
+   "title": "Ademworkshop Amsterdam",
+   "start": "2027-01-30T00:00+01:00",
+   "url": "https://pllek.nl/workshop/ademsessie-amsterdam/",
+   "venue": "pllek"
+  },
+  {
+   "title": "Dine & DJ | DJ Marcelo Umaña",
+   "start": "2027-01-30T00:00+01:00",
+   "url": "https://pllek.nl/dine-dj/dine-dj-dj-marcelo-umana-7/",
+   "venue": "pllek"
+  },
+  {
+   "title": "HUMAN | De publieke tribune",
+   "start": "2027-01-30T14:30+01:00",
+   "end": "2027-01-30T16:00+01:00",
+   "url": "https://tolhuistuin.nl/evenementen/de-publieke-tribune-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2",
+   "kind": "Talk",
+   "venue": "tolhuistuin"
+  },
+  {
+   "title": "Striptopia",
+   "start": "2027-01-30T19:00+01:00",
+   "end": "2027-01-30T22:00+01:00",
+   "url": "https://www.melkweg.nl/nl/agenda/striptopia-30-01-2027",
+   "kind": "Theater",
+   "venue": "melkweg"
+  },
+  {
+   "title": "Never Die Vol. 001",
+   "start": "2027-01-30T19:00+01:00",
+   "end": "2027-01-30T23:59+01:00",
+   "url": "https://occii.org/events/never-die-vol-001/",
+   "price": 5.5,
+   "venue": "occii"
+  },
+  {
+   "title": "Blendsworld",
+   "start": "2027-01-30T23:00+01:00",
+   "end": "2027-01-31T06:00+01:00",
+   "url": "https://www.melkweg.nl/nl/agenda/blendsworld-30-01-2027",
+   "kind": "Clubnacht",
+   "venue": "melkweg"
+  },
+  {
+   "title": "TONY JUNIOR PRESENTS",
+   "start": "2027-01-30T23:00+01:00",
+   "end": "2027-01-31T06:00+01:00",
+   "url": "https://www.melkweg.nl/nl/agenda/tony-junior-presents-30-01-2027",
+   "kind": "Clubnacht",
+   "venue": "melkweg"
+  },
+  {
+   "title": "CARE Expo",
+   "start": "2027-01-31T00:00+01:00",
+   "end": "2027-01-31T23:30+01:00",
+   "url": "https://tolhuistuin.nl/evenementen/care-pop-up-expo",
+   "kind": "Kunst",
+   "venue": "tolhuistuin"
+  },
+  {
+   "title": "Yogales Amsterdam met uitzicht | Vinyasa Flow",
+   "start": "2027-01-31T00:00+01:00",
+   "url": "https://pllek.nl/yoga/yogales-amsterdam-met-uitzicht-vinyasa-flow-5/",
+   "venue": "pllek"
+  },
+  {
+   "title": "ART BATTLE PLLEK",
+   "start": "2027-01-31T00:00+01:00",
+   "url": "https://pllek.nl/link-in-bio/art-battle-pllek-2/",
+   "venue": "pllek"
+  },
+  {
+   "title": "Best of IDFA On Tour 2027",
+   "start": "2027-01-31T10:30+01:00",
+   "url": "https://debalie.nl/programma/best-of-idfa-on-tour-2027-31-01-2027/",
+   "venue": "debalie"
+  },
+  {
+   "title": "‘Je mag ook niks meer schrijven’",
+   "start": "2027-01-31T14:00+01:00",
+   "url": "https://debalie.nl/programma/je-mag-ook-niks-meer-schrijven-31-01-2027/",
+   "venue": "debalie"
+  },
+  {
+   "title": "Volkskrant op Zondag: de slag om de VVD",
+   "start": "2027-01-31T15:00+01:00",
+   "url": "https://debalie.nl/programma/volkskrant-op-zondag-de-slag-om-de-vvd-31-01-2027/",
+   "venue": "debalie"
+  },
+  {
+   "title": "almost monday",
+   "start": "2027-01-31T19:00+01:00",
+   "url": "https://www.melkweg.nl/nl/agenda/almost-monday-31-01-2027",
+   "kind": "Concert",
+   "venue": "melkweg"
+  },
+  {
+   "title": "Infloyd",
+   "start": "2027-01-31T19:30+01:00",
+   "url": "https://www.melkweg.nl/nl/agenda/infloyd-31-01-2027",
+   "kind": "Concert",
+   "venue": "melkweg"
+  },
+  {
+   "title": "Smut Slam Amsterdam – The gifts that…",
+   "start": "2027-01-31T19:30+01:00",
+   "url": "https://denieuweanita.nl/agenda/smut-slam-amsterdam-the-gifts-that-keep-on-giving/",
+   "venue": "anita"
+  },
+  {
+   "title": "Fiber Factory",
+   "start": "2027-02-01T18:00+01:00",
+   "url": "https://denieuweanita.nl/agenda/fiber-factory-12/",
+   "venue": "anita"
+  },
+  {
+   "title": "Shing02",
+   "start": "2027-02-01T19:30+01:00",
+   "url": "https://www.melkweg.nl/nl/agenda/shing02-01-02-2027",
+   "kind": "Concert",
+   "venue": "melkweg"
+  },
+  {
+   "title": "CinéDialoog: Rehearsals for a Revolution",
+   "start": "2027-02-01T19:30+01:00",
+   "url": "https://debalie.nl/programma/cinedialoog-rehearsals-for-a-revolution-01-02-2027/",
+   "venue": "debalie"
+  },
+  {
+   "title": "Cinemanita",
+   "start": "2027-02-01T20:00+01:00",
+   "url": "https://denieuweanita.nl/agenda/cinemanita-83/",
+   "venue": "anita"
+  },
+  {
+   "title": "La La Brooks of The Crystals",
+   "start": "2027-02-01T20:30+01:00",
+   "url": "https://tolhuistuin.nl/evenementen/la-la-brooks-of-the-crystals",
+   "kind": "Muziek",
+   "venue": "tolhuistuin"
+  },
+  {
+   "title": "Timm Knipt!",
+   "start": "2027-02-02T18:00+01:00",
+   "url": "https://denieuweanita.nl/agenda/timm-knipt-27/",
+   "venue": "anita"
+  },
+  {
+   "title": "Basement",
+   "start": "2027-02-02T19:00+01:00",
+   "url": "https://www.melkweg.nl/nl/agenda/basement-02-02-2027",
+   "kind": "Concert",
+   "venue": "melkweg"
+  },
+  {
+   "title": "Odetari",
+   "start": "2027-02-02T19:30+01:00",
+   "url": "https://www.melkweg.nl/nl/agenda/odetari-02-02-2027",
+   "kind": "Concert",
+   "soldOut": true,
+   "venue": "melkweg"
+  },
+  {
+   "title": "Martin’s Monthly Pencil Parlour",
+   "start": "2027-02-02T19:30+01:00",
+   "url": "https://denieuweanita.nl/agenda/martins-monthly-pencil-parlour-14/",
+   "venue": "anita"
+  },
+  {
+   "title": "Nationaal Gesprek over Vrijheid: René Paas",
+   "start": "2027-02-03T00:00+01:00",
+   "url": "https://debalie.nl/programma/nationaal-gesprek-over-vrijheid-rene-paas-03-02-2027/",
+   "venue": "debalie"
+  },
+  {
+   "title": "HENGE",
+   "start": "2027-02-03T19:30+01:00",
+   "url": "https://www.melkweg.nl/nl/agenda/henge-03-02-2027",
+   "kind": "Concert",
+   "soldOut": true,
+   "venue": "melkweg"
+  },
+  {
+   "title": "Hoe ga je als VvE van het gas af (en voorkom je burenruzie)?",
+   "start": "2027-02-03T19:30+01:00",
+   "url": "https://debalie.nl/programma/hoe-ga-je-als-vve-van-het-gas-af-en-voorkom-je-burenruzie-03-02-2027/",
+   "venue": "debalie"
+  },
+  {
+   "title": "Alles is kopij: hoe eerlijk mag de schrijver zijn?",
+   "start": "2027-02-03T20:00+01:00",
+   "url": "https://debalie.nl/programma/alles-is-kopij-hoe-eerlijk-mag-de-schrijver-zijn-03-02-2027/",
+   "venue": "debalie"
+  },
+  {
+   "title": "Filosofie voor het Leven met Stine Jensen",
+   "start": "2027-02-03T20:00+01:00",
+   "end": "2027-02-03T22:00+01:00",
+   "url": "https://tolhuistuin.nl/evenementen/filosofie-voor-het-leven-met-stine-jensen",
+   "price": 15,
+   "kind": "Overig",
+   "venue": "tolhuistuin"
+  },
+  {
+   "title": "Rumours Live: The Music of Fleetwood Mac performed by The Cosmic Carnival",
+   "start": "2027-02-04T19:00+01:00",
+   "url": "https://www.melkweg.nl/nl/agenda/50-years-of-rumours-04-02-2027",
+   "kind": "Concert",
+   "venue": "melkweg"
+  },
+  {
+   "title": "DIKKE",
+   "start": "2027-02-04T19:30+01:00",
+   "url": "https://www.melkweg.nl/nl/agenda/dikke-04-02-2027",
+   "kind": "Concert",
+   "soldOut": true,
+   "venue": "melkweg"
+  },
+  {
+   "title": "Satin Jackets",
+   "start": "2027-02-04T19:30+01:00",
+   "url": "https://www.melkweg.nl/nl/agenda/satin-jackets-04-02-2027",
+   "kind": "Concert",
+   "venue": "melkweg"
+  },
+  {
+   "title": "Nutty Anita’s THIRTEEN year party!",
+   "start": "2027-02-04T19:30+01:00",
+   "url": "https://denieuweanita.nl/agenda/nutty-anitas-thirteen-year-party/",
+   "venue": "anita"
+  },
+  {
+   "title": "Mansur Brown",
+   "start": "2027-02-04T20:30+01:00",
+   "url": "https://tolhuistuin.nl/evenementen/mansur-brown-2",
+   "kind": "Muziek",
+   "venue": "tolhuistuin"
+  },
+  {
+   "title": "Elder",
+   "start": "2027-02-05T19:00+01:00",
+   "url": "https://www.melkweg.nl/nl/agenda/elder-05-02-2027",
+   "kind": "Concert",
+   "venue": "melkweg"
+  },
+  {
+   "title": "ALTÉGO",
+   "start": "2027-02-05T19:00+01:00",
+   "url": "https://www.melkweg.nl/nl/agenda/altego-05-02-2027",
+   "kind": "Clubnacht",
+   "soldOut": true,
+   "venue": "melkweg"
+  },
+  {
+   "title": "Dirty Honey",
+   "start": "2027-02-05T19:30+01:00",
+   "url": "https://www.melkweg.nl/nl/agenda/dirty-honey-05-02-2027",
+   "kind": "Concert",
+   "venue": "melkweg"
+  },
+  {
+   "title": "HIDDEN AGENDA BIRTHDAY BASH",
+   "start": "2027-02-05T20:00+01:00",
+   "url": "https://denieuweanita.nl/agenda/hidden-agenda-birthday-bash/",
+   "venue": "anita"
+  },
+  {
+   "title": "12FU PRESENTS: APÉRO (DE/FR) + THE PROTOS (NL) + LOVEBOMB (DE) + DJ GIRLS TO THE FRONT",
+   "start": "2027-02-05T20:00+01:00",
+   "end": "2027-02-05T23:59+01:00",
+   "url": "https://occii.org/events/12fu-apero-protos-lovebomb-dj-gttf/",
+   "price": 10.5,
+   "venue": "occii"
+  },
+  {
+   "title": "Dusky",
+   "start": "2027-02-05T23:59+01:00",
+   "end": "2027-02-06T05:00+01:00",
+   "url": "https://www.melkweg.nl/nl/agenda/dusky-05-02-2027",
+   "kind": "Clubnacht",
+   "venue": "melkweg"
+  },
+  {
+   "title": "JAZZY invites",
+   "start": "2027-02-05T23:59+01:00",
+   "end": "2027-02-06T05:00+01:00",
+   "url": "https://www.melkweg.nl/nl/agenda/jazzy-invites-05-02-2027",
+   "kind": "Clubnacht",
+   "venue": "melkweg"
+  },
+  {
+   "title": "Human Rights in Focus: Repression in Hong Kong and beyond",
+   "start": "2027-02-06T13:30+01:00",
+   "url": "https://debalie.nl/programma/human-rights-in-focus-crackdown-in-china-06-02-2027/",
+   "venue": "debalie"
+  },
+  {
+   "title": "HUMAN | De publieke tribune",
+   "start": "2027-02-06T14:30+01:00",
+   "end": "2027-02-06T16:00+01:00",
+   "url": "https://tolhuistuin.nl/evenementen/de-publieke-tribune-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2",
+   "kind": "Talk",
+   "venue": "tolhuistuin"
+  },
+  {
+   "title": "VroegZat",
+   "start": "2027-02-06T19:00+01:00",
+   "end": "2027-02-06T23:00+01:00",
+   "url": "https://www.melkweg.nl/nl/agenda/vroegzat-06-02-2027",
+   "kind": "Clubnacht",
+   "venue": "melkweg"
+  },
+  {
+   "title": "Babette Labeij",
+   "start": "2027-02-06T19:30+01:00",
+   "end": "2027-02-06T21:00+01:00",
+   "url": "https://www.melkweg.nl/nl/agenda/babette-labeij-06-02-2027",
+   "kind": "Concert",
+   "venue": "melkweg"
+  },
+  {
+   "title": "THE FIENDS OF DOPE ISLAND",
+   "start": "2027-02-06T20:00+01:00",
+   "url": "https://denieuweanita.nl/agenda/the-fiends-of-dope-island/",
+   "venue": "anita"
+  },
+  {
+   "title": "Curated by Ivy Lab",
+   "start": "2027-02-06T23:30+01:00",
+   "end": "2027-02-07T06:00+01:00",
+   "url": "https://www.melkweg.nl/nl/agenda/curated-by-ivy-lab-06-02-2027",
+   "kind": "Clubnacht",
+   "venue": "melkweg"
+  },
+  {
+   "title": "TDJ",
+   "start": "2027-02-06T23:59+01:00",
+   "end": "2027-02-07T05:00+01:00",
+   "url": "https://www.melkweg.nl/nl/agenda/tdj-06-02-2027",
+   "kind": "Clubnacht",
+   "venue": "melkweg"
+  },
+  {
+   "title": "Olá Brazil! Carnaval",
+   "start": "2027-02-06T23:59+01:00",
+   "end": "2027-02-07T05:00+01:00",
+   "url": "https://www.melkweg.nl/nl/agenda/ola-brazil-carnaval-06-02-2027",
+   "kind": "Clubnacht",
+   "venue": "melkweg"
+  },
+  {
+   "title": "Best of IDFA On Tour 2027",
+   "start": "2027-02-07T10:30+01:00",
+   "url": "https://debalie.nl/programma/best-of-idfa-on-tour-2027-2-07-02-2027/",
+   "venue": "debalie"
+  },
+  {
+   "title": "Ecco2k",
+   "start": "2027-02-07T19:00+01:00",
+   "url": "https://www.melkweg.nl/nl/agenda/ecco2k-07-02-2027",
+   "kind": "Concert",
+   "soldOut": true,
+   "venue": "melkweg"
+  },
+  {
+   "title": "Keywest",
+   "start": "2027-02-07T19:30+01:00",
+   "url": "https://www.melkweg.nl/nl/agenda/keywest-07-02-2027",
+   "kind": "Concert",
+   "venue": "melkweg"
+  },
+  {
+   "title": "Lauren Sanderson",
+   "start": "2027-02-07T19:30+01:00",
+   "url": "https://www.melkweg.nl/nl/agenda/lauren-sanderson-07-02-2027",
+   "kind": "Concert",
+   "venue": "melkweg"
+  },
+  {
+   "title": "ALTÉGO",
+   "start": "2027-02-08T19:00+01:00",
+   "url": "https://www.melkweg.nl/nl/agenda/altego-08-02-2027",
+   "kind": "Clubnacht",
+   "venue": "melkweg"
+  },
+  {
+   "title": "Nocturnal Effigy (US) + Erythrite Throne (CA) + Sceptre of the Fading Dawn (AU)",
+   "start": "2027-02-08T20:00+01:00",
+   "end": "2027-02-08T23:00+01:00",
+   "url": "https://occii.org/events/nocturnal-effigy/",
+   "price": 10.5,
+   "venue": "occii"
+  },
+  {
+   "title": "TX2",
+   "start": "2027-02-09T19:30+01:00",
+   "url": "https://www.melkweg.nl/nl/agenda/tx2-09-02-2027",
+   "kind": "Concert",
+   "venue": "melkweg"
+  },
+  {
+   "title": "Kaylee Rose",
+   "start": "2027-02-10T19:30+01:00",
+   "url": "https://www.melkweg.nl/nl/agenda/kaylee-rose-10-02-2027",
+   "kind": "Concert",
+   "venue": "melkweg"
+  },
+  {
+   "title": "The Future of Palestine?",
+   "start": "2027-02-10T20:00+01:00",
+   "url": "https://debalie.nl/programma/the-future-of-palestine-10-02-2027/",
+   "venue": "debalie"
+  },
+  {
+   "title": "Jim en Daans bovenstebeste pubquiz",
+   "start": "2027-02-11T19:30+01:00",
+   "url": "https://denieuweanita.nl/agenda/jim-en-daans-bovenstebeste-pubquiz-40/",
+   "venue": "anita"
+  },
+  {
+   "title": "Fat Dog",
+   "start": "2027-02-12T19:00+01:00",
+   "url": "https://www.melkweg.nl/nl/agenda/fat-dog-12-02-2027",
+   "kind": "Concert",
+   "venue": "melkweg"
+  },
+  {
+   "title": "ONE FINE MESS",
+   "start": "2027-02-12T19:00+01:00",
+   "end": "2027-02-12T23:59+01:00",
+   "url": "https://tolhuistuin.nl/evenementen/one-fine-mess-12",
+   "kind": "Muziek",
+   "venue": "tolhuistuin"
+  },
+  {
+   "title": "Alex Sampson",
+   "start": "2027-02-12T19:30+01:00",
+   "url": "https://www.melkweg.nl/nl/agenda/alex-sampson-12-02-2027",
+   "kind": "Concert",
+   "soldOut": true,
+   "venue": "melkweg"
+  },
+  {
+   "title": "Fulu Miziki",
+   "start": "2027-02-12T20:30+01:00",
+   "url": "https://tolhuistuin.nl/evenementen/fulu-miziki",
+   "kind": "Muziek",
+   "venue": "tolhuistuin"
+  },
+  {
+   "title": "HUMAN | De publieke tribune",
+   "start": "2027-02-13T14:30+01:00",
+   "end": "2027-02-13T16:00+01:00",
+   "url": "https://tolhuistuin.nl/evenementen/de-publieke-tribune-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2",
+   "kind": "Talk",
+   "venue": "tolhuistuin"
+  },
+  {
+   "title": "Siggy & D1ns",
+   "start": "2027-02-13T19:30+01:00",
+   "url": "https://www.melkweg.nl/nl/agenda/siggy-d1ns-11-09-2026",
+   "kind": "Concert",
+   "venue": "melkweg"
+  },
+  {
+   "title": "Carnaval - Baile da Bossa 2027",
+   "start": "2027-02-13T20:00+01:00",
+   "end": "2027-02-14T02:00+01:00",
+   "url": "https://www.melkweg.nl/nl/agenda/carnaval-13-02-2027",
+   "kind": "Clubnacht",
+   "venue": "melkweg"
+  },
+  {
+   "title": "ADULIS w/ SEMERE WELDAY, ADA RAVE, OSCAR JAN HOOGLAND, BJØRK SEMEY & MARCOS BAGGIANI + TRIO MOOR, HOOGLAND & FERRAGUTTI + HARALD AUSTBØ",
+   "start": "2027-02-13T20:30+01:00",
+   "end": "2027-02-13T23:30+01:00",
+   "url": "https://occii.org/events/adulis/",
+   "price": 8.5,
+   "venue": "occii"
+  },
+  {
+   "title": "EAST",
+   "start": "2027-02-13T23:30+01:00",
+   "url": "https://www.melkweg.nl/nl/agenda/east-13-02-2027",
+   "kind": "Clubnacht",
+   "venue": "melkweg"
+  },
+  {
+   "title": "Best of IDFA On Tour 2027",
+   "start": "2027-02-14T10:30+01:00",
+   "url": "https://debalie.nl/programma/best-of-idfa-on-tour-2027-3-14-02-2027/",
+   "venue": "debalie"
+  },
+  {
+   "title": "Frankie Stew & Harvey Gunn",
+   "start": "2027-02-14T19:00+01:00",
+   "url": "https://www.melkweg.nl/nl/agenda/frankie-stew-harvey-gunn-14-02-2027",
+   "kind": "Concert",
+   "venue": "melkweg"
+  },
+  {
+   "title": "Mothica",
+   "start": "2027-02-14T19:30+01:00",
+   "url": "https://www.melkweg.nl/nl/agenda/mothica-14-02-2027",
+   "kind": "Concert",
+   "venue": "melkweg"
+  },
+  {
+   "title": "DANA (US) + THIS HOUSE ft. G.W. SOK + DJ JUST REGARDS",
+   "start": "2027-02-14T20:00+01:00",
+   "end": "2027-02-14T23:00+01:00",
+   "url": "https://occii.org/events/dana-this-house/",
+   "price": 10.5,
+   "venue": "occii"
+  },
+  {
+   "title": "HOUSEPAINTERS + TBA",
+   "start": "2027-02-14T20:00+01:00",
+   "end": "2027-02-14T23:00+01:00",
+   "url": "https://occii.org/events/not-the-future/",
+   "price": 10.5,
+   "venue": "occii"
+  },
+  {
+   "title": "Quadeca",
+   "start": "2027-02-15T19:00+01:00",
+   "url": "https://www.melkweg.nl/nl/agenda/quadeca-15-02-2027",
+   "kind": "Concert",
+   "venue": "melkweg"
+  },
+  {
+   "title": "KNOX",
+   "start": "2027-02-15T19:30+01:00",
+   "url": "https://www.melkweg.nl/nl/agenda/knox-15-02-2027",
+   "kind": "Concert",
+   "venue": "melkweg"
+  },
+  {
+   "title": "Jakov Jozinović",
+   "start": "2027-02-16T19:00+01:00",
+   "url": "https://www.melkweg.nl/nl/agenda/jakov-jozinovic-16-02-2027",
+   "kind": "Concert",
+   "venue": "melkweg"
+  },
+  {
+   "title": "Theory of a Deadman",
+   "start": "2027-02-16T19:30+01:00",
+   "url": "https://www.melkweg.nl/nl/agenda/theory-of-a-deadman-16-02-2027",
+   "kind": "Concert",
+   "venue": "melkweg"
+  },
+  {
+   "title": "De weg naar genocide",
+   "start": "2027-02-16T20:00+01:00",
+   "url": "https://debalie.nl/programma/de-weg-naar-genocide-16-02-2027/",
+   "venue": "debalie"
+  },
+  {
+   "title": "Boombox",
+   "start": "2027-02-17T19:00+01:00",
+   "url": "https://www.melkweg.nl/nl/agenda/boombox-17-02-2027",
+   "kind": "Concert",
+   "venue": "melkweg"
+  },
+  {
+   "title": "The Reytons",
+   "start": "2027-02-18T19:00+01:00",
+   "url": "https://www.melkweg.nl/nl/agenda/the-reytons-18-02-2027",
+   "kind": "Concert",
+   "venue": "melkweg"
+  },
+  {
+   "title": "PERCEVAL",
+   "start": "2027-02-18T19:30+01:00",
+   "url": "https://www.melkweg.nl/nl/agenda/perceval-18-02-2027",
+   "kind": "Concert",
+   "venue": "melkweg"
+  },
+  {
+   "title": "Mr & Mevr Koot’s VINYL BINGO",
+   "start": "2027-02-18T19:30+01:00",
+   "url": "https://denieuweanita.nl/agenda/mr-mevr-koots-vinyl-bingo/",
+   "venue": "anita"
+  },
+  {
+   "title": "Night Lovell",
+   "start": "2027-02-19T19:00+01:00",
+   "url": "https://www.melkweg.nl/nl/agenda/night-lovell-19-02-2027",
+   "kind": "Concert",
+   "venue": "melkweg"
+  },
+  {
+   "title": "De Danskamer",
+   "start": "2027-02-19T19:00+01:00",
+   "end": "2027-02-19T23:59+01:00",
+   "url": "https://tolhuistuin.nl/evenementen/de-danskamer-25",
+   "kind": "Muziek",
+   "venue": "tolhuistuin"
+  },
+  {
+   "title": "Gimme! Gimme! Gimme!",
+   "start": "2027-02-19T19:30+01:00",
+   "url": "https://www.melkweg.nl/nl/agenda/gimme-gimme-gimme-19-02-2027",
+   "kind": "Concert",
+   "venue": "melkweg"
+  },
+  {
+   "title": "Rinzen",
+   "start": "2027-02-19T19:30+01:00",
+   "url": "https://www.melkweg.nl/nl/agenda/rinzen-19-02-2027",
+   "kind": "Concert",
+   "venue": "melkweg"
+  },
+  {
+   "title": "SUBSIDIEJUNK + EIGHTYCUTS (FR) + ARNOLD DE BOER (ZEA/THE EX)",
+   "start": "2027-02-19T20:00+01:00",
+   "end": "2027-02-19T23:30+01:00",
+   "url": "https://occii.org/events/eightycuts/",
+   "price": 10.5,
+   "venue": "occii"
+  },
+  {
+   "title": "Zer00's Heroes",
+   "start": "2027-02-19T23:30+01:00",
+   "end": "2027-02-20T04:00+01:00",
+   "url": "https://www.melkweg.nl/nl/agenda/zer00s-heroes-19-02-2027",
+   "kind": "Clubnacht",
+   "venue": "melkweg"
+  },
+  {
+   "title": "KORT – hét festival over korte verhalen",
+   "start": "2027-02-20T14:00+01:00",
+   "url": "https://debalie.nl/programma/kort-het-festival-over-korte-verhalen-20-02-2027/",
+   "venue": "debalie"
+  },
+  {
+   "title": "HUMAN | De publieke tribune",
+   "start": "2027-02-20T14:30+01:00",
+   "end": "2027-02-20T16:00+01:00",
+   "url": "https://tolhuistuin.nl/evenementen/de-publieke-tribune-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2",
+   "kind": "Talk",
+   "venue": "tolhuistuin"
+  },
+  {
+   "title": "Kom Achterom in de Theaterwerkerstuin",
+   "start": "2027-02-20T15:00+01:00",
+   "end": "2027-02-20T18:00+01:00",
+   "url": "https://tolhuistuin.nl/evenementen/kom-achterom-in-de-theaterwerkerstuin/0",
+   "kind": "Theater",
+   "venue": "tolhuistuin"
+  },
+  {
+   "title": "Tyler Braden",
+   "start": "2027-02-20T19:00+01:00",
+   "url": "https://www.melkweg.nl/nl/agenda/tyler-braden-20-02-2027",
+   "kind": "Concert",
+   "venue": "melkweg"
+  },
+  {
+   "title": "Minute Made Music #3 w/ Ibelisse Guardia Ferragutti + Mola Sylla + Benjamin Herman + Ada Rave + Oscar Jan Hoogland + Ab Baars + Semere Welday + Mary Oliver + Harald Austbø + Uldis Vitols + Onno Govaert",
+   "start": "2027-02-20T20:30+01:00",
+   "end": "2027-02-21T00:25+01:00",
+   "url": "https://occii.org/events/mmm-3/",
+   "price": 8.5,
+   "venue": "occii"
+  },
+  {
+   "title": "Liever Lesbies",
+   "start": "2027-02-20T21:00+01:00",
+   "end": "2027-02-21T06:00+01:00",
+   "url": "https://www.melkweg.nl/nl/agenda/liever-lesbies-20-02-2027",
+   "kind": "Clubnacht",
+   "soldOut": true,
+   "venue": "melkweg"
+  },
+  {
+   "title": "Genius Party (2007)",
+   "start": "2027-02-20T21:15+01:00",
+   "end": "2027-02-20T23:00+01:00",
+   "url": "https://www.melkweg.nl/nl/agenda/genius-party-2007-20-02-2027",
+   "kind": "Film",
+   "venue": "melkweg"
+  },
+  {
+   "title": "Operatie Interview: Kees de Koning",
+   "start": "2027-02-21T16:00+01:00",
+   "url": "https://debalie.nl/programma/operatie-interview-kees-de-koning-21-02-2027/",
+   "venue": "debalie"
+  },
+  {
+   "title": "Mollie Elizabeth",
+   "start": "2027-02-21T18:30+01:00",
+   "url": "https://www.melkweg.nl/nl/agenda/mollie-elizabeth-21-02-2027",
+   "kind": "Concert",
+   "venue": "melkweg"
+  },
+  {
+   "title": "12FU PRESENTS: TUBE ALLOYS (AU) + FIX EVERYTHING (NL) + LADY OVERDRIVE (NL) + DJ STEVE",
+   "start": "2027-02-21T20:00+01:00",
+   "end": "2027-02-21T23:59+01:00",
+   "url": "https://occii.org/events/12fu-tube-alloys-fix-everything-lady-overdrive/",
+   "price": 12.5,
+   "venue": "occii"
+  },
+  {
+   "title": "Mick Flannery",
+   "start": "2027-02-22T19:30+01:00",
+   "url": "https://www.melkweg.nl/nl/agenda/mick-flannery-22-02-2027",
+   "kind": "Concert",
+   "venue": "melkweg"
+  },
+  {
+   "title": "Ensemble MooP (Live) bij Pllek",
+   "start": "2027-02-23T00:00+01:00",
+   "url": "https://pllek.nl/uitgelicht/ensemble-moop/",
+   "venue": "pllek"
+  },
+  {
+   "title": "Eihwar",
+   "start": "2027-02-23T19:00+01:00",
+   "url": "https://www.melkweg.nl/nl/agenda/eihwar-23-02-2027",
+   "kind": "Concert",
+   "venue": "melkweg"
+  },
+  {
+   "title": "Ensemble MooP (Live) bij Pllek",
+   "start": "2027-02-24T00:00+01:00",
+   "url": "https://pllek.nl/uitgelicht/ensemble-moop/",
+   "venue": "pllek"
+  },
+  {
+   "title": "Perfectly Loose - Soul Dance In Japan (2027)",
+   "start": "2027-02-24T19:00+01:00",
+   "end": "2027-02-24T21:30+01:00",
+   "url": "https://www.melkweg.nl/nl/agenda/perfectly-loose-soul-dance-in-japan-2027-24-02-2027",
+   "kind": "Film",
+   "venue": "melkweg"
+  },
+  {
+   "title": "The Skints",
+   "start": "2027-02-24T19:30+01:00",
+   "url": "https://www.melkweg.nl/nl/agenda/the-skints-24-02-2027",
+   "kind": "Concert",
+   "venue": "melkweg"
+  },
+  {
+   "title": "Jersey",
+   "start": "2027-02-25T19:00+01:00",
+   "url": "https://www.melkweg.nl/nl/agenda/jersey-25-02-2027",
+   "kind": "Concert",
+   "venue": "melkweg"
+  },
+  {
+   "title": "DRAMA",
+   "start": "2027-02-25T19:30+01:00",
+   "url": "https://www.melkweg.nl/nl/agenda/drama-25-02-2027",
+   "kind": "Concert",
+   "venue": "melkweg"
+  },
+  {
+   "title": "Ariel Posen",
+   "start": "2027-02-25T19:30+01:00",
+   "url": "https://tolhuistuin.nl/evenementen/ariel-posen-2",
+   "kind": "Muziek",
+   "venue": "tolhuistuin"
+  },
+  {
+   "title": "Emeli Sandé",
+   "start": "2027-02-26T19:00+01:00",
+   "url": "https://www.melkweg.nl/nl/agenda/emeli-sande-26-02-2027",
+   "kind": "Concert",
+   "venue": "melkweg"
+  },
+  {
+   "title": "Burça - Death & Wrath in Los Anus [EP release] Live: Burça + Show Pony + Tzu ni & Ege Şahin + DJs y.e.a.r.n. & Human Observer",
+   "start": "2027-02-26T20:00+01:00",
+   "end": "2027-02-26T23:59+01:00",
+   "url": "https://occii.org/events/burca-death-wrath-in-los-anus-ep-release-live-burca-show-pony-tzu-ni-ege-sahin-djs-y-e-a-r-n-human-observer/",
+   "price": 8.0,
+   "venue": "occii"
+  },
+  {
+   "title": "Raving Charlie",
+   "start": "2027-02-26T23:30+01:00",
+   "end": "2027-02-27T05:00+01:00",
+   "url": "https://www.melkweg.nl/nl/agenda/raving-charlie-26-02-2027",
+   "kind": "Clubnacht",
+   "venue": "melkweg"
+  },
+  {
+   "title": "HUMAN | De publieke tribune",
+   "start": "2027-02-27T14:30+01:00",
+   "end": "2027-02-27T16:00+01:00",
+   "url": "https://tolhuistuin.nl/evenementen/de-publieke-tribune-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2",
+   "kind": "Talk",
+   "venue": "tolhuistuin"
+  },
+  {
+   "title": "Haiden Henderson",
+   "start": "2027-02-27T19:00+01:00",
+   "url": "https://www.melkweg.nl/nl/agenda/haiden-henderson-27-02-2027",
+   "kind": "Concert",
+   "venue": "melkweg"
+  },
+  {
+   "title": "Kakkmaddafakka",
+   "start": "2027-02-27T19:30+01:00",
+   "url": "https://www.melkweg.nl/nl/agenda/kakkmaddafakka-27-02-2027",
+   "kind": "Concert",
+   "venue": "melkweg"
+  },
+  {
+   "title": "Amsterdam BeatClub ft. Plastic Family",
+   "start": "2027-02-27T20:00+01:00",
+   "url": "https://denieuweanita.nl/agenda/amsterdam-beatclub-ft-plastic-family/",
+   "venue": "anita"
+  },
+  {
+   "title": "Pretty//Ugly: Lionstorm + Pretty Ugly + Sweetened Iced Tea",
+   "start": "2027-02-27T20:00+01:00",
+   "end": "2027-02-27T23:45+01:00",
+   "url": "https://occii.org/events/lionstorm/",
+   "price": 13.5,
+   "venue": "occii"
+  },
+  {
+   "title": "Amble",
+   "start": "2027-02-28T19:00+01:00",
+   "url": "https://www.melkweg.nl/nl/agenda/amble-28-02-2027",
+   "kind": "Concert",
+   "soldOut": true,
+   "venue": "melkweg"
+  },
+  {
+   "title": "The Last Internationale",
+   "start": "2027-02-28T19:30+01:00",
+   "url": "https://www.melkweg.nl/nl/agenda/the-last-internationale-28-02-2027",
+   "kind": "Concert",
+   "venue": "melkweg"
+  },
+  {
+   "title": "COUNTER GAZE METROSCOPE EXPO",
+   "start": "2027-03-01T12:00+01:00",
+   "end": "2027-03-01T23:00+01:00",
+   "url": "https://tolhuistuin.nl/evenementen/counter-gaze-metroscope-opening",
+   "kind": "Kunst",
+   "venue": "tolhuistuin"
+  },
+  {
+   "title": "Amble",
+   "start": "2027-03-01T19:00+01:00",
+   "url": "https://www.melkweg.nl/nl/agenda/amble-01-03-2027",
+   "kind": "Concert",
+   "soldOut": true,
+   "venue": "melkweg"
+  },
+  {
+   "title": "South Arcade",
+   "start": "2027-03-02T19:30+01:00",
+   "url": "https://www.melkweg.nl/nl/agenda/south-arcade-02-03-2027",
+   "kind": "Concert",
+   "soldOut": true,
+   "venue": "melkweg"
+  },
+  {
+   "title": "Stand Atlantic / Scene Queen",
+   "start": "2027-03-03T19:00+01:00",
+   "url": "https://www.melkweg.nl/nl/agenda/stand-atlantic-03-03-2027",
+   "kind": "Concert",
+   "venue": "melkweg"
+  },
+  {
+   "title": "Mortimer",
+   "start": "2027-03-03T19:30+01:00",
+   "url": "https://www.melkweg.nl/nl/agenda/mortimer-03-03-2027",
+   "kind": "Concert",
+   "venue": "melkweg"
+  },
+  {
+   "title": "NTO",
+   "start": "2027-03-04T19:00+01:00",
+   "url": "https://www.melkweg.nl/nl/agenda/nto-04-03-2027",
+   "kind": "Concert",
+   "venue": "melkweg"
+  },
+  {
+   "title": "Robert Finley",
+   "start": "2027-03-04T19:30+01:00",
+   "url": "https://www.melkweg.nl/nl/agenda/robert-finley-04-03-2027",
+   "kind": "Concert",
+   "venue": "melkweg"
+  },
+  {
+   "title": "Storm Seeker",
+   "start": "2027-03-04T19:30+01:00",
+   "url": "https://www.melkweg.nl/nl/agenda/storm-seeker-04-03-2027",
+   "kind": "Concert",
+   "venue": "melkweg"
+  },
+  {
+   "title": "Jonah Kagen",
+   "start": "2027-03-05T19:00+01:00",
+   "url": "https://www.melkweg.nl/nl/agenda/jonah-kagen-05-03-2027",
+   "kind": "Concert",
+   "venue": "melkweg"
+  },
+  {
+   "title": "Ragdawl presents: Outahead + Gob Psychic (DK) + Mesofauna",
+   "start": "2027-03-05T20:00+01:00",
+   "end": "2027-03-05T23:59+01:00",
+   "url": "https://occii.org/events/ragdawl-presents-outahead-gob-psychic-dk-mesofauna/",
+   "price": 10.5,
+   "venue": "occii"
+  },
+  {
+   "title": "HUMAN | De publieke tribune",
+   "start": "2027-03-06T14:30+01:00",
+   "end": "2027-03-06T16:00+01:00",
+   "url": "https://tolhuistuin.nl/evenementen/de-publieke-tribune-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2",
+   "kind": "Talk",
+   "venue": "tolhuistuin"
+  },
+  {
+   "title": "Blind Channel",
+   "start": "2027-03-06T19:00+01:00",
+   "url": "https://www.melkweg.nl/nl/agenda/blind-channel-06-03-2027",
+   "kind": "Concert",
+   "venue": "melkweg"
+  },
+  {
+   "title": "Highguest",
+   "start": "2027-03-06T19:30+01:00",
+   "url": "https://www.melkweg.nl/nl/agenda/highguest-06-03-2027",
+   "kind": "Concert",
+   "venue": "melkweg"
+  },
+  {
+   "title": "No Barrier: Goes Pop Punk",
+   "start": "2027-03-06T22:30+01:00",
+   "url": "https://www.melkweg.nl/nl/agenda/no-barrier-goes-pop-punk-06-03-2027",
+   "kind": "Clubnacht",
+   "venue": "melkweg"
+  },
+  {
+   "title": "Vikkstar",
+   "start": "2027-03-06T23:30+01:00",
+   "end": "2027-03-07T05:00+01:00",
+   "url": "https://www.melkweg.nl/nl/agenda/vikkstar-06-03-2027",
+   "kind": "Clubnacht",
+   "venue": "melkweg"
+  },
+  {
+   "title": "Delta Goodrem",
+   "start": "2027-03-07T19:00+01:00",
+   "url": "https://www.melkweg.nl/nl/agenda/delta-goodrem-07-03-2027",
+   "kind": "Concert",
+   "venue": "melkweg"
+  },
+  {
+   "title": "Original Koffee",
+   "start": "2027-03-07T19:30+01:00",
+   "url": "https://www.melkweg.nl/nl/agenda/original-koffee-07-03-2027",
+   "kind": "Concert",
+   "venue": "melkweg"
+  },
+  {
+   "title": "ORCHESTRE TOUT PUISSANT MARCEL DUCHAMP XXL (CH)",
+   "start": "2027-03-07T19:30+01:00",
+   "end": "2027-03-07T22:30+01:00",
+   "url": "https://occii.org/events/otpmd-wdzkerk/",
+   "price": 15.5,
+   "venue": "occii"
+  },
+  {
+   "title": "La Roux",
+   "start": "2027-03-08T19:30+01:00",
+   "url": "https://www.melkweg.nl/nl/agenda/la-roux-08-03-2027",
+   "kind": "Concert",
+   "venue": "melkweg"
+  },
+  {
+   "title": "cleopatrick",
+   "start": "2027-03-09T19:00+01:00",
+   "url": "https://www.melkweg.nl/nl/agenda/cleopatrick-09-03-2027",
+   "kind": "Concert",
+   "venue": "melkweg"
+  },
+  {
+   "title": "Cunninlynguists",
+   "start": "2027-03-09T19:30+01:00",
+   "url": "https://www.melkweg.nl/nl/agenda/cunninlynguists-09-03-2027",
+   "kind": "Concert",
+   "venue": "melkweg"
+  },
+  {
+   "title": "Pussy Riot: Riot Days",
+   "start": "2027-03-09T19:30+01:00",
+   "url": "https://www.melkweg.nl/nl/agenda/pussy-riot-09-03-2027",
+   "kind": "Theater",
+   "venue": "melkweg"
+  },
+  {
+   "title": "Sasha Keable",
+   "start": "2027-03-10T19:00+01:00",
+   "url": "https://www.melkweg.nl/nl/agenda/sasha-keable-10-03-2027",
+   "kind": "Concert",
+   "soldOut": true,
+   "venue": "melkweg"
+  },
+  {
+   "title": "Sam Quealy",
+   "start": "2027-03-10T19:30+01:00",
+   "url": "https://www.melkweg.nl/nl/agenda/sam-quealy-10-03-2027",
+   "kind": "Concert",
+   "venue": "melkweg"
+  },
+  {
+   "title": "Mannarino",
+   "start": "2027-03-11T19:00+01:00",
+   "url": "https://www.melkweg.nl/nl/agenda/mannarino-11-03-2027",
+   "kind": "Concert",
+   "venue": "melkweg"
+  },
+  {
+   "title": "Jim en Daans bovenstebeste pubquiz",
+   "start": "2027-03-11T19:30+01:00",
+   "url": "https://denieuweanita.nl/agenda/jim-en-daans-bovenstebeste-pubquiz-41/",
+   "venue": "anita"
+  },
+  {
+   "title": "ONE FINE MESS",
+   "start": "2027-03-12T19:00+01:00",
+   "end": "2027-03-12T23:59+01:00",
+   "url": "https://tolhuistuin.nl/evenementen/one-fine-mess-13",
+   "kind": "Muziek",
+   "venue": "tolhuistuin"
+  },
+  {
+   "title": "Equalz",
+   "start": "2027-03-12T19:30+01:00",
+   "url": "https://www.melkweg.nl/nl/agenda/equalz-12-03-2027",
+   "kind": "Concert",
+   "soldOut": true,
+   "venue": "melkweg"
+  },
+  {
+   "title": "Mama Monologen",
+   "start": "2027-03-12T20:00+01:00",
+   "end": "2027-03-12T21:30+01:00",
+   "url": "https://tolhuistuin.nl/evenementen/mamamonologen-3-2",
+   "kind": "Theater",
+   "venue": "tolhuistuin"
+  },
+  {
+   "title": "C’est Qui? Album presentatie + TBA",
+   "start": "2027-03-12T20:00+01:00",
+   "url": "https://denieuweanita.nl/agenda/cest-qui-album-presentatie-tba/",
+   "venue": "anita"
+  },
+  {
+   "title": "SWELL MAPS (UK) + GEO + TICKLE TRUNK",
+   "start": "2027-03-12T20:00+01:00",
+   "end": "2027-03-12T23:30+01:00",
+   "url": "https://occii.org/events/swell-maps/",
+   "price": 15.5,
+   "venue": "occii"
+  },
+  {
+   "title": "HUMAN | De publieke tribune",
+   "start": "2027-03-13T14:30+01:00",
+   "end": "2027-03-13T16:00+01:00",
+   "url": "https://tolhuistuin.nl/evenementen/de-publieke-tribune-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2",
+   "kind": "Talk",
+   "venue": "tolhuistuin"
+  },
+  {
+   "title": "Alkinoos Ioannidis",
+   "start": "2027-03-13T19:00+01:00",
+   "url": "https://www.melkweg.nl/nl/agenda/alkinoos-ioannidis-13-03-2027",
+   "kind": "Concert",
+   "venue": "melkweg"
+  },
+  {
+   "title": "Pretty Sick",
+   "start": "2027-03-13T19:00+01:00",
+   "url": "https://www.melkweg.nl/nl/agenda/pretty-sick-13-03-2027",
+   "kind": "Concert",
+   "venue": "melkweg"
+  },
+  {
+   "title": "Stella Lefty",
+   "start": "2027-03-13T19:30+01:00",
+   "url": "https://www.melkweg.nl/nl/agenda/stella-lefty-13-03-2027",
+   "kind": "Concert",
+   "soldOut": true,
+   "venue": "melkweg"
+  },
+  {
+   "title": "Jacht album release: Ze Noemen Me Een Drom…",
+   "start": "2027-03-13T20:00+01:00",
+   "url": "https://denieuweanita.nl/agenda/jacht-album-release/",
+   "venue": "anita"
+  },
+  {
+   "title": "Chase Matthew",
+   "start": "2027-03-16T19:30+01:00",
+   "url": "https://www.melkweg.nl/nl/agenda/chase-matthew-16-03-2027",
+   "kind": "Concert",
+   "venue": "melkweg"
+  },
+  {
+   "title": "Eve",
+   "start": "2027-03-17T19:00+01:00",
+   "url": "https://www.melkweg.nl/nl/agenda/eve-17-03-2027",
+   "kind": "Concert",
+   "venue": "melkweg"
+  },
+  {
+   "title": "Will Linley",
+   "start": "2027-03-17T19:30+01:00",
+   "url": "https://www.melkweg.nl/nl/agenda/will-linley-17-03-2027",
+   "kind": "Concert",
+   "venue": "melkweg"
+  },
+  {
+   "title": "Dea Matrona",
+   "start": "2027-03-18T19:30+01:00",
+   "url": "https://www.melkweg.nl/nl/agenda/dea-matrona-18-03-2027",
+   "kind": "Concert",
+   "venue": "melkweg"
+  },
+  {
+   "title": "Edwin Evers Band",
+   "start": "2027-03-19T19:00+01:00",
+   "url": "https://www.melkweg.nl/nl/agenda/edwin-evers-band-19-03-2027",
+   "kind": "Concert",
+   "venue": "melkweg"
+  },
+  {
+   "title": "Extince",
+   "start": "2027-03-19T19:30+01:00",
+   "url": "https://www.melkweg.nl/nl/agenda/extince-19-03-2027",
+   "kind": "Concert",
+   "soldOut": true,
+   "venue": "melkweg"
+  },
+  {
+   "title": "T & Sugah",
+   "start": "2027-03-19T19:30+01:00",
+   "url": "https://www.melkweg.nl/nl/agenda/t-sugah-19-03-2027",
+   "kind": "Concert",
+   "venue": "melkweg"
+  },
+  {
+   "title": "HUMAN | De publieke tribune",
+   "start": "2027-03-20T14:30+01:00",
+   "end": "2027-03-20T16:00+01:00",
+   "url": "https://tolhuistuin.nl/evenementen/de-publieke-tribune-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2",
+   "kind": "Talk",
+   "venue": "tolhuistuin"
+  },
+  {
+   "title": "Kom Achterom in de Theaterwerkerstuin",
+   "start": "2027-03-20T15:00+01:00",
+   "end": "2027-03-20T18:00+01:00",
+   "url": "https://tolhuistuin.nl/evenementen/kom-achterom-in-de-theaterwerkerstuin/1",
+   "kind": "Theater",
+   "venue": "tolhuistuin"
+  },
+  {
+   "title": "TEAM RUSH HOUR XL",
+   "start": "2027-03-20T19:00+01:00",
+   "end": "2027-03-20T23:00+01:00",
+   "url": "https://www.melkweg.nl/nl/agenda/team-rush-hour-20-03-2027",
+   "kind": "Clubnacht",
+   "venue": "melkweg"
+  },
+  {
+   "title": "Fimiguerrero",
+   "start": "2027-03-20T19:30+01:00",
+   "url": "https://www.melkweg.nl/nl/agenda/fimiguerrero-20-03-2027",
+   "kind": "Concert",
+   "venue": "melkweg"
+  },
+  {
+   "title": "Raving Charlie",
+   "start": "2027-03-20T23:30+01:00",
+   "end": "2027-03-21T05:00+01:00",
+   "url": "https://www.melkweg.nl/nl/agenda/raving-charlie-20-03-2027",
+   "kind": "Clubnacht",
+   "venue": "melkweg"
+  },
+  {
+   "title": "Vessbroz presents: NOWRUZ – A New Beginning",
+   "start": "2027-03-20T23:59+01:00",
+   "end": "2027-03-21T05:00+01:00",
+   "url": "https://www.melkweg.nl/nl/agenda/vessbroz-presents-nowruz-a-new-beginning-20-03-2027",
+   "kind": "Clubnacht",
+   "venue": "melkweg"
+  },
+  {
+   "title": "Duman",
+   "start": "2027-03-21T19:00+01:00",
+   "url": "https://www.melkweg.nl/nl/agenda/duman-21-03-2027",
+   "kind": "Concert",
+   "venue": "melkweg"
+  },
+  {
+   "title": "Emei",
+   "start": "2027-03-22T19:00+01:00",
+   "url": "https://www.melkweg.nl/nl/agenda/emei-22-03-2027",
+   "kind": "Concert",
+   "venue": "melkweg"
+  },
+  {
+   "title": "Equalz",
+   "start": "2027-03-24T19:00+01:00",
+   "url": "https://www.melkweg.nl/nl/agenda/equalz-24-03-2027",
+   "kind": "Concert",
+   "venue": "melkweg"
+  },
+  {
+   "title": "Other Lives",
+   "start": "2027-03-24T19:30+01:00",
+   "url": "https://www.melkweg.nl/nl/agenda/other-lives-24-03-2027",
+   "kind": "Concert",
+   "venue": "melkweg"
+  },
+  {
+   "title": "DIANA BURKOT (PUSSY RIOT): SWEAT & BLOOD",
+   "start": "2027-03-24T20:00+01:00",
+   "end": "2027-03-24T23:00+01:00",
+   "url": "https://occii.org/events/diana-burkot/",
+   "price": 13.5,
+   "venue": "occii"
+  }
+ ]
+}

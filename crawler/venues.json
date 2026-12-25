@@ -1,0 +1,10 @@
+[
+  {"id": "paradiso",    "name": "Paradiso",        "lat": 52.36225, "lon": 4.88385, "url": "https://www.paradiso.nl/",         "parser": "paradiso"},
+  {"id": "melkweg",     "name": "Melkweg",         "lat": 52.36480, "lon": 4.88110, "url": "https://www.melkweg.nl/nl/agenda/", "parser": "melkweg"},
+  {"id": "bimhuis",     "name": "Bimhuis",         "lat": 52.37840, "lon": 4.91260, "url": "https://www.bimhuis.nl/agenda/",    "parser": "bimhuis"},
+  {"id": "debalie",     "name": "De Balie",        "lat": 52.36330, "lon": 4.88340, "url": "https://debalie.nl/",               "parser": "debalie"},
+  {"id": "tolhuistuin", "name": "Tolhuistuin",     "lat": 52.38450, "lon": 4.90350, "url": "https://tolhuistuin.nl/agenda",     "parser": "tolhuistuin"},
+  {"id": "anita",       "name": "De Nieuwe Anita", "lat": 52.37800, "lon": 4.87050, "url": "https://denieuweanita.nl/",         "parser": "anita"},
+  {"id": "occii",       "name": "OCCII",           "lat": 52.35230, "lon": 4.85780, "url": "https://occii.org/",                "parser": "occii"},
+  {"id": "pllek",       "name": "Pllek",           "lat": 52.40050, "lon": 4.89200, "url": "https://pllek.nl/agenda/",          "parser": "pllek"}
+]
