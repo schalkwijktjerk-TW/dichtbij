@@ -14,7 +14,7 @@ Uitgangspunten:
 ## Hoe het nu werkt
 
 - `index.html`: de hele app (MapLibre GL JS 5.24.0, OpenFreeMap-tegels). Geen build-stap.
-  - Layout (naar voorbeeld van Google Maps en Somo): schermvullende kaart, zwevende zoekbalk met filterchips (periode, doelgroep, plekken), schuifpaneel onderin met drie standen (peek, half, vol). Op schermen vanaf 900px wordt het paneel een zijbalk links. Kaarten met foto, tijd, plek, soort en afstand; detailweergave met Meer info, Route, Bewaar en Delen. Bewaarde evenementen staan in localStorage.
+  - Layout (naar voorbeeld van NN/g-advies, Somo en Airbnb): onderbalk met Ontdekken, Kaart en Bewaard. Ontdekken is een lijst met grote fotokaarten per dag binnen de gekozen straal (5 km, automatisch groter als er weinig is), doorlopende items onderaan. Kaart toont stippen met onderin een rij kaarten om opzij te vegen; tik op een stip toont die plek in de rij. Details openen als volledig scherm; de terugknop van de telefoon sluit ze (history.pushState). Locatieknop bovenaan: Mijn locatie, Amsterdam of een andere plaats. Vanaf 900px: lijst links, kaart rechts.
   - Opent direct op de laatst bekende locatie (localStorage), vraagt meteen de echte locatie en toont 5 km rondom.
   - Evenementen komen uit `events.json`, gegroepeerd per locatie. Filter: vandaag, dit weekend, 2 weken (standaard), alles. Doorlopende items (meer dan 2 dagen) staan onderaan de lijst onder "Doorlopend".
   - Plekken (restaurants enzovoort) komen live uit OpenStreetMap via Overpass, pas vanaf zoomniveau 14.
