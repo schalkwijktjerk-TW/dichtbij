@@ -142,6 +142,23 @@ def price_of(offers):
     return min(prices) if prices else None
 
 
+def image_of(img):
+    img = img[0] if isinstance(img, list) and img else img
+    if isinstance(img, dict):
+        img = img.get("url")
+    return img if isinstance(img, str) and img.startswith("https://") else ""
+
+
+def short(s, n=200):
+    s = clean(s)
+    return s if len(s) <= n else s[:n].rsplit(" ", 1)[0] + "..."
+
+
+def sold_out(offers):
+    offers = offers if isinstance(offers, list) else [offers] if offers else []
+    return any("SoldOut" in str((o or {}).get("availability", "")) for o in offers if isinstance(o, dict))
+
+
 def place_of(e):
     loc = e.get("location") or {}
     loc = loc[0] if isinstance(loc, list) and loc else loc
@@ -163,7 +180,9 @@ def detail(url, version=None, wall_clock=False, kind=None):
     """Event van één detailpagina, via de cache. version (bijv. lastmod) forceert opnieuw ophalen bij wijziging."""
     now = time.time()
     c = cache.get(url)
-    if c and c.get("v") == version and now - c.get("t", 0) < CACHE_DAYS * 86400:
+    # Oudere cache-items zonder foto-veld worden één keer opnieuw opgehaald.
+    fresh = c and c.get("v") == version and now - c.get("t", 0) < CACHE_DAYS * 86400 and (c.get("e") is None or "img" in c["e"])
+    if fresh:
         return c.get("e")
     if budget["details"] <= 0:
         return c.get("e") if c else None
@@ -180,7 +199,9 @@ def detail(url, version=None, wall_clock=False, kind=None):
         conv = wall if wall_clock else (lambda s: iso(datetime.fromisoformat(s)))
         ev = {"title": clean(e.get("name")), "start": conv(e["startDate"]),
               "end": conv(e["endDate"]) if e.get("endDate") else None,
-              "url": url, "price": price_of(e.get("offers")), "kind": kind, **place_of(e)}
+              "url": url, "price": price_of(e.get("offers")), "kind": kind,
+              "img": image_of(e.get("image")), "desc": short(e.get("description")),
+              "soldOut": sold_out(e.get("offers")), **place_of(e)}
         break
     cache[url] = {"t": now, "v": version, "e": ev}
     return ev
@@ -269,7 +290,8 @@ def s_melkweg(v):
                     out.append({"title": clean(x["name"]), "start": iso(datetime.fromisoformat(x.get("startTime") or x["startDate"])),
                                 "end": iso(datetime.fromisoformat(x["endDate"])) if x.get("endDate") else None,
                                 "url": urllib.parse.urljoin(v["url"], x["url"]), "kind": x.get("profile"),
-                                "soldOut": bool(x.get("isSoldOut"))})
+                                "soldOut": bool(x.get("isSoldOut")),
+                                "img": image_of(((x.get("media") or {}).get("featuredImage") or [{}])[0].get("filename"))})
                 return
             for val in x.values():
                 walk(val)
@@ -318,7 +340,8 @@ def s_tolhuistuin(v):
         end = datetime.strptime(it["eventEndDate"], "%Y/%m/%d %H:%M:%S") if it.get("eventEndDate") else None
         out.append({"title": clean(it["title"]), "start": iso(start), "end": iso(end) if end else None,
                     "url": it.get("url"), "price": 0.0 if it.get("freeEvent") else it.get("ticketPrice"),
-                    "kind": (it.get("eventType") or {}).get("label"), "soldOut": bool(it.get("soldOut"))})
+                    "kind": (it.get("eventType") or {}).get("label"), "soldOut": bool(it.get("soldOut")),
+                    "img": image_of((it.get("headerImages") or [{}])[0].get("url")), "desc": short(it.get("description"))})
     return out
 
 

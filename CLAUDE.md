@@ -14,6 +14,7 @@ Uitgangspunten:
 ## Hoe het nu werkt
 
 - `index.html`: de hele app (MapLibre GL JS 5.24.0, OpenFreeMap-tegels). Geen build-stap.
+  - Layout (naar voorbeeld van Google Maps en Somo): schermvullende kaart, zwevende zoekbalk met filterchips (periode, doelgroep, plekken), schuifpaneel onderin met drie standen (peek, half, vol). Op schermen vanaf 900px wordt het paneel een zijbalk links. Kaarten met foto, tijd, plek, soort en afstand; detailweergave met Meer info, Route, Bewaar en Delen. Bewaarde evenementen staan in localStorage.
   - Opent direct op de laatst bekende locatie (localStorage), vraagt meteen de echte locatie en toont 5 km rondom.
   - Evenementen komen uit `events.json`, gegroepeerd per locatie. Filter: vandaag, dit weekend, 2 weken (standaard), alles. Doorlopende items (meer dan 2 dagen) staan onderaan de lijst onder "Doorlopend".
   - Plekken (restaurants enzovoort) komen live uit OpenStreetMap via Overpass, pas vanaf zoomniveau 14.
@@ -26,6 +27,7 @@ Uitgangspunten:
   - Hoofdbron: I amsterdam Uitagenda (ongeveer 4.300 items, robots.txt staat `?page=` toe). Detailpagina's hebben schema.org Event met coördinaten. Tijden staan als `+00:00` maar zijn Amsterdamse kloktijd; `wall()` corrigeert dat.
   - Podia: Paradiso (homepage plus sitemap, detailpagina's met JSON-LD), Melkweg (Next.js-data), Bimhuis (HTML), De Balie (WordPress REST), Tolhuistuin (JSON in de pagina), De Nieuwe Anita (HTML), OCCII (JSON-LD), Pllek (HTML).
   - Podia gaan voor de Uitagenda; dubbele evenementen (zelfde genormaliseerde titel en dag) worden overgeslagen.
+  - Per evenement ook `img` (eerste foto), `desc` (korte beschrijving) en `soldOut` uit JSON-LD. Cache-items zonder `img` worden één keer opnieuw opgehaald.
   - `crawler/cache.json` onthoudt detailpagina's 7 dagen, zodat een nachtelijke run alleen nieuwe pagina's ophaalt. Maximaal 2500 detailpagina's per run.
   - Respecteert robots.txt, 1 seconde tussen verzoeken per site, eigen User-Agent `DichtbijBot`.
 - `.github/workflows/site.yml`: elke nacht crawler draaien, `events.json` en `cache.json` committen, site publiceren op GitHub Pages (Source moet op "GitHub Actions" staan). Bij een push naar `main` alleen publiceren.
