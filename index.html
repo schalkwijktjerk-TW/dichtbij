@@ -7,6 +7,13 @@
 <meta name="claude:search" content="App om te ontdekken wat er in de buurt te doen is: evenementen, concerten, exposities en markten als grote fotokaarten per dag, en op een kaart met een rij kaarten om opzij te vegen. Onderbalk met Ontdekken, Kaart en Bewaard, filterchips voor periode en doelgroep en een locatiekeuze. Lijkt op een uitagenda-app.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Dichtbij">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="preconnect" href="https://tiles.openfreemap.org" crossorigin>
 <link rel="preconnect" href="https://unpkg.com" crossorigin>
 <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.24.0/dist/maplibre-gl.css">
@@ -407,7 +414,7 @@ function rowCard(e, withDay = true){
 }
 
 // ---------- Ontdekken ----------
-const foot = () => `<div class="foot">Evenementen: I amsterdam Uitagenda en podia${esc(agenda.stand || '')}. Plekken: OpenStreetMap. Kaart: OpenFreeMap.</div>`;
+const foot = () => (installEvt ? '<button class="more" type="button" data-install>Installeer Dichtbij als app</button>' : '') + `<div class="foot">Evenementen: I amsterdam Uitagenda en podia${esc(agenda.stand || '')}. Plekken: OpenStreetMap. Kaart: OpenFreeMap.</div>`;
 function renderFeed(){
   if (isPlaceCat(cat) && !query) return renderPlaceList();
   evRefs = [];
@@ -899,6 +906,18 @@ async function loadNear(){
   if (tab === 'feed') keepScroll(renderFeed);
 }
 function keepScroll(fn){ const y = $('feed').scrollTop; fn(); $('feed').scrollTop = y; }
+
+// ---------- als app installeren ----------
+let installEvt = null;
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; if (tab !== 'map') keepScroll(render); });
+addEventListener('appinstalled', () => { installEvt = null; toast('Dichtbij staat op je beginscherm'); });
+$('feed').addEventListener('click', async e => {
+  if (!e.target.closest('[data-install]') || !installEvt) return;
+  installEvt.prompt();
+  try { await installEvt.userChoice; } catch {}
+  installEvt = null; keepScroll(render);
+});
+if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
 
 // ---------- start ----------
 if (where){ $('locname').textContent = 'Rond mij'; }

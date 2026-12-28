@@ -23,6 +23,7 @@ Uitgangspunten:
   - Knoppen "Mijn buurt" en "Amsterdam". Zijn er rond de locatie te weinig evenementen, dan zoomt de app verder uit tot de dichtstbijzijnde (max 30 km).
   - Filter "Voor wie" (Iedereen, Kinderen en gezin, Uitgaan 18+) wordt afgeleid uit titel, soort en link in `audienceOf()`: de bronnen hebben geen leeftijdsveld.
   - Ticketmaster is bewust uit de app gehaald.
+- Installeerbaar als app (PWA): `manifest.webmanifest`, iconen in `icons/` (gemaakt van een SVG-pin), `sw.js` (eigen bestanden en agenda eerst via netwerk, bibliotheken en lettertypen uit de cache). Op Android verschijnt onder Ontdekken een knop "Installeer Dichtbij als app"; op iPhone via Delen, Zet op beginscherm.
 - `crawler/crawl.py`: haalt evenementen op en schrijft `events.json`. Alleen Python-standaardbibliotheek.
   - Bronnen staan in `crawler/venues.json`. Per bron een `s_<parser>` functie.
   - Hoofdbron: I amsterdam Uitagenda (ongeveer 4.300 items, robots.txt staat `?page=` toe). Detailpagina's hebben schema.org Event met coördinaten. Tijden staan als `+00:00` maar zijn Amsterdamse kloktijd; `wall()` corrigeert dat.
