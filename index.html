@@ -8,6 +8,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
 <link rel="manifest" href="manifest.webmanifest">
+<meta property="og:title" content="Dichtbij">
+<meta property="og:description" content="Zie wat er rond jou te doen is: evenementen, musea, restaurants en meer op een lijst en een kaart.">
+<meta property="og:image" content="https://schalkwijktjerk-tw.github.io/dichtbij/icons/icon-512.png">
+<meta property="og:type" content="website">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -674,13 +678,32 @@ function renderCarousel(scrollStart){
 
 // ---------- detail als volledig scherm ----------
 let detailOpen = false;
-function openDetail(html){
+// Elk evenement krijgt een korte, vaste code voor deellinks: .../dichtbij/#e/<code>
+function shortId(e){
+  let h = 2166136261;
+  const s = keyOf(e);
+  for (let i = 0; i < s.length; i++){ h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
+  return (h >>> 0).toString(36);
+}
+const shareUrl = e => location.origin + location.pathname + '#e/' + shortId(e);
+function openDetail(html, hash){
   $('detail').innerHTML = `<button class="close" type="button" data-close aria-label="Sluiten">${ICON.close}</button>` + html;
   $('detail').scrollTop = 0;
   $('detail').classList.add('open');
-  if (!detailOpen){ history.pushState({detail: 1}, ''); detailOpen = true; }
+  const url = location.pathname + (hash || '');
+  if (!detailOpen){ history.pushState({detail: 1}, '', url); detailOpen = true; }
+  else history.replaceState({detail: 1}, '', url);
 }
 function closeDetail(){ if (detailOpen) history.back(); }
+function openFromHash(){
+  const m = location.hash.match(/^#e\/([a-z0-9]+)$/);
+  if (!m || detailOpen) return;
+  history.replaceState(null, '', location.pathname);
+  const e = agenda.events.find(x => shortId(x) === m[1]);
+  if (e) showEvent(e);
+  else toast('Dit evenement is voorbij of staat niet meer in de agenda', 4000);
+}
+addEventListener('hashchange', openFromHash);
 addEventListener('popstate', () => { if (detailOpen){ detailOpen = false; $('detail').classList.remove('open'); } });
 function showEvent(e){
   evRefs = [];
@@ -704,7 +727,7 @@ function showEvent(e){
       <button type="button" data-share="${ref(e)}">${ICON.share} Delen</button>
     </div>
     ${more.length ? `<h2>Ook bij ${esc(e.place || 'deze plek')}</h2><ul class="rows">${more.map(x => rowCard(x)).join('')}</ul>` : ''}
-  </div>`);
+  </div>`, '#e/' + shortId(e));
 }
 function showPlace(p){
   const route = `https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lon}`;
@@ -768,9 +791,9 @@ async function onClick(ev){
   }
   const sh = t.closest('[data-share]');
   if (sh){
-    const e = evRefs[+sh.dataset.share], url = e.url || location.href;
+    const e = evRefs[+sh.dataset.share], url = shareUrl(e);
     try {
-      if (navigator.share) await navigator.share({title: e.title, text: `${e.title}, ${fmtWhen(e)}`, url});
+      if (navigator.share) await navigator.share({title: e.title, text: `${e.title}, ${fmtWhen(e)}${e.place ? ' bij ' + e.place : ''}`, url});
       else { await navigator.clipboard.writeText(url); toast('Link gekopieerd'); }
     } catch {}
     return;
@@ -996,6 +1019,7 @@ fetch('events.json').then(r => r.ok ? r.json() : null).then(d => {
   if (d.generated) agenda.stand = ', bijgewerkt ' + new Date(d.generated).toLocaleDateString('nl-NL', {day:'numeric', month:'short'});
   render();
   fitWhere(false);
+  openFromHash();
 }).catch(() => {});
 }
 </script>
