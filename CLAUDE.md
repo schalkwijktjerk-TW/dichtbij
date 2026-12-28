@@ -29,6 +29,8 @@ Uitgangspunten:
   - Hoofdbron: I amsterdam Uitagenda (ongeveer 4.300 items, robots.txt staat `?page=` toe). Detailpagina's hebben schema.org Event met coördinaten. Tijden staan als `+00:00` maar zijn Amsterdamse kloktijd; `wall()` corrigeert dat.
   - Visit Amstelveen (officiële uitagenda Amstelveen): event-sitemap, detailpagina's met JSON-LD. startDate/endDate zijn daar de publicatieperiode; de echte speeldata staan in eventSchedule (`expand_schedule()`), meer dan 8 data wordt één doorlopend item.
   - Aalsmeer: geen bruikbare openbare agenda gevonden (december 2026). Visit Aalsmeer laadt de agenda via een interne zoekdienst met eigen sleutel (niet gebruiken); hun event-sitemap heeft alleen oude items; het domein van het Crown Theater is een reclamesite geworden. Plekken in Aalsmeer komen wel uit OpenStreetMap. Volgende stap: Visit Aalsmeer vragen om een feed of toestemming.
+  - Bronnen met `"disabled"` in venues.json worden overgeslagen (met de reden erbij). Melkweg staat uit: GitHub krijgt van melkweg.nl een lege pagina; hun evenementen komen via I amsterdam.
+  - Faalt een bron 's nachts, dan wordt de run rood (job `alert`) en mailt GitHub de eigenaar. Handmatig draaien kan per bron: Actions, Run workflow, veld "Alleen deze bronnen".
   - Podia: Paradiso (homepage plus sitemap, detailpagina's met JSON-LD), Melkweg (Next.js-data), Bimhuis (HTML), De Balie (WordPress REST), Tolhuistuin (JSON in de pagina), De Nieuwe Anita (HTML), OCCII (JSON-LD), Pllek (HTML).
   - Podia gaan voor de Uitagenda; dubbele evenementen (zelfde genormaliseerde titel en dag) worden overgeslagen.
   - Per evenement ook `img` (eerste foto), `desc` (korte beschrijving) en `soldOut` uit JSON-LD. Cache-items zonder `img` worden één keer opnieuw opgehaald.

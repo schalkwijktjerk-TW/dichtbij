@@ -436,7 +436,7 @@ def main():
     args = ap.parse_args()
     budget["details"] = args.max_details
 
-    sources = json.load(open(os.path.join(HERE, "venues.json"), encoding="utf-8"))
+    sources = [s for s in json.load(open(os.path.join(HERE, "venues.json"), encoding="utf-8")) if not s.get("disabled")]
     if args.only:
         sources = [s for s in sources if s["id"] in args.only.split(",")]
     out_path = os.path.join(ROOT, "events.json")
@@ -488,7 +488,9 @@ def main():
         ran = {s["id"] for s in sources}
         events += [e for e in previous.get("events", []) if e.get("src") not in ran]
         status.update({k: v for k, v in previous.get("status", {}).items() if k not in ran})
-        sources = json.load(open(os.path.join(HERE, "venues.json"), encoding="utf-8"))
+        sources = [s for s in json.load(open(os.path.join(HERE, "venues.json"), encoding="utf-8")) if not s.get("disabled")]
+        events = [e for e in events if e.get("src") in {x["id"] for x in sources}]
+        status = {k: v for k, v in status.items() if k in {x["id"] for x in sources}}
     # Laatste ontdubbeling over alle bronnen: podia gaan voor de Uitagenda.
     agg = {s["id"] for s in sources if s.get("aggregator")}
     events.sort(key=lambda e: e.get("src") in agg)
