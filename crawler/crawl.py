@@ -285,7 +285,12 @@ def s_occii(v):
 
 def s_melkweg(v):
     page = fetch(v["url"])
-    data = json.loads(re.search(r'<script id="__NEXT_DATA__"[^>]*>(.*?)</script>', page, re.S).group(1))
+    m = re.search(r'<script id="__NEXT_DATA__"[^>]*>(.*?)</script>', page, re.S)
+    if not m:
+        title = re.search(r"<title[^>]*>(.*?)</title>", page, re.S)
+        raise RuntimeError(f"geen agenda-data in de pagina ({len(page)} tekens, titel: {clean(title.group(1)) if title else '?'}): "
+                           + clean(page[:200]))
+    data = json.loads(m.group(1))
     out = []
 
     def walk(x):

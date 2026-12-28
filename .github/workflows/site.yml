@@ -4,8 +4,13 @@ on:
   push:
     branches: [main]
   schedule:
-    - cron: "17 4 * * *"   # elke nacht rond 05:17 Nederlandse tijd (UTC-tijd in cron)
+    - cron: "17 4 * * *"   # elke nacht rond 05:17 Nederlandse tijd (UTC-tijd in cron); GitHub start soms later
   workflow_dispatch:
+    inputs:
+      only:
+        description: "Alleen deze bronnen, komma-gescheiden (leeg = alle bronnen)"
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -20,6 +25,8 @@ jobs:
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 150
+    outputs:
+      failed: ${{ steps.crawl.outputs.failed }}
     steps:
       - uses: actions/checkout@v6
 
@@ -29,8 +36,18 @@ jobs:
           python-version: "3.12"
 
       - name: Agenda's ophalen
+        id: crawl
         if: github.event_name != 'push'
-        run: python crawler/crawl.py
+        env:
+          ONLY: ${{ github.event.inputs.only }}
+        run: |
+          if [ -n "$ONLY" ]; then python crawler/crawl.py --only "$ONLY"; else python crawler/crawl.py; fi
+          python - >> "$GITHUB_OUTPUT" <<'PY'
+          import json
+          status = json.load(open("events.json")).get("status", {})
+          bad = [f"{k}: {v}" for k, v in status.items() if str(v).startswith("fout")]
+          print("failed=" + " | ".join(bad).replace("\n", " ")[:900])
+          PY
 
       - name: events.json opslaan
         if: github.event_name != 'push'
@@ -53,3 +70,16 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+
+  # Faalt een bron, dan wordt de run rood en stuurt GitHub een mail. De site staat dan al online.
+  alert:
+    needs: [build, deploy]
+    if: needs.build.outputs.failed != ''
+    runs-on: ubuntu-latest
+    steps:
+      - name: Melding over bronnen met een fout
+        env:
+          FAILED: ${{ needs.build.outputs.failed }}
+        run: |
+          echo "::error title=Bron faalt::$FAILED"
+          exit 1
