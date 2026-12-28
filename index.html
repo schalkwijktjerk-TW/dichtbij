@@ -58,12 +58,12 @@ body[data-tab=map] .chip{border-color:transparent;box-shadow:0 2px 8px rgba(0,0,
 #feed{position:fixed;z-index:3;inset:0;overflow-y:auto;overscroll-behavior:contain;background:var(--bg);padding:var(--top) 0 calc(var(--tabs) + env(safe-area-inset-bottom) + 16px)}
 body[data-tab=map] #feed{display:none}
 .intro{padding:6px 16px 2px}
-.intro h1{margin:0;font-size:26px;line-height:1.1;font-weight:800}
+.intro h1{margin:0;font-size:24px;line-height:1.1;font-weight:800}
 .intro p{margin:4px 0 0;color:var(--mute);font-size:14px}
 #feed h2{position:sticky;top:0;z-index:1;margin:0;padding:16px 16px 8px;background:var(--bg);font-size:18px;font-weight:800}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px;padding:0 16px 8px}
 .big{position:relative;text-align:left;display:block;width:100%}
-.big .ph{position:relative;display:grid;place-items:center;aspect-ratio:16/10;border-radius:14px;overflow:hidden;background:var(--c,#e6261f);color:#fff;font-size:40px;font-weight:800}
+.big .ph{position:relative;display:grid;place-items:center;aspect-ratio:16/10;border-radius:14px;overflow:hidden;background:color-mix(in srgb,var(--c,#e6261f) 13%,var(--bg));color:var(--c,#e6261f)}
 .ph img,.th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .big .when{position:absolute;left:10px;bottom:10px;padding:4px 9px;border-radius:8px;background:rgba(0,0,0,.72);color:#fff;font-size:13px;font-weight:700}
 .big b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:8px;font-size:17px;line-height:1.25}
@@ -72,16 +72,25 @@ body[data-tab=map] #feed{display:none}
 .heart[aria-pressed=true]{color:var(--acc)}
 .heart[aria-pressed=true] path,.acts [aria-pressed=true] path{fill:currentColor}
 .rows{list-style:none;margin:0;padding:0 0 8px}
-.row{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;padding:8px 16px;text-align:left}
+.item{position:relative}
+.row{display:grid;grid-template-columns:84px minmax(0,1fr) auto;gap:14px;align-items:center;width:100%;padding:9px 56px 9px 16px;text-align:left}
 .row:hover{background:var(--soft)}
-.th{position:relative;width:64px;height:64px;border-radius:10px;overflow:hidden;background:var(--c,#e6261f);display:grid;place-items:center;color:#fff;font-weight:800;font-size:20px}
-.row b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-weight:700;line-height:1.25}
-.row small{display:block;margin-top:2px;color:var(--mute);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.th{position:relative;width:84px;height:84px;border-radius:12px;overflow:hidden;display:grid;place-items:center;background:color-mix(in srgb,var(--c,#e6261f) 13%,var(--bg));color:var(--c,#e6261f)}
+.row b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:16px;font-weight:700;line-height:1.25}
+.row small{display:block;margin-top:3px;color:var(--mute);font-size:14px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row small.t{color:var(--ink)}
+.row small.t strong{font-weight:700;color:var(--acc)}
+.item .save{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:44px;height:44px;display:grid;place-items:center;border-radius:50%;color:var(--mute)}
+.item .save[aria-pressed=true]{color:var(--acc)}
+.item .save[aria-pressed=true] path{fill:currentColor}
+.hrow.feat{gap:14px;padding-bottom:6px}
+.hrow.feat>.big{flex:none;width:min(78vw,300px);scroll-snap-align:start}
+.hrow.feat .big b{font-size:16px}
 .row em{font-style:normal;color:var(--mute);font-size:13px}
 .hrow{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:16px;scrollbar-width:none;padding:0 16px 10px}
 .hrow::-webkit-scrollbar{display:none}
 .pcard{flex:none;width:148px;text-align:left;scroll-snap-align:start}
-.pt{display:grid;place-items:center;aspect-ratio:4/3;border-radius:12px;background:var(--c);color:#fff;font-size:30px;font-weight:800}
+.pt{display:grid;place-items:center;aspect-ratio:4/3;border-radius:12px;background:color-mix(in srgb,var(--c,#e6261f) 13%,var(--bg));color:var(--c,#e6261f)}
 .pcard b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:6px;font-size:15px;line-height:1.25}
 .pcard small{display:block;color:var(--mute);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .more{display:block;margin:8px 16px 0;width:calc(100% - 32px);height:46px;border-radius:23px;border:1px solid var(--line);font-weight:700}
@@ -97,6 +106,7 @@ body[data-tab=map] #feed{display:none}
 body:not([data-tab=map]) #carousel{display:none}
 .slide{flex:none;width:min(86vw,360px);scroll-snap-align:center;display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;align-items:center;padding:8px;border-radius:16px;background:var(--bg);box-shadow:var(--shadow);text-align:left}
 .slide .th{width:96px;height:96px;border-radius:12px}
+.slide small{font-size:14px}
 .slide b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-weight:700;line-height:1.25}
 .slide small{display:block;margin-top:3px;color:var(--mute);font-size:13px;line-height:1.35}
 .slide.on{outline:2px solid var(--acc)}
@@ -116,7 +126,8 @@ body:not([data-tab=map]) #maphint{display:none}
 #detail{position:fixed;z-index:8;inset:0;overflow-y:auto;overscroll-behavior:contain;background:var(--bg);transform:translateY(100%);transition:transform .28s cubic-bezier(.2,.8,.2,1);visibility:hidden}
 #detail.open{transform:none;visibility:visible}
 .close{position:fixed;z-index:9;top:max(12px,env(safe-area-inset-top));left:12px;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;background:rgba(255,255,255,.95);color:#111;box-shadow:0 2px 10px rgba(0,0,0,.25)}
-.hero{position:relative;display:grid;place-items:center;width:100%;aspect-ratio:16/10;max-height:46vh;overflow:hidden;background:var(--c,#e6261f);color:#fff;font-size:56px;font-weight:800}
+.hero{position:relative;display:grid;place-items:center;width:100%;aspect-ratio:16/10;max-height:46vh;overflow:hidden;background:color-mix(in srgb,var(--c,#e6261f) 13%,var(--bg));color:var(--c,#e6261f)}
+.hero[data-short]{aspect-ratio:3/1}
 .hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .dbody{padding:16px 16px calc(28px + env(safe-area-inset-bottom));max-width:720px;margin:0 auto}
 .dbody h1{margin:0 0 4px;font-size:26px;line-height:1.15}
@@ -147,6 +158,13 @@ body:not([data-tab=map]) #maphint{display:none}
 .sheet label input{width:22px;height:22px;accent-color:var(--acc)}
 .sheet label i{width:12px;height:12px;border-radius:50%;background:var(--c)}
 .sheet p{margin:0 0 10px;color:var(--mute);font-size:14px}
+.sheet h4{margin:14px 0 8px;font-size:15px;color:var(--mute)}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg button{min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);font-weight:600;font-size:15px}
+.seg button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.fchip{border-color:var(--ink)!important;font-weight:700}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+#feed h2{font-size:19px}
 #toast{position:fixed;z-index:11;left:50%;top:calc(var(--top) + 8px);transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:14px;display:none;max-width:calc(100% - 32px)}
 
 /* breed scherm: lijst links, kaart rechts */
@@ -157,8 +175,7 @@ body:not([data-tab=map]) #maphint{display:none}
   body[data-tab=map] #top{background:var(--bg);pointer-events:auto}
   body[data-tab=map] #loc,body[data-tab=map] #search{background:var(--soft);box-shadow:none}
   body[data-tab=map] .chip{border-color:var(--line);box-shadow:none}
-  .grid{grid-template-columns:1fr 1fr;gap:14px}
-  .big b{font-size:15px}
+  .hrow.feat>.big{width:260px}
   #map{left:var(--side)}
   #carousel{left:var(--side);display:flex!important;bottom:16px}
   #maphint{display:block!important;left:calc(var(--side) + (100% - var(--side)) / 2);bottom:22px}
@@ -186,7 +203,6 @@ body:not([data-tab=map]) #maphint{display:none}
     </form>
   </div>
   <div id="types" role="toolbar" aria-label="Wat wil je zien"></div>
-  <div id="chips" role="toolbar" aria-label="Wanneer en voor wie"></div>
 </header>
 
 <main id="feed" aria-live="polite"></main>
@@ -216,6 +232,15 @@ body:not([data-tab=map]) #maphint{display:none}
 </div>
 
 
+<div id="fsheet" class="sheet" role="dialog" aria-modal="true" aria-labelledby="fst">
+  <div>
+    <h3 id="fst">Filters</h3>
+    <h4>Wanneer</h4><div class="seg" id="fwhen"></div>
+    <h4>Voor wie</h4><div class="seg" id="faud"></div>
+    <button class="done" type="button" id="fapply">Toon resultaten</button>
+  </div>
+</div>
+
 <div id="toast" role="status"></div>
 
 <script src="https://unpkg.com/maplibre-gl@5.24.0/dist/maplibre-gl.js"></script>
@@ -242,7 +267,7 @@ const ENDPOINTS = ['https://overpass-api.de/api/interpreter','https://overpass.k
 const RADIUS_KM = 5, PLACES_ZOOM = 13, PAGE = 40, NEAR_M = 1500, NEAR_BIG = 2500;
 const AMS = {lat: 52.3702, lon: 4.8952};
 const CITIES = {ams: {lat: 52.3702, lon: 4.8952, name: 'Amsterdam'}, amv: {lat: 52.3027, lon: 4.8587, name: 'Amstelveen'}, aal: {lat: 52.2630, lon: 4.7620, name: 'Aalsmeer'}};
-const WHEN = [{id:'today', label:'Vandaag'}, {id:'weekend', label:'Weekend'}, {id:'2w', label:'2 weken'}, {id:'all', label:'Alle data'}];
+const WHEN = [{id:'today', label:'Vandaag'}, {id:'tomorrow', label:'Morgen'}, {id:'weekend', label:'Dit weekend'}, {id:'2w', label:'Komende 2 weken', short:'2 weken'}, {id:'all', label:'Alle data'}];
 const AUD = [{id:'kids', label:'Kinderen'}, {id:'night', label:'Uitgaan 18+'}];
 const KIND_COLOR = {Concert:'#7b2ff7', Muziek:'#7b2ff7', Clubnacht:'#222', Nachtleven:'#222', Expositie:'#0a5cff', Voorstelling:'#c2187a',
   Theater:'#c2187a', Festival:'#e6261f', Tour:'#00a0a0', Film:'#444', Markt:'#ff7a1a', Talk:'#00805a'};
@@ -302,6 +327,7 @@ function range(){
   const now = new Date(), d0 = new Date(now); d0.setHours(0, 0, 0, 0);
   const day = n => { const d = new Date(d0); d.setDate(d.getDate() + n); return d; };
   if (when === 'today') return [now, day(1)];
+  if (when === 'tomorrow') return [day(1), day(2)];
   if (when === '2w') return [now, day(14)];
   if (when === 'weekend'){
     const wd = now.getDay(), toFri = wd === 0 ? -2 : wd === 6 ? -1 : 5 - wd, fri = day(toFri);
@@ -392,10 +418,33 @@ function groups(list){
 }
 const groupOf = e => mapGroups.find(g => g.evs && g.evs.includes(e)) || {id: '', lat: e.lat, lon: e.lon, name: e.place || ''};
 
+// ---------- iconen ----------
+const IC = {
+  music: '<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>',
+  stage: '<path d="M4 4h16v6a8 8 0 0 1-16 0z"/><path d="M9 9h.01M15 9h.01M9 13c1.5 1 4.5 1 6 0"/>',
+  expo: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="m3 16 5-5 4 4 3-3 6 6"/>',
+  fest: '<path d="M5 21V4h12l-2.5 4L17 12H5"/>',
+  tour: '<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',
+  film: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 5v14M17 5v14M3 12h18"/>',
+  market: '<path d="M3 9l2-5h14l2 5M4 9v11h16V9M3 9h18"/>',
+  talk: '<path d="M21 12a8 8 0 0 1-12 7l-5 1 1-4a8 8 0 1 1 16-4z"/>',
+  cal: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+  food: '<path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M17 3c-2 0-3 3-3 7h3v11"/>',
+  drink: '<path d="M4 8h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM17 10h2a2 2 0 0 1 0 4h-2"/>',
+  museum: '<path d="M3 9l9-5 9 5M5 10v8M9 10v8M15 10v8M19 10v8M3 20h18"/>',
+  sight: '<path d="M4 7h4l2-3h4l2 3h4v12H4z"/><circle cx="12" cy="13" r="3.5"/>',
+  park: '<path d="M12 22v-6M12 3l6 8H6zM12 8l7 9H5z"/>'
+};
+const KIND_IC = {Concert:'music', Muziek:'music', Clubnacht:'music', Nachtleven:'music', Voorstelling:'stage', Theater:'stage',
+  Expositie:'expo', Kunst:'expo', Festival:'fest', Evenement:'fest', Tour:'tour', Film:'film', Markt:'market', Talk:'talk', Lezing:'talk'};
+const PLACE_IC = {food:'food', drink:'drink', museum:'museum', culture:'stage', sight:'sight', park:'park'};
+const svgIc = (name, size) => `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[name] || IC.cal}</svg>`;
+const icSize = cls => cls === 'hero' ? 64 : cls === 'ph' ? 44 : 28;
+function placeTile(p, cls){ return `<span class="${cls}" style="--c:${catColor[p.cat]}">${svgIc(PLACE_IC[p.cat], icSize(cls))}</span>`; }
+
 // ---------- kaarten en rijen ----------
 function photo(e, cls){
-  const init = esc((e.kind || e.title || '?').trim().charAt(0).toUpperCase());
-  return `<span class="${cls}" style="--c:${colorOf(e)}">${init}${safeUrl(e.img)
+  return `<span class="${cls}" style="--c:${colorOf(e)}">${svgIc(KIND_IC[e.kind], icSize(cls))}${safeUrl(e.img)
     ? `<img src="${safeUrl(e.img)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">` : ''}</span>`;
 }
 let evRefs = [];
@@ -408,43 +457,53 @@ function bigCard(e){
     <b>${esc(e.title)}</b><small>${esc(meta)}</small>${tag ? `<small>${esc(tag)}</small>` : ''}</button></div>`;
 }
 function rowCard(e, withDay = true){
-  return `<li><button class="row" data-ev="${ref(e)}">${photo(e, 'th')}
-    <span><b>${esc(e.title)}</b><small>${esc(fmtWhen(e, withDay))} · ${esc(e.place || '')}</small></span>
-    <em>${fmtDist(km(e, origin()))}</em></button></li>`;
+  const k = keyOf(e);
+  const meta = [e.kind, e.soldOut ? 'Uitverkocht' : fmtPrice(e.price), fmtDist(km(e, origin()))].filter(Boolean).join(' · ');
+  return `<li class="item"><button class="row" data-ev="${ref(e)}">${photo(e, 'th')}
+    <span class="tx"><b>${esc(e.title)}</b><small class="t"><strong>${esc(fmtWhen(e, withDay))}</strong> · ${esc(e.place || '')}</small><small>${esc(meta)}</small></span></button>
+    <button class="save" data-save="${esc(k)}" aria-pressed="${saved.has(k)}" aria-label="Bewaren">${ICON.heart}</button></li>`;
 }
 
 // ---------- Ontdekken ----------
 const foot = () => (installEvt ? '<button class="more" type="button" data-install>Installeer Dichtbij als app</button>' : '') + `<div class="foot">Evenementen: I amsterdam Uitagenda en podia${esc(agenda.stand || '')}. Plekken: OpenStreetMap. Kaart: OpenFreeMap.</div>`;
+let longAll = false;
 function renderFeed(){
   if (isPlaceCat(cat) && !query) return renderPlaceList();
   evRefs = [];
   const {list, r} = nearby();
   const short = list.filter(e => !isLong(e)), long = list.filter(isLong);
-  const label = WHEN.find(w => w.id === when).label.toLowerCase() + (aud ? ' · ' + AUD.find(a => a.id === aud).label.toLowerCase() : '');
   let html = query
     ? `<div class="intro"><h1>"${esc(query.q)}"</h1><p>${list.length} ${list.length === 1 ? 'resultaat' : 'resultaten'}</p></div>`
     : `<div class="intro"><h1>${where ? esc(where.type === 'me' ? 'Rond jou' : where.name) : 'Wat te doen'}</h1>
-       <p>${list.length} evenementen${r ? ` binnen ${Math.round(r)} km` : ''} · ${esc(label)}</p></div>`;
+       <p>${list.length} evenementen${r ? ` binnen ${Math.round(r)} km` : ''} · ${esc(filterLabel().toLowerCase())}</p></div>`;
   if (!list.length){
     html += query ? '<div class="empty"><b>Niets gevonden</b>Probeer een ander woord.</div>'
       : `<div class="empty"><b>Hier is niets gevonden</b>Kies een andere periode, of kijk in Amsterdam.<br><button type="button" data-goams>Bekijk Amsterdam</button></div>`;
   }
+  // Uitgelicht: de eerstvolgende evenementen met een foto, als grote kaarten om opzij te vegen.
+  if (!query && short.length > 6){
+    const firstDay = dayKey(evStart(short[0]) < new Date() ? new Date() : evStart(short[0]));
+    const feat = short.filter(e => e.img && dayKey(evStart(e) < new Date() ? new Date() : evStart(e)) === firstDay).slice(0, 10);
+    if (feat.length >= 3) html += `<h2>Uitgelicht</h2><div class="hrow feat">${feat.map(bigCard).join('')}</div>`;
+  }
   let shownN = 0, cur = '', nearDone = !!query || cat === 'event';
   const now = new Date();
-  const nearRow = () => { nearDone = true; return nearHtml(); };
   for (const e of short){
     if (shownN >= feedLimit) break;
     const d = evStart(e) < now ? now : evStart(e), k = dayKey(d);
     if (k !== cur){
-      html += (cur ? '</div>' : '') + (cur && !nearDone ? nearRow() : '') + `<h2>${esc(dayLabel(d))}</h2><div class="grid">`; cur = k;
+      if (cur){ html += '</ul>'; if (!nearDone){ html += nearHtml(); nearDone = true; } }
+      html += `<h2>${esc(dayLabel(d))}</h2><ul class="rows">`; cur = k;
     }
-    html += bigCard(e); shownN++;
+    html += rowCard(e, false); shownN++;
   }
-  if (cur) html += '</div>';
-  if (!nearDone) html += nearRow();
+  if (cur) html += '</ul>';
+  if (!nearDone) html += nearHtml();
   if (short.length > feedLimit) html += `<button class="more" type="button" data-more>Meer laden (${short.length - feedLimit})</button>`;
   if (long.length && shownN >= short.length){
-    html += `<h2>Doorlopend</h2><ul class="rows">${long.slice(0, 80).map(e => rowCard(e)).join('')}</ul>`;
+    const n = longAll ? long.length : Math.min(6, long.length);
+    html += `<h2>Doorlopend</h2><ul class="rows">${long.slice(0, n).map(e => rowCard(e)).join('')}</ul>`;
+    if (long.length > n) html += `<button class="more" type="button" data-longall>Toon alle ${long.length} doorlopende</button>`;
   }
   $('feed').innerHTML = html + foot();
 }
@@ -455,17 +514,15 @@ function renderPlaceList(){
   let html = `<div class="intro"><h1>${esc(t.label)} ${esc(here)}</h1><p>${nearLoading ? 'Laden...' : `${list.length} plekken binnen ${(NEAR_BIG / 1000).toString().replace('.', ',')} km`}</p></div>`;
   if (!where) html += '<div class="empty"><b>Kies een plek</b>Tik bovenaan op de locatie.</div>';
   else if (!list.length && !nearLoading) html += '<div class="empty"><b>Niets gevonden</b>Hier staan geen plekken van deze soort in OpenStreetMap.</div>';
-  html += `<ul class="rows" style="margin-top:8px">${list.map(p => `<li><button class="row" data-place="${esc(p.id)}">
-    <span class="th" style="--c:${catColor[p.cat]}">${esc((p.name || '?').charAt(0).toUpperCase())}</span>
-    <span><b>${esc(p.name)}</b><small>${esc([p.type, p.cuisine].filter(Boolean).join(' · '))}</small>${p.hours ? `<small>${esc(p.hours)}</small>` : ''}</span>
-    <em>${fmtDist(km(p, origin()))}</em></button></li>`).join('')}</ul>`;
+  html += `<ul class="rows" style="margin-top:8px">${list.map(p => `<li class="item"><button class="row" data-place="${esc(p.id)}">${placeTile(p, 'th')}
+    <span class="tx"><b>${esc(p.name)}</b><small class="t"><strong>${fmtDist(km(p, origin()))}</strong>${[p.type, p.cuisine].filter(Boolean).length ? ' · ' + esc([p.type, p.cuisine].filter(Boolean).join(' · ')) : ''}</small>${p.hours ? `<small>${esc(p.hours)}</small>` : ''}</span></button></li>`).join('')}</ul>`;
   $('feed').innerHTML = html + foot();
 }
 function nearHtml(){
   const list = near.filter(p => placeCats.has(p.cat));
   if (!list.length) return '';
   return `<h2>In de buurt</h2><div class="hrow">${list.slice(0, 24).map(p => `<button class="pcard" data-place="${esc(p.id)}">
-    <span class="pt" style="--c:${catColor[p.cat]}">${esc((p.name || '?').charAt(0).toUpperCase())}</span>
+    ${placeTile(p, 'pt')}
     <b>${esc(p.name)}</b><small>${esc([p.type, fmtDist(km(p, origin()))].filter(Boolean).join(' · '))}</small></button>`).join('')}</div>`;
 }
 function renderSaved(){
@@ -473,7 +530,7 @@ function renderSaved(){
   const now = new Date();
   const list = agenda.events.filter(e => saved.has(keyOf(e)) && evEnd(e) > now).sort(byTime);
   $('feed').innerHTML = `<div class="intro"><h1>Bewaard</h1><p>${list.length ? `${list.length} ${list.length === 1 ? 'evenement' : 'evenementen'}` : ''}</p></div>` +
-    (list.length ? `<div class="grid" style="margin-top:12px">${list.map(bigCard).join('')}</div>`
+    (list.length ? `<ul class="rows" style="margin-top:8px">${list.map(e => rowCard(e)).join('')}</ul>`
       : '<div class="empty"><b>Nog niets bewaard</b>Tik op het hartje bij een evenement om het hier terug te vinden.</div>') + foot();
 }
 
@@ -591,7 +648,7 @@ function renderCarousel(scrollStart){
   $('carousel').innerHTML = slides.map((s, i) => s.e
     ? `<button class="slide" data-slide="${i}" data-ev="${ref(s.e)}">${photo(s.e, 'th')}<span><b>${esc(s.e.title)}</b>
        <small>${esc(fmtWhen(s.e))}<br>${esc(s.e.place || '')} · ${fmtDist(km(s.e, origin()))}</small></span></button>`
-    : `<button class="slide" data-slide="${i}" data-place="${esc(s.p.id)}"><span class="th" style="--c:${catColor[s.p.cat]}">${esc((s.p.name || '?').charAt(0))}</span>
+    : `<button class="slide" data-slide="${i}" data-place="${esc(s.p.id)}">${placeTile(s.p, 'th')}
        <span><b>${esc(s.p.name)}</b><small>${esc([s.p.type, s.p.cuisine].filter(Boolean).join(' · '))}<br>${fmtDist(km(s.p, origin()))}</small></span></button>`).join('');
   if (scrollStart) $('carousel').scrollLeft = 0;
 }
@@ -651,7 +708,7 @@ function showEvent(e){
 }
 function showPlace(p){
   const route = `https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lon}`;
-  openDetail(`<div class="hero" style="--c:${catColor[p.cat]};aspect-ratio:3/1">${esc((p.name || '?').charAt(0))}</div><div class="dbody">
+  openDetail(`${placeTile(p, 'hero').replace('class="hero"', 'class="hero" data-short')}<div class="dbody">
     <span class="kind">${esc(p.type || '')}</span><h1>${esc(p.name)}</h1>
     <div class="facts">
       ${p.cuisine ? `<div>${ICON.tag}<span>${esc(p.cuisine)}</span></div>` : ''}
@@ -718,6 +775,7 @@ async function onClick(ev){
     } catch {}
     return;
   }
+  if (t.closest('[data-longall]')){ longAll = true; keepScroll(renderFeed); return; }
   if (t.closest('[data-more]')){ feedLimit += PAGE; const y = $('feed').scrollTop; renderFeed(); $('feed').scrollTop = y; return; }
   if (t.closest('[data-goams]')) return setWhere({type: 'ams', ...AMS, name: 'Amsterdam'});
   const c = t.closest('[data-ev]');
@@ -728,29 +786,38 @@ async function onClick(ev){
 ['feed', 'carousel', 'detail'].forEach(id => $(id).addEventListener('click', onClick));
 
 // ---------- chips ----------
+const filterLabel = () => (WHEN.find(w => w.id === when) || {}).label + (aud ? ' · ' + AUD.find(a => a.id === aud).label : '');
 function drawChips(){
-  $('chips').innerHTML =
-    WHEN.map(w => `<button class="chip" data-when="${w.id}" aria-pressed="${w.id === when}">${w.label}</button>`).join('') +
-    '<span class="chip sep"></span>' +
-    AUD.map(a => `<button class="chip" data-aud="${a.id}" aria-pressed="${a.id === aud}">${a.label}</button>`).join('');
-  $('chips').hidden = isPlaceCat(cat);
-  $('types').innerHTML = TYPES.map(t => `<button class="chip" data-type="${t.id}" aria-pressed="${t.id === cat}">${t.id === 'all' ? '' : `<i class="dot" style="--c:${t.c}"></i>`}${t.label}</button>`).join('');
+  const w = WHEN.find(x => x.id === when);
+  $('types').innerHTML =
+    (isPlaceCat(cat) ? '' : `<button class="chip fchip" type="button" id="fbtn" aria-haspopup="dialog">${ICON.filter} ${esc(w.short || w.label)}</button>` +
+      (aud ? `<button class="chip" type="button" data-noaud aria-pressed="true">${esc(AUD.find(a => a.id === aud).label)} <span aria-hidden="true">×</span><span class="vh">wissen</span></button>` : '') +
+      '<span class="chip sep"></span>') +
+    TYPES.map(t => `<button class="chip" data-type="${t.id}" aria-pressed="${t.id === cat}">${t.id === 'all' ? '' : `<i class="dot" style="--c:${t.c}"></i>`}${t.label}</button>`).join('');
+  $('fwhen').innerHTML = WHEN.map(x => `<button type="button" data-when="${x.id}" aria-pressed="${x.id === when}">${x.label}</button>`).join('');
+  $('faud').innerHTML = [{id: '', label: 'Iedereen'}, ...AUD.map(a => ({id: a.id, label: a.id === 'kids' ? 'Kinderen en gezin' : a.label}))]
+    .map(x => `<button type="button" data-aud="${x.id}" aria-pressed="${x.id === aud}">${x.label}</button>`).join('');
+  const n = nearby().list.length;
+  $('fapply').textContent = `Toon ${n} ${n === 1 ? 'evenement' : 'evenementen'}`;
 }
+function applyFilters(){ feedLimit = PAGE; longAll = false; markSelected(null); drawChips(); render(); }
 $('types').addEventListener('click', e => {
+  if (e.target.closest('#fbtn')){ drawChips(); $('fsheet').classList.add('open'); return; }
+  if (e.target.closest('[data-noaud]')){ aud = ''; store.set('aud2', aud); applyFilters(); return; }
   const b = e.target.closest('[data-type]'); if (!b) return;
   cat = b.dataset.type; store.set('cat', cat);
   placeCats = catsFor(cat); nearKey = ''; placesKey = ''; near = [];
   query = null; $('q').value = ''; $('clear').style.display = 'none';
-  feedLimit = PAGE; markSelected(null); drawChips();
+  feedLimit = PAGE; longAll = false; markSelected(null); drawChips();
   $('feed').scrollTop = 0;
   render(); loadPlaces();
   if (tab === 'map') renderCarousel(true);
 });
-$('chips').addEventListener('click', e => {
-  const b = e.target.closest('.chip'); if (!b || b.classList.contains('sep')) return;
-  if (b.dataset.when){ when = b.dataset.when; store.set('when', when); }
-  if (b.dataset.aud){ aud = aud === b.dataset.aud ? '' : b.dataset.aud; store.set('aud2', aud); }
-  drawChips(); feedLimit = PAGE; markSelected(null); render();
+$('fsheet').addEventListener('click', e => {
+  const w = e.target.closest('[data-when]'), a = e.target.closest('[data-aud]');
+  if (w){ when = w.dataset.when; store.set('when', when); applyFilters(); }
+  if (a){ aud = a.dataset.aud; store.set('aud2', aud); applyFilters(); }
+  if (e.target.closest('#fapply')) $('fsheet').classList.remove('open');
 });
 drawChips();
 document.querySelectorAll('.sheet').forEach(s => s.addEventListener('click', e => { if (e.target === s) s.classList.remove('open'); }));
