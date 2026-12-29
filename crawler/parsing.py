@@ -157,3 +157,9 @@ def meerdaags(e):
 
 def fout(src, wat):
     raise RuntimeError(f"{src['name']}: {wat}; opmaak veranderd?")
+
+
+def weblink(u):
+    """Een link naar een gewone website (http of https), anders een lege tekst."""
+    u = (u or "").strip() if isinstance(u, str) else ""
+    return u if re.match(r"https?://[^\s\"'<>]+$", u) else ""

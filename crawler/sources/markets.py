@@ -132,7 +132,7 @@ def s_vastemarkten(src):
                 continue
             uren = m.get("tijden")
             out.append(markt(m["naam"], tijd(d, uren[0] if uren else "00:00"), m["bron"], end=iso(tijd(d, uren[1])) if uren else None,
-                             allDay=not uren, place=m["plek"], lat=m["lat"], lon=m["lon"], desc=short(m.get("desc")), reeks=52 * len(m["dagen"])))
+                             allDay=not uren, web=m.get("web"), place=m["plek"], lat=m["lat"], lon=m["lon"], desc=short(m.get("desc")), reeks=52 * len(m["dagen"])))
     if not out:
         raise RuntimeError("geen enkele vaste markt in de komende twee weken")
     return out

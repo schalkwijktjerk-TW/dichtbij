@@ -542,6 +542,20 @@ addEventListener('popstate', () => {
   if (tab === 'saved') renderSaved();
   if (opener?.isConnected) opener.focus({preventScroll: true});
 });
+// De knoppen naar buiten: liefst de kaartverkoop of website van het evenement zelf, de agenda waar we het vonden als bron.
+const AGENDAS = [[/\/\/www\.iamsterdam\.com\//, 'I amsterdam'], [/\/\/www\.visitamstelveen\.nl\//, 'Visit Amstelveen'],
+  [/overheid\.nl|officielebekendmakingen\.nl/, 'het gemeentebesluit']];
+const webUrl = u => u && /^https?:\/\//i.test(u) ? esc(u) : '';
+function outLinks(e){
+  const tickets = webUrl(e.tickets), site = webUrl(e.web), source = safeUrl(e.url);
+  const agenda = AGENDAS.find(([re]) => re.test(e.url || ''))?.[1];
+  const links = [];
+  if (tickets) links.push([tickets, 'Tickets']);
+  if (site && site !== tickets) links.push([site, 'Website']);
+  if (source && !links.some(l => l[0] === source))
+    links.push([source, links.length ? `Info via ${agenda || 'de bron'}` : agenda ? `Meer info bij ${agenda}` : 'Meer info en tickets']);
+  return links.map(([url, label], i) => `<a${i ? '' : ' class="main"'} href="${url}" target="_blank" rel="noopener">${label}</a>`).join('');
+}
 function showEvent(e){
   const k = keyOf(e), route = `https://www.google.com/maps/dir/?api=1&destination=${e.lat},${e.lon}`;
   const many = (byKey.get(k) || []).length > 1;
@@ -561,7 +575,7 @@ function showEvent(e){
     </div>
     ${e.desc ? `<p>${esc(e.desc)}</p>` : ''}
     <div class="acts">
-      ${safeUrl(e.url) ? `<a class="main" href="${safeUrl(e.url)}" target="_blank" rel="noopener">Meer info en tickets</a>` : ''}
+      ${outLinks(e)}
       <button type="button" data-save="${esc(k)}" data-text aria-pressed="${saved.has(k)}">${ICON.heart} ${saved.has(k) ? 'Bewaard' : 'Bewaar'}</button>
       <a href="${route}" target="_blank" rel="noopener">${ICON.route} Route</a>
       <button type="button" data-onmap="${e._i}">${ICON.map} Op de kaart</button>

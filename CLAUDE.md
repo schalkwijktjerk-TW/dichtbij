@@ -21,6 +21,7 @@ Uitgangspunten:
 - Volgorde onder Alles: Populair, Tentoonstellingen, agenda per dag (op tijd of populariteit), Klein en bijzonder, In de bioscoop, doorlopend.
 - Dezelfde film op een dag is één regel met de bioscopen in het detail.
 - Deellinks `#e/<code>`: hash van URL en datum; oude links blijven werken.
+- Knoppen in het detail (`outLinks()`): eerst kaartverkoop (`tickets`) en eigen website (`web`) van het evenement, de agenda waar we het vonden als laatste. `url` blijft de sleutel voor delen en ontdubbelen.
 - PWA: `manifest.webmanifest`, `sw.js` (verhoog `VERSION` bij wijzigingen aan de app).
 
 ### Crawler (`crawler/`, draaien met `python -m crawler`)

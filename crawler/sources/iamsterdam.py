@@ -8,7 +8,7 @@ from datetime import datetime, timedelta
 from .. import web
 from ..config import AMS, CACHE_DAYS, DAYS_AHEAD
 from ..pages import detail
-from ..parsing import meerdaags, wall
+from ..parsing import meerdaags, wall, weblink
 
 IAMS_KIND = {"concerten-en-muziek": "Concert", "voorstellingen": "Voorstelling", "tentoonstellingen": "Expositie",
              "festivals": "Festival", "film": "Film", "markten": "Markt", "evenementen": "Evenement",
@@ -41,13 +41,18 @@ def mist_speeldata(c):
     return datetime.fromisoformat(e["end"]) >= now and datetime.fromisoformat(e["start"]) <= now + timedelta(days=DAYS_AHEAD)
 
 
+def verouderd(c):
+    """Cache-item dat eerder opnieuw moet: nog zonder websitelink of zonder speeldata."""
+    return bool(c.get("e")) and "web" not in c["e"] or mist_speeldata(c)
+
+
 def uitagenda_extra(page, url):
     """Speeldata, labels en status uit de ingebedde JSON van een I amsterdam-pagina.
 
     De JSON staat in stukken in self.__next_f.push(). Alleen het object van het evenement zelf telt (zelfde slug);
     gerelateerde evenementen staan er los naast onder similarEvents.
     dates: per dag [eerste begintijd, laatste eindtijd] in Amsterdamse kloktijd, of None als er geen lijst is."""
-    out = {"dates": None}
+    out = {"dates": None, "web": "", "tickets": ""}
     parts = []
     for m in re.finditer(r'self\.__next_f\.push\(\[1,("(?:[^"\\]|\\.)*")\]\)', page):
         try:
@@ -77,6 +82,10 @@ def uitagenda_extra(page, url):
                     old = days.get(a[:10], [a, b])
                     days[a[:10]] = [min(old[0], a), max(old[1], b)]
             out["dates"] = [days[k] for k in sorted(days)]
+        for link in ev.get("urls") or []:  # eigen website en kaartverkoop van de organisator; sociale media niet
+            veld = {"Website": "web", "Booking": "tickets"}.get((link or {}).get("type"))
+            if veld and not out[veld]:
+                out[veld] = weblink(link.get("url"))
         out["tags"] = [t["body"] for t in ev.get("freeTags") or [] if isinstance(t, dict) and t.get("body")]
         if ev.get("soldOut"):
             out["soldOut"] = True
@@ -126,7 +135,7 @@ def s_iamsterdam(src):
         parts = l.split("/")
         kind = IAMS_KIND.get(parts[4] if len(parts) > 4 and parts[4] in IAMS_KIND else parts[3])
         # tijden staan als +00:00 maar zijn Amsterdamse tijd
-        e = detail(base + l, wall_clock=True, kind=kind, extra=uitagenda_extra, stale=mist_speeldata)
+        e = detail(base + l, wall_clock=True, kind=kind, extra=uitagenda_extra, stale=verouderd)
         if e and not e.get("cancelled"):
             out += expand_dates(e)
     return out

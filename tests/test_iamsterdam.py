@@ -27,6 +27,17 @@ class Speeldata(unittest.TestCase):
         self.assertEqual(x["dates"], [[dag(2, "14:00"), dag(2, "21:00")], [dag(9), dag(9, "22:00")]])
         self.assertEqual(x["tags"], ["musical"])
 
+    def test_website_en_kaartverkoop(self):
+        urls = [{}, {"type": "SocialMedia", "url": "https://facebook.com/x"}, {"type": "Website", "url": "https://eigen.nl/"},
+                {"type": "Booking", "url": "https://eigen.nl/tickets"}, {"type": "Website", "url": "https://tweede.nl/"}]
+        x = iamsterdam.uitagenda_extra(self.pagina(None, urls=urls), self.URL)
+        self.assertEqual((x["web"], x["tickets"]), ("https://eigen.nl/", "https://eigen.nl/tickets"))
+        leeg = iamsterdam.uitagenda_extra("<html></html>", self.URL)
+        self.assertEqual((leeg["web"], leeg["tickets"]), ("", ""))
+        self.assertTrue(iamsterdam.verouderd({"e": ev("X")}))
+        self.assertFalse(iamsterdam.verouderd({"e": ev("X", web="")}))
+        self.assertFalse(iamsterdam.verouderd({"e": None}))
+
     def test_afgelast_en_geen_lijst(self):
         self.assertTrue(iamsterdam.uitagenda_extra(self.pagina(None, cancelled=True), self.URL)["cancelled"])
         self.assertIsNone(iamsterdam.uitagenda_extra(self.pagina(None), self.URL)["dates"])

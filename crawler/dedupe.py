@@ -97,6 +97,10 @@ def ontdubbel(events):
         for k in ("img", "desc", "price"):
             if u.get(k) in (None, "") and e.get(k) not in (None, ""):
                 u[k] = e[k]
+        if re.search(r"iamsterdam\.com|visitamstelveen\.nl", u.get("url") or ""):  # een podium linkt al naar zichzelf
+            for k in ("web", "tickets"):
+                if not u.get(k) and e.get(k):
+                    u[k] = e[k]
         if u.get("cat") == "overig":  # een podium zonder soort: de categorie van de andere bron is dan beter
             u["cat"] = e.get("cat", "overig")
         u["soldOut"] = bool(u.get("soldOut") or e.get("soldOut"))
