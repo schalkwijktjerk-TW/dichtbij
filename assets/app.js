@@ -1,0 +1,807 @@
+{
+// ---------- instellingen ----------
+const RADIUS_KM = 10, MAX_KM = 30, FAR_KM = 30, PAGE = 60;
+const CITIES = {ams: {lat: 52.3702, lon: 4.8952, name: 'Amsterdam'}, amv: {lat: 52.3027, lon: 4.8587, name: 'Amstelveen'}, aal: {lat: 52.2630, lon: 4.7620, name: 'Aalsmeer'}};
+const AMS = {type: 'city', ...CITIES.ams};
+const WHEN = [{id:'today', label:'Vandaag'}, {id:'tomorrow', label:'Morgen'}, {id:'weekend', label:'Dit weekend'},
+  {id:'2w', label:'Komende 2 weken', short:'2 weken'}, {id:'all', label:'Alle data'}];
+const AUD = [{id:'', label:'Iedereen'}, {id:'kids', label:'Kinderen en gezin', short:'Kinderen'}, {id:'night', label:'Uitgaan 18+', short:'18+'}];
+// Soorten: many = in een zin ("Geen markten vandaag"), one = bij een evenement.
+const CATS = [
+  {id:'muziek',   label:'Muziek',            one:'Muziek',          many:'muziek',            c:'#7b2ff7', ic:'music'},
+  {id:'theater',  label:'Theater',           one:'Theater',         many:'theater',           c:'#c2187a', ic:'stage'},
+  {id:'film',     label:'Film',              one:'Film',            many:'films',             c:'#00805a', ic:'film'},
+  {id:'expo',     label:'Tentoonstellingen', one:'Tentoonstelling', many:'tentoonstellingen', c:'#0a5cff', ic:'expo'},
+  {id:'tour',     label:'Wandelingen en tours', one:'Tour',         many:'wandelingen en tours', c:'#0094a0', ic:'tour'},
+  {id:'markt',    label:'Markten',           one:'Markt',           many:'markten',           c:'#f06a00', ic:'market'},
+  {id:'festival', label:'Festivals',         one:'Festival',        many:'festivals',         c:'#e6261f', ic:'fest'},
+  {id:'uitgaan',  label:'Uitgaan',           one:'Uitgaan',         many:'uitgaansavonden',   c:'#b57a00', ic:'music'}
+];
+const OTHER = {id:'overig', one:'', c:'#6b7280', ic:'cal'};
+const CAT = Object.fromEntries([...CATS, OTHER].map(c => [c.id, c]));
+
+// ---------- hulpmiddelen ----------
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safeUrl = u => u && /^https:\/\//i.test(u) ? esc(u) : '';
+const store = {
+  get(k, d){ try { const v = localStorage.getItem('dichtbij.'+k); return v === null ? d : JSON.parse(v); } catch { return d; } },
+  set(k, v){ try { localStorage.setItem('dichtbij.'+k, JSON.stringify(v)); } catch {} }
+};
+const isWide = () => innerWidth >= 900;
+const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
+function toast(msg, ms = 3000){
+  const t = $('toast'); t.textContent = msg; t.style.display = 'block';
+  clearTimeout(toast.h); toast.h = setTimeout(() => t.style.display = 'none', ms);
+}
+const ICON = {
+  heart: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 20s-7-4.4-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.6-9 9-9 9z"/></svg>',
+  close: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M15 5l-7 7 7 7"/></svg>',
+  clock: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+  pin: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>',
+  tag: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>',
+  route: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19c4 0 4-14 9-14h5M15 1l4 4-4 4"/></svg>',
+  share: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v13M7 8l5-5 5 5M5 14v6h14v-6"/></svg>',
+  map: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/></svg>',
+  filter: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M3 6h18M7 12h10M10 18h4"/></svg>'
+};
+
+// ---------- tijd ----------
+const dayKey = d => d.getFullYear() + '-' + d.getMonth() + '-' + d.getDate();
+const bootDay = dayKey(new Date());
+// Vrijdag en zaterdag is de vraag "dit weekend" (dat begint dan met vandaag), na negen uur 's avonds is vandaag bijna voorbij.
+function defaultWhen(){
+  const d = new Date(), wd = d.getDay();
+  return wd === 5 || wd === 6 ? 'weekend' : d.getHours() >= 21 ? 'tomorrow' : 'today';
+}
+function range(w){
+  const now = new Date(), d0 = new Date(now); d0.setHours(0, 0, 0, 0);
+  const day = (n, h = 0) => { const d = new Date(d0); d.setDate(d.getDate() + n); d.setHours(h); return d; };
+  if (w === 'today') return [now, day(1)];
+  if (w === 'tomorrow') return [day(1), day(2)];
+  if (w === '2w') return [now, day(14)];
+  if (w === 'weekend'){
+    const wd = now.getDay(), toFri = wd === 0 ? -2 : wd === 6 ? -1 : 5 - wd, fri = day(toFri, 17);
+    return [toFri <= 0 ? now : fri, day(toFri + 3)];
+  }
+  return [now, new Date(8.64e15)];
+}
+const evStart = e => e._s ||= new Date(e.start);
+const evEnd = e => e._e ||= e.end ? new Date(e.end) : new Date(evStart(e).getTime() + (e.allDay ? 864e5 : 3 * 36e5));
+const isLong = e => evEnd(e) - evStart(e) > 2 * 864e5;
+// Een feest dat 's nachts doorloopt hoort bij de avond waarop het begint, niet bij de dag erna.
+function inRange(e, [a, b]){
+  if (evStart(e) >= b || evEnd(e) <= a) return false;
+  return evStart(e) >= a || isLong(e) || a <= new Date() || evEnd(e) - a > 6 * 36e5;
+}
+const begun = e => !isLong(e) && !e.allDay && evStart(e) < new Date();
+// Bij een concert, voorstelling, film of tour kun je na het begin niet meer aansluiten; bij een markt of festival wel.
+const missed = e => begun(e) && ['muziek', 'theater', 'film', 'tour'].includes(catOf(e)) &&
+  (moreShows(e) ? evEnd(e) - new Date() < 2 * 36e5 : new Date() - evStart(e) > 15 * 6e4 && evEnd(e) - evStart(e) < 6 * 36e5);
+// Een middag- en avondvoorstelling staan in de agenda als één blok, bijvoorbeeld 15:00 tot 22:45.
+const moreShows = e => catOf(e) === 'theater' && !e.allDay && evEnd(e) - evStart(e) > 5 * 36e5 && evEnd(e) - evStart(e) < 18 * 36e5;
+const clock = d => d.toLocaleTimeString('nl-NL', {hour:'2-digit', minute:'2-digit'});
+const dayShort = d => d.toLocaleDateString('nl-NL', {day:'numeric', month:'short'});
+const dayWd = d => d.toLocaleDateString('nl-NL', {weekday:'short', day:'numeric', month:'short'});
+function timeOf(e){
+  if (e.allDay) return 'Hele dag';
+  if (moreShows(e) && !missed(e)) return 'Vanaf ' + clock(evStart(e)) + ', meer tijden';
+  if (missed(e)) return 'Al begonnen (' + clock(evStart(e)) + ')';
+  // Een nacht die tot in de ochtend duurt krijgt een tijd, iets dat morgen nog loopt een dag.
+  if (begun(e)) return !e.end ? 'Nu bezig' : dayKey(evEnd(e)) === dayKey(new Date()) || evEnd(e) - new Date() < 12 * 36e5 ? 'Nu, tot ' + clock(evEnd(e)) : 'Nu, t/m ' + dayWd(evEnd(e));
+  const now = new Date(), ts = [...new Set((byKey.get(keyOf(e)) || [e]).filter(x => evStart(x) > now).map(x => clock(evStart(x))))];
+  return ts.length > 3 ? ts.slice(0, 3).join(', ') + ' en later' : ts.join(', ').replace(/, ([^,]*)$/, ' en $1');
+}
+function fmtWhen(e, withDay = true){
+  if (isLong(e)){
+    const soon = evEnd(e) - new Date() < 8 * 864e5;
+    return evStart(e) < new Date() ? (soon ? 'Nog t/m ' + dayWd(evEnd(e)) : 't/m ' + dayShort(evEnd(e))) : dayShort(evStart(e)) + ' t/m ' + dayShort(evEnd(e));
+  }
+  return withDay && !begun(e) ? dayWd(evStart(e)) + ', ' + timeOf(e).toLowerCase() : timeOf(e);
+}
+function dayLabel(d){
+  const t = new Date(); t.setHours(0, 0, 0, 0);
+  const diff = Math.round((new Date(d.getFullYear(), d.getMonth(), d.getDate()) - t) / 864e5);
+  const s = d.toLocaleDateString('nl-NL', {weekday:'long', day:'numeric', month:'long'});
+  return diff <= 0 ? 'Vandaag, ' + s : diff === 1 ? 'Morgen, ' + s : s.charAt(0).toUpperCase() + s.slice(1);
+}
+const fmtPrice = p => p === 0 ? 'Gratis' : p ? 'vanaf € ' + p.toFixed(2).replace('.', ',') : '';
+const byTime = (a, b) => isLong(a) - isLong(b) || missed(a) - missed(b) || evStart(a) - evStart(b);
+
+// ---------- soort en doelgroep ----------
+const KIND_CAT = {Concert:'muziek', Muziek:'muziek', Clubnacht:'uitgaan', Nachtleven:'uitgaan', Expositie:'expo', Kunst:'expo',
+  Voorstelling:'theater', Theater:'theater', Festival:'festival', Tour:'tour', Film:'film', Markt:'markt'};
+// Terugval voor evenementen zonder cat in events.json.
+const catOf = e => e._c ||= CAT[e.cat] ? e.cat : KIND_CAT[e.kind] || (/\b\w*markt\b/i.test(e.title) ? 'markt' : /wandeling|rondleiding/i.test(e.title) ? 'tour' : 'overig');
+const kindOf = e => CAT[catOf(e)].one || e.kind || '';
+function audienceOf(e){
+  if (e._a) return e._a;
+  const t = e.title, k = e.kind || '';
+  const plus = t.match(/\((\d{1,2})\s?\+\)|\b(\d{1,2})\+/), span = t.match(/(\d{1,2})\s?(?:t\/m|-|tot)\s?(\d{1,2})\s?jaar/i);
+  const age = plus ? +(plus[1] || plus[2]) : span ? +span[1] : null;
+  let a = 'all';
+  if (/kinder|kids|famil|jeugd|peuter|kleuter|kleintjes|poppen|sinterklaas|baby/i.test(t) || (age !== null && age <= 12)) a = 'kids';
+  else if (catOf(e) === 'uitgaan' || /nachtleven|clubnacht/i.test(k) || /\/nachtleven\//.test(e.url || '') ||
+           /\b(club|clubnacht|techno|house|rave|party|dj|nye|new year'?s eve|nachtmis)\b|18\+/i.test(t) || (age !== null && age >= 18)) a = 'night';
+  return e._a = a;
+}
+
+// ---------- sleutels: bewaren en delen ----------
+// Eén sleutel per evenement per dag. Doorlopende items houden alleen de URL: hun begindatum kan per nacht verschuiven.
+const oldKey = e => e.url || e.title + '|' + e.start;
+const keyOf = e => e._k ||= !e.url || isLong(e) ? oldKey(e) : e.url + '|' + e.start.slice(0, 10);
+// Korte, vaste code voor deellinks: .../dichtbij/#e/<code>
+function hash(s){
+  let h = 2166136261;
+  for (let i = 0; i < s.length; i++){ h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
+  return (h >>> 0).toString(36);
+}
+const shortId = e => hash(keyOf(e));
+const shareUrl = e => location.origin + location.pathname + '#e/' + shortId(e);
+const upcoming = list => { const now = new Date(); return list.filter(e => evEnd(e) > now).sort(byTime); };
+// Oude links en oude bewaarde items kennen alleen de URL: die gaan naar de eerstvolgende datum.
+const eventByCode = code => upcoming(agenda.events.filter(e => shortId(e) === code))[0] || upcoming(agenda.events.filter(e => hash(oldKey(e)) === code))[0];
+function migrateSaved(){
+  let changed = false;
+  for (const k of [...saved]){
+    if (byKey.has(k)) continue;
+    const e = upcoming(agenda.events.filter(x => oldKey(x) === k))[0];
+    if (e){ saved.delete(k); saved.add(keyOf(e)); changed = true; }
+  }
+  if (changed) store.set('saved', [...saved]);
+}
+const savedEvents = () => uniq(upcoming(agenda.events.filter(e => saved.has(keyOf(e)))));
+
+// ---------- toestand ----------
+let tab = 'feed';
+// Periode en soort gelden voor vandaag: morgen begin je weer met een passende periode en alle soorten.
+const kept = store.get('keuze', null), keptOk = kept && kept.day === bootDay;
+let when = keptOk && WHEN.some(w => w.id === kept.when) ? kept.when : defaultWhen();
+let cat = keptOk && CATS.some(c => c.id === kept.cat) ? kept.cat : 'all';
+let aud = store.get('aud2', ''); if (!AUD.some(a => a.id === aud)) aud = '';
+let sort = store.get('sort', 'time') === 'pop' ? 'pop' : 'time';
+const savedRaw = store.get('saved', []);
+let saved = new Set(Array.isArray(savedRaw) ? savedRaw : []);
+let agenda = {events: []}, loadState = 'loading';
+let byKey = new Map();            // sleutel -> alle tijden op die dag
+let films = new Map();            // film en dag -> voorstellingen in alle bioscopen
+let titleDays = new Map();        // titel -> dagen waarop die in de agenda staat
+let query = null;                 // {q, evs}
+let me = null, meMarker = null;
+let feedLimit = PAGE, longAll = false, openDays = new Set();
+let mapGroups = [];               // groepen op de kaart
+let selected = null;              // gekozen groep op de kaart
+let slides = [];                  // wat er in de kaartrij staat
+
+// ---------- afstand ----------
+function km(a, b){ return Math.hypot((a.lon - b.lon) * 111.32 * Math.cos(b.lat * Math.PI / 180), (a.lat - b.lat) * 110.57); }
+const fmtDist = d => d < 1 ? Math.round(d * 100) * 10 + ' m' : d.toFixed(1).replace('.', ',') + ' km';
+// De agenda beslaat nu alleen Amsterdam en omgeving: wie verder weg is, krijgt Amsterdam te zien.
+const isFar = p => km(p, AMS) > FAR_KM;
+const FAR_AMS = {...AMS, auto: true, note: 'Je bent verder weg, daarom zie je Amsterdam.'};
+const lastLoc = store.get('loc', null);
+let where = !lastLoc || typeof lastLoc.lat !== 'number' || typeof lastLoc.lon !== 'number' ? {...AMS, auto: true}
+  : isFar(lastLoc) ? FAR_AMS : {type: 'me', lat: lastLoc.lat, lon: lastLoc.lon, name: 'Rond mij'};
+const fromMe = () => where.type === 'me' || (me && km(me, where) < MAX_KM);
+const origin = () => fromMe() && me || where;
+const startName = () => where.type === 'city' ? 'het centrum' : where.name;
+const distOf = e => fmtDist(km(e, origin()));
+function areaAround(lat, lon, r){
+  const dLat = r / 110.57, dLon = r / (111.32 * Math.cos(lat * Math.PI / 180));
+  return [[lon - dLon, lat - dLat], [lon + dLon, lat + dLat]];
+}
+
+// ---------- welke evenementen ----------
+const normTxt = s => String(s || '').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '');
+function uniq(list){ const seen = new Set(); return list.filter(e => !seen.has(keyOf(e)) && seen.add(keyOf(e))); }
+// Een film draait per dag in meerdere bioscopen: in lijsten is dat één regel, op de kaart en in het detail elke bioscoop.
+const filmKey = e => e._f ||= normTxt(e.title) + '|' + e.start.slice(0, 10);
+function bundle(list){ const seen = new Set(); return list.filter(e => catOf(e) !== 'film' || (!seen.has(filmKey(e)) && seen.add(filmKey(e)))); }
+const cinemas = e => catOf(e) !== 'film' ? [e] : uniq(upcoming(films.get(filmKey(e)) || [e])).filter(x => x === e || !missed(x));
+const daysOf = e => titleDays.get(normTxt(e.title))?.size || 1;
+const OFTEN = 5;                  // staat op zoveel dagen in de agenda: vaste markt, lange reeks
+function filtered(f = {when, cat, aud}){
+  const r = range(f.when);
+  return uniq(agenda.events.filter(e => inRange(e, r) && (f.cat === 'all' || catOf(e) === f.cat) && (!f.aud || audienceOf(e) === f.aud)).sort(byTime));
+}
+// 10 km, en ruimer als er weinig te doen is.
+function radiusFor(c, list){
+  const ds = [...new Map(list.map(e => [e.lat.toFixed(4) + ',' + e.lon.toFixed(4), km(e, c)])).values()].sort((a, b) => a - b);
+  return ds.length < 8 ? MAX_KM : Math.min(MAX_KM, Math.max(RADIUS_KM, ds[7] * 1.1));
+}
+function nearby(f, c = where){
+  const list = filtered(f), r = radiusFor(c, list);
+  return {list: bundle(list.filter(e => km(e, c) <= r)), r};
+}
+function groups(list){
+  const by = new Map();
+  for (const e of list){
+    const k = e.lat.toFixed(4) + ',' + e.lon.toFixed(4);
+    if (!by.has(k)) by.set(k, {id: 'e-' + k, lat: e.lat, lon: e.lon, evs: []});
+    by.get(k).evs.push(e);
+  }
+  return [...by.values()];
+}
+
+// ---------- populair en bijzonder ----------
+const popOf = e => typeof e.pop === 'number' ? e.pop : 25 + (e.img ? 10 : 0) + (e.soldOut ? 20 : 0) + (catOf(e) === 'festival' ? 10 : 0);
+// Populariteit, met aftrek voor afstand: ver weg moet iets echt de moeite zijn.
+const score = e => popOf(e) - Math.min(20, km(e, where) * 1.5);
+const byScore = (a, b) => missed(a) - missed(b) || score(b) - score(a) || byTime(a, b);
+const evenId = e => e.url || normTxt(e.title);
+// Kies steeds de beste, met aftrek als dezelfde zaal of soort al geweest is, en elk evenement maar één keer.
+function mix(list, n, points){
+  const pool = list.map(e => [e, points(e)]).sort((a, b) => b[1] - a[1]), out = [], ids = new Set(), titles = new Set(), venues = {}, cats = {};
+  while (out.length < n){
+    let best = null, bs = -Infinity;
+    for (const [e, p] of pool){
+      if (p <= bs) break;
+      if (ids.has(evenId(e)) || titles.has(normTxt(e.title))) continue;
+      const last = out[out.length - 1], v = venueOf(e), c = catOf(e);
+      const s = p - 25 * (venues[v] || 0) - 6 * (cats[c] || 0) - (last && cat === 'all' && catOf(last) === c ? 15 : 0) - (last && venueOf(last) === v ? 60 : 0);
+      if (s > bs){ bs = s; best = e; }
+    }
+    if (!best) break;
+    out.push(best); ids.add(evenId(best)); titles.add(normTxt(best.title));
+    venues[venueOf(best)] = (venues[venueOf(best)] || 0) + 1; cats[catOf(best)] = (cats[catOf(best)] || 0) + 1;
+  }
+  return out;
+}
+const venueOf = e => e.lat.toFixed(3) + ',' + e.lon.toFixed(3);
+// Iets van één dag gaat voor iets dat ook volgende week nog kan.
+const popular = list => mix(list.filter(e => !missed(e) && !e.soldOut), 10, e => score(e) - (isLong(e) ? 12 : 0));
+function small(list, skip){
+  const no = new Set(skip.map(evenId)), pops = list.map(popOf).sort((a, b) => a - b), mid = pops[Math.floor(pops.length / 2)];
+  return mix(list.filter(e => !isLong(e) && !missed(e) && !e.soldOut && !no.has(evenId(e)) && popOf(e) <= mid && e.desc && daysOf(e) < OFTEN), 10,
+    e => (e.img ? 20 : 0) + (e.src !== 'iamsterdam' ? 12 : 0) + (e.price === 0 ? 8 : 0) - Math.min(20, km(e, where) * 2));
+}
+
+// ---------- iconen ----------
+const IC = {
+  music: '<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>',
+  stage: '<path d="M4 4h16v6a8 8 0 0 1-16 0z"/><path d="M9 9h.01M15 9h.01M9 13c1.5 1 4.5 1 6 0"/>',
+  expo: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="m3 16 5-5 4 4 3-3 6 6"/>',
+  fest: '<path d="M5 21V4h12l-2.5 4L17 12H5"/>',
+  tour: '<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',
+  film: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 5v14M17 5v14M3 12h18"/>',
+  market: '<path d="M3 9l2-5h14l2 5M4 9v11h16V9M3 9h18"/>',
+  talk: '<path d="M21 12a8 8 0 0 1-12 7l-5 1 1-4a8 8 0 1 1 16-4z"/>',
+  cal: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>'
+};
+const svgIc = (name, size) => `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[name]}</svg>`;
+
+// ---------- kaarten en rijen ----------
+function photo(e, cls, extra = ''){
+  const c = CAT[catOf(e)];
+  return `<span class="${cls}" style="--c:${c.c}">${svgIc(c.ic, cls === 'hero' ? 64 : cls === 'th' ? 28 : 44)}${safeUrl(e.img)
+    ? `<img src="${safeUrl(e.img)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">` : ''}${extra}</span>`;
+}
+const saveBtn = (e, cls) => `<button class="${cls}" type="button" data-save="${esc(keyOf(e))}" aria-pressed="${saved.has(keyOf(e))}" aria-label="Bewaar ${esc(e.title)}">${ICON.heart}</button>`;
+const tagsOf = e => [kindOf(e), e.soldOut ? 'Uitverkocht' : fmtPrice(e.price)].filter(Boolean);
+// Tekst voor in een lijst; solo = deze ene bioscoop, anders de film in alle bioscopen van die dag.
+function info(e, withDay, solo){
+  const n = solo ? 1 : cinemas(e).length;
+  if (n < 2) return {when: fmtWhen(e, withDay), place: e.place || '', meta: [...tagsOf(e), distOf(e)], dist: distOf(e)};
+  const from = begun(e) ? 'Nu en later' : 'vanaf ' + clock(evStart(e));
+  return {when: withDay && !begun(e) ? dayWd(evStart(e)) + ', ' + from : cap(from), place: `Draait in ${n} bioscopen`, meta: [kindOf(e)], dist: ''};
+}
+const oneDay = () => when === 'today' || when === 'tomorrow';
+function bigCard(e){
+  const i = info(e, !oneDay());
+  return `<div class="big"><button class="big" type="button" data-ev="${e._i}">${photo(e, 'ph', `<span class="when">${esc(i.when)}</span>`)}
+    <b>${esc(e.title)}</b><small>${esc([i.place, i.dist].filter(Boolean).join(' · '))}</small><small>${esc((i.dist ? tagsOf(e) : i.meta).join(' · '))}</small></button>${saveBtn(e, 'heart')}</div>`;
+}
+function smallCard(e, cls = ''){
+  const i = info(e, !oneDay());
+  return `<button class="pcard ${cls}" type="button" data-ev="${e._i}">${photo(e, 'pt')}
+    <b>${esc(e.title)}</b><small class="t">${esc(i.when)}</small><small>${esc(i.place || kindOf(e))}</small></button>`;
+}
+function rowCard(e, withDay = true, solo = false){
+  const i = info(e, withDay, solo);
+  return `<li class="item"><button class="row" type="button" data-ev="${e._i}">${photo(e, 'th')}
+    <span class="tx"><b>${esc(e.title)}</b><small class="t"><strong>${esc(i.when)}</strong>${i.place ? ' · ' + esc(i.place) : ''}</small><small>${esc(i.meta.join(' · '))}</small></span></button>
+    ${saveBtn(e, 'save')}</li>`;
+}
+// Bioscoopkeuze in het detail van een film.
+const cinemaRow = e => `<li class="item"><button class="row slim" type="button" data-ev="${e._i}"><span class="tx"><b>${esc(e.place)}</b>
+  <small class="t"><strong>${esc(timeOf(e))}</strong></small><small>${esc([e.soldOut ? 'Uitverkocht' : fmtPrice(e.price), distOf(e)].filter(Boolean).join(' · '))}</small></span></button>${saveBtn(e, 'save')}</li>`;
+const rows = (list, withDay, solo) => `<ul class="rows">${list.map(e => rowCard(e, withDay, solo)).join('')}</ul>`;
+const head = (title, right = '') => `<div class="sh"><h2>${esc(title)}</h2>${right}</div>`;
+
+// ---------- Ontdekken ----------
+const foot = () => (installEvt ? '<button class="more" type="button" data-install>Installeer Dichtbij als app</button>' : '') +
+  `<div class="foot">${agenda.names ? 'Bronnen: ' + esc(agenda.names + agenda.stand) + '. ' : ''}Kaart: OpenFreeMap, © OpenStreetMap-bijdragers.</div>`;
+const PERIOD = {today: 'vandaag', tomorrow: 'morgen', weekend: 'dit weekend', '2w': 'komende 2 weken', all: 'binnenkort'};
+const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+const whereTxt = () => where.type === 'me' ? 'rond jou' : 'in ' + where.name;
+const sortBtns = timeLabel => `<div class="sort" role="group" aria-label="Volgorde">${[['time', timeLabel], ['pop', 'Populair']]
+  .map(([id, l]) => `<button type="button" data-sort="${id}" aria-pressed="${sort === id}"><span>${l}</span></button>`).join('')}</div>`;
+
+// Uitwegen als er niets of weinig is: een ruimere periode, iedereen, of Amsterdam.
+function waysOut(have){
+  const out = [], add = (attr, label, n) => { if (n > have) out.push(`<button type="button" ${attr}>${esc(label)} (${n})</button>`); };
+  const wider = WHEN.filter(w => w.id !== when && (w.id !== 'today' || when === 'tomorrow'))
+    .map(w => ({w, n: nearby({when: w.id, cat, aud}).list.length})).filter(x => x.n > have);
+  const first = wider.find(x => x.n >= 3) || wider[0];
+  if (first) add(`data-when="${first.w.id}"`, first.w.label, first.n);
+  if (aud) add('data-aud=""', 'Voor iedereen', nearby({when, cat, aud: ''}).list.length);
+  if (km(where, AMS) > 3) add('data-goams', 'In Amsterdam', nearby({when, cat, aud}, AMS).list.length);
+  if (cat !== 'all' && !have) add('data-type="all"', 'Alle soorten ' + PERIOD[when], nearby({when, cat: 'all', aud}).list.length);
+  return out.slice(0, 3).join('');
+}
+function emptyHtml(){
+  if (loadState === 'loading') return '<div class="empty">Agenda laden...</div>';
+  if (loadState === 'error') return '<div class="empty"><b>De agenda laden lukte niet</b>Controleer je verbinding en probeer het opnieuw.<br><button type="button" data-retry>Opnieuw proberen</button></div>';
+  const what = cat === 'all' ? 'evenementen' : CAT[cat].many, who = aud ? ' voor ' + (aud === 'kids' ? 'kinderen' : '18+') : '', ways = waysOut(0);
+  return `<div class="empty"><b>Geen ${esc(what + who)} ${when === 'all' ? 'gevonden' : PERIOD[when]}</b>${ways ? 'Dit is er wel:<br>' + ways : 'Probeer een andere plaats of soort.'}</div>`;
+}
+function agendaHtml(short, after){
+  const multi = !oneDay(), limit = cat === 'film' ? Infinity : multi ? 8 : 12, a = range(when)[0], days = new Map();
+  for (const e of short){
+    const d = evStart(e) < a ? a : evStart(e), k = dayKey(d);
+    if (!days.has(k)) days.set(k, {d, evs: []});
+    days.get(k).evs.push(e);
+  }
+  let html = head(multi ? 'Agenda per dag' : 'Agenda ' + PERIOD[when], sortBtns('Tijd')), shown = 0, i = 0;
+  const had = new Set();
+  for (const [k, {d, evs}] of [...days].sort((x, y) => x[1].d - y[1].d)){
+    if (shown >= feedLimit){ html += '<button class="more" type="button" data-more>Meer dagen laden</button>'; break; }
+    // Op een drukke dag eerst de sterkste (elke titel één keer), ook als ze op tijd staan; de rest zit achter een knop.
+    // Wat op een eerdere dag al stond zakt, en een vaste markt of lange reeks komt niet elke dag opnieuw.
+    const again = e => cat !== 'film' && had.has(normTxt(e.title)), points = e => score(e) - (missed(e) ? 100 : 0) - (again(e) ? 25 : 0);
+    const fresh = evs.filter(e => !again(e) || daysOf(e) < OFTEN);
+    const top = openDays.has(k) || limit === Infinity ? evs : fresh.length <= limit + 2 ? fresh : mix(fresh, limit, points);
+    const order = sort === 'pop' ? (x, y) => points(y) - points(x) || byTime(x, y) : byTime;
+    for (const e of top) had.add(normTxt(e.title));
+    html += `<section>${multi ? `<h3>${esc(dayLabel(d))}</h3>` : ''}${rows(top.slice().sort(order), false)}${
+      top.length < evs.length ? `<button class="more" type="button" data-day="${k}">Toon alle ${evs.length} op ${esc(d.toLocaleDateString('nl-NL', {weekday: 'long'}))}</button>` : ''}</section>`;
+    shown += Math.max(3, top.length);
+    if (!i++) html += after;
+  }
+  return html + (i ? '' : after);
+}
+function longHtml(long, title, sub, withSort){
+  const n = longAll ? long.length : withSort ? 20 : 6;
+  const list = !withSort && !longAll ? mix(long, n, score) : long.slice().sort(withSort && sort === 'time' ? (a, b) => evEnd(a) - evEnd(b) : byScore);
+  return head(title, withSort ? sortBtns('Bijna voorbij') : '') + (sub ? `<p class="sub">${sub}</p>` : '') + rows(list.slice(0, n)) +
+    (long.length > n ? `<button class="more" type="button" data-longall>Toon alle ${long.length}</button>` : '');
+}
+function renderFeed(){
+  if (query) return renderSearch();
+  const {list, r} = loadState === 'ok' ? nearby() : {list: []};
+  const short = list.filter(e => !isLong(e)), long = list.filter(isLong), expo = long.filter(e => catOf(e) === 'expo'), other = long.filter(e => catOf(e) !== 'expo');
+  const title = cat === 'all' ? `${cap(PERIOD[when])} ${whereTxt()}` : `${CAT[cat].label} ${PERIOD[when]}`;
+  const facts = [plural(list.length, 'evenement', 'evenementen') + ` binnen ${Math.round(r)} km` + (where.type === 'me' ? '' : ' van ' + startName()),
+    aud && AUD.find(a => a.id === aud).label.toLowerCase()].filter(Boolean).join(' · ');
+  let html = `<div class="intro"><h1>${esc(title)}</h1>${where.note ? `<p>${esc(where.note)}</p>` : ''}${list.length ? `<p>${esc(facts)}</p>` : ''}</div>`;
+  if (list.length) $('status').textContent = title + ': ' + facts;
+  if (!list.length){ $('feed').innerHTML = html + emptyHtml() + foot(); return; }
+
+  const pop = list.length >= 8 ? popular(list) : [];
+  if (pop.length >= 4) html += head('Populair ' + PERIOD[when]) + `<div class="hrow feat">${pop.map(bigCard).join('')}</div>`;
+  if (cat === 'all'){
+    const expoHtml = expo.length ? head('Tentoonstellingen', `<button class="all" type="button" data-type="expo">Alle ${expo.length}</button>`) +
+      `<div class="hrow">${mix(expo, 12, score).map(e => smallCard(e)).join('')}</div>` : '';
+    const sm = small(short.filter(e => catOf(e) !== 'film'), pop), smallHtml = sm.length >= 3 ? head('Klein en bijzonder') + `<div class="hrow">${sm.map(e => smallCard(e, 'low')).join('')}</div>` : '';
+    // Films die vaker draaien krijgen een eigen rij, anders overspoelen ze de agenda.
+    const film = short.filter(e => catOf(e) === 'film'), titles = new Set(film.map(e => normTxt(e.title))).size, rest = short.filter(e => catOf(e) !== 'film' || daysOf(e) < 3);
+    const filmHtml = film.length ? head('In de bioscoop', `<button class="all" type="button" data-type="film">Alle ${titles} films</button>`) +
+      `<div class="hrow">${mix(film.filter(e => !missed(e)), 12, score).map(e => smallCard(e)).join('')}</div>` : '';
+    // Na vijf uur zijn de meeste musea dicht: dan komt de avond eerst.
+    const evening = when === 'today' && new Date().getHours() >= 17;
+    html += (evening ? '' : expoHtml) + (rest.length ? agendaHtml(rest, smallHtml + filmHtml + (evening ? expoHtml : '')) : filmHtml + (evening ? expoHtml : ''));
+    if (other.length) html += longHtml(other, 'Loopt langer door', 'Niet altijd elke dag: kijk vooraf op de site.');
+  } else {
+    const longFirst = long.length >= short.length;
+    const l = long.length ? longHtml(long, cat === 'expo' ? 'Overzicht' : 'Loopt langer door', 'Niet altijd elke dag: kijk vooraf op de site.', longFirst) : '';
+    const s = short.length ? agendaHtml(short, '') : '';
+    html += longFirst ? l + s : s + l;
+  }
+  if (list.length < 5){ const w = waysOut(list.length); if (w) html += `<div class="empty">Meer zien?<br>${w}</div>`; }
+  $('feed').innerHTML = html + foot();
+}
+function renderSearch(){
+  const list = bundle(query.evs), txt = plural(list.length, 'resultaat', 'resultaten') + ' in alle data';
+  $('status').textContent = txt;
+  $('feed').innerHTML = `<div class="intro"><h1>"${esc(query.q)}"</h1><p>${txt}</p></div>` +
+    (list.length ? rows(list.slice(0, feedLimit)) + (list.length > feedLimit ? '<button class="more" type="button" data-more>Meer laden</button>' : '')
+      : '<div class="empty"><b>Niets gevonden</b>Probeer een ander woord, of zoek op zaal.<br><button type="button" data-clearq>Terug naar het overzicht</button></div>') + foot();
+}
+function renderSaved(){
+  const list = savedEvents();
+  $('feed').innerHTML = `<div class="intro"><h1>Bewaard</h1>${list.length ? `<p>${plural(list.length, 'evenement', 'evenementen')}</p>` : ''}</div>` +
+    (list.length ? rows(list, true, true) : loadState !== 'ok' ? emptyHtml()
+      : '<div class="empty"><b>Nog niets bewaard</b>Tik op het hartje bij een evenement om het hier terug te vinden.</div>') + foot();
+}
+
+// ---------- kaart ----------
+const map = new maplibregl.Map({container: 'map', style: 'https://tiles.openfreemap.org/styles/liberty', center: [where.lon, where.lat], zoom: 12,
+  attributionControl: {compact: true}, fadeDuration: 0});
+map.addControl(new maplibregl.NavigationControl({showCompass: false}), 'top-right');
+function mapPadding(){
+  const top = $('top').offsetHeight + 10;
+  if (isWide()) return {top: 30, left: 30, right: 30, bottom: 150};
+  return {top, left: 24, right: 24, bottom: 200};
+}
+function fitWhere(animate){
+  // De kaart begint dichterbij dan de lijst reikt, tenzij er weinig te zien is.
+  const {r} = nearby();
+  map.fitBounds(areaAround(where.lat, where.lon, r > RADIUS_KM ? r : 4), {padding: mapPadding(), duration: animate ? 800 : 0, maxZoom: 15});
+}
+const groupColor = g => g.evs.every(e => catOf(e) === catOf(g.evs[0])) ? CAT[catOf(g.evs[0])].c : '#e6261f';
+function fc(list){
+  return {type:'FeatureCollection', features: list.map(g => ({type:'Feature', geometry:{type:'Point', coordinates:[g.lon, g.lat]},
+    properties:{id: g.id, c: groupColor(g), n: g.evs.length}}))};
+}
+function updateMap(){
+  mapGroups = groups(query ? query.evs : filtered());
+  map.getSource('pois')?.setData(fc(mapGroups));
+  markSelected(selected && mapGroups.find(g => g.id === selected.id) || null);
+}
+const ringOn = id => { if (map.getLayer('sel')) map.setFilter('sel', ['all', ['!', ['has', 'point_count']], ['==', ['get', 'id'], id]]); };
+function markSelected(g){ selected = g; ringOn(g ? g.id : ''); }
+map.on('style.load', () => {
+  // Winkels en horeca uit de basiskaart leiden af van de evenementen.
+  for (const l of map.getStyle().layers) if (/^poi_/.test(l.id) && l.id !== 'poi_transit') map.setLayoutProperty(l.id, 'visibility', 'none');
+  map.addSource('pois', {type: 'geojson', data: fc([]), cluster: true, clusterRadius: 44, clusterMaxZoom: 16,
+    clusterProperties: {total: ['+', ['get', 'n']]}});
+  map.addLayer({id:'clusters', type:'circle', source:'pois', filter:['has','point_count'],
+    paint:{'circle-color':'#e6261f','circle-opacity':.92,'circle-stroke-color':'#fff','circle-stroke-width':2.5,
+      'circle-radius':['step',['get','total'],15,20,19,100,24]}});
+  map.addLayer({id:'cluster-n', type:'symbol', source:'pois', filter:['has','point_count'],
+    layout:{'text-field':['to-string',['get','total']],'text-font':['Noto Sans Bold'],'text-size':13}, paint:{'text-color':'#fff'}});
+  map.addLayer({id:'sel', type:'circle', source:'pois', filter:['==',['get','id'],''],
+    paint:{'circle-radius':24,'circle-color':'#e6261f','circle-opacity':.18,'circle-stroke-color':'#e6261f','circle-stroke-width':2}});
+  map.addLayer({id:'pts', type:'circle', source:'pois', filter:['!',['has','point_count']],
+    paint:{'circle-color':['get','c'],
+      'circle-radius':['interpolate',['linear'],['zoom'],11,['case',['>',['get','n'],1],11,7],17,['case',['>',['get','n'],1],15,10]],
+      'circle-stroke-color':'#fff','circle-stroke-width':2.5}});
+  map.addLayer({id:'pts-n', type:'symbol', source:'pois', filter:['all',['!',['has','point_count']],['>',['get','n'],1]],
+    layout:{'text-field':['to-string',['get','n']],'text-font':['Noto Sans Bold'],'text-size':12,'text-allow-overlap':true}, paint:{'text-color':'#fff'}});
+  updateMap();
+});
+map.on('click', e => {
+  if (!map.getLayer('pts')) return;
+  // Ruim vlak rond de vinger, zodat kleine stippen goed te raken zijn.
+  const {x, y} = e.point, hits = map.queryRenderedFeatures([[x - 14, y - 14], [x + 14, y + 14]], {layers: ['pts', 'clusters']});
+  const px = f => { const p = map.project(f.geometry.coordinates); return Math.hypot(p.x - x, p.y - y); };
+  const f = hits.sort((a, b) => px(a) - px(b))[0];
+  if (!f){ if (selected){ markSelected(null); renderCarousel(true); } return; }
+  if (f.properties.cluster_id != null){
+    map.getSource('pois').getClusterExpansionZoom(f.properties.cluster_id)
+      .then(z => map.easeTo({center: f.geometry.coordinates, zoom: z, padding: mapPadding()}));
+    return;
+  }
+  const g = mapGroups.find(v => v.id === f.properties.id);
+  if (g){ markSelected(g); renderCarousel(true); }
+});
+['clusters','pts'].forEach(l => {
+  map.on('mouseenter', l, () => map.getCanvas().style.cursor = 'pointer');
+  map.on('mouseleave', l, () => map.getCanvas().style.cursor = '');
+});
+map.on('moveend', () => { if (!selected) renderCarousel(false); });
+
+// rij kaarten onderin de kaart: het populairste in beeld eerst
+function renderCarousel(scrollStart){
+  if (!(tab === 'map' || isWide())) return;
+  if (selected) slides = selected.evs.slice(0, 40);
+  else {
+    const b = map.getBounds();
+    slides = mapGroups.filter(g => b.contains([g.lon, g.lat])).flatMap(g => g.evs).sort(query ? byTime : byScore).slice(0, 40);
+  }
+  const hint = $('maphint');
+  hint.hidden = slides.length > 0 || loadState !== 'ok';
+  hint.textContent = map.getZoom() < 9 ? 'Zoom in om evenementen te zien' : mapGroups.length ? 'Hier is niets, verschuif de kaart' : query ? 'Niets gevonden' : 'Niets in deze periode, kies een andere';
+  $('carousel').innerHTML = slides.map((e, i) => `<button class="slide" type="button" data-slide="${i}" data-ev="${e._i}">${photo(e, 'th')}<span><b>${esc(e.title)}</b>
+    <small>${esc(fmtWhen(e))}<br>${esc([e.place, distOf(e)].filter(Boolean).join(' · '))}</small></span></button>`).join('');
+  if (scrollStart) $('carousel').scrollLeft = 0;
+}
+{
+  let t;
+  $('carousel').addEventListener('scroll', () => {
+    clearTimeout(t);
+    t = setTimeout(() => {
+      if (selected) return;
+      const box = $('carousel').getBoundingClientRect(), mid = box.left + box.width / 2;
+      let best = null, bd = 1e9;
+      for (const el of $('carousel').children){
+        const r = el.getBoundingClientRect(), d = Math.abs(r.left + r.width / 2 - mid);
+        if (d < bd){ bd = d; best = el; }
+      }
+      for (const el of $('carousel').children) el.classList.toggle('on', el === best);
+      const e = best && slides[+best.dataset.slide], g = e && mapGroups.find(x => x.evs.includes(e));
+      ringOn(g ? g.id : '');
+    }, 120);
+  }, {passive: true});
+}
+
+// ---------- detail als volledig scherm ----------
+let detailOpen = false, opener = null;
+function openDetail(html, code){
+  $('detail').innerHTML = `<button class="close" type="button" data-close aria-label="Sluiten">${ICON.close}</button>` + html;
+  $('detail').scrollTop = 0;
+  $('detail').classList.add('open');
+  const url = location.pathname + '#e/' + code;
+  if (!detailOpen){ opener = document.activeElement; history.pushState({detail: 1}, '', url); detailOpen = true; }
+  else history.replaceState({detail: 1}, '', url);
+  $('detail').querySelector('.close').focus({preventScroll: true});
+}
+function closeDetail(){ if (detailOpen) history.back(); }
+function openFromHash(){
+  const m = location.hash.match(/^#e\/([a-z0-9]+)$/);
+  if (!m || detailOpen || loadState !== 'ok') return;
+  history.replaceState(null, '', location.pathname);
+  const e = eventByCode(m[1]);
+  if (e) showEvent(e);
+  else toast('Dit evenement is voorbij of staat niet meer in de agenda', 4000);
+}
+addEventListener('hashchange', openFromHash);
+addEventListener('popstate', () => {
+  if (!detailOpen) return;
+  detailOpen = false; $('detail').classList.remove('open');
+  if (tab === 'saved') renderSaved();
+  if (opener?.isConnected) opener.focus({preventScroll: true});
+});
+function showEvent(e){
+  const k = keyOf(e), route = `https://www.google.com/maps/dir/?api=1&destination=${e.lat},${e.lon}`;
+  const many = (byKey.get(k) || []).length > 1;
+  const endT = !isLong(e) && !begun(e) && !many && !moreShows(e) && e.end && !e.allDay ? ' tot ' + clock(evEnd(e)) : '';
+  const same = x => evenId(x) === evenId(e) || (normTxt(x.title) === normTxt(e.title) && (x.place === e.place || catOf(e) === 'film'));
+  const ahead = uniq(upcoming(agenda.events)).filter(x => keyOf(x) !== k);
+  const here = cinemas(e), film = catOf(e) === 'film';
+  const dates = bundle(ahead.filter(x => same(x) && !(film && filmKey(x) === filmKey(e)))).slice(0, 12);
+  const ids = new Set(), more = ahead.filter(x => !same(x) && venueOf(x) === venueOf(e) && !ids.has(evenId(x)) && ids.add(evenId(x))).slice(0, 12);
+  openDetail(`${photo(e, 'hero')}<div class="dbody">
+    ${kindOf(e) ? `<span class="kind">${esc(kindOf(e))}</span>` : ''}
+    <h1>${esc(e.title)}</h1>
+    <div class="facts">
+      <div>${ICON.clock}<span>${esc(fmtWhen(e) + endT)}${isLong(e) ? '. Kijk op de site voor de dagen en tijden.' : ''}</span></div>
+      <div>${ICON.pin}<span>${esc(e.place || '')}${e.city && e.city !== 'Amsterdam' ? ', ' + esc(e.city) : ''} · ${distOf(e)}${fromMe() ? '' : ' vanaf ' + esc(startName())}</span></div>
+      ${e.price != null || e.soldOut ? `<div>${ICON.tag}<span>${esc([fmtPrice(e.price), e.soldOut ? 'Uitverkocht' : ''].filter(Boolean).join(' · '))}</span></div>` : ''}
+    </div>
+    ${e.desc ? `<p>${esc(e.desc)}</p>` : ''}
+    <div class="acts">
+      ${safeUrl(e.url) ? `<a class="main" href="${safeUrl(e.url)}" target="_blank" rel="noopener">Meer info en tickets</a>` : ''}
+      <button type="button" data-save="${esc(k)}" data-text aria-pressed="${saved.has(k)}">${ICON.heart} ${saved.has(k) ? 'Bewaard' : 'Bewaar'}</button>
+      <a href="${route}" target="_blank" rel="noopener">${ICON.route} Route</a>
+      <button type="button" data-onmap="${e._i}">${ICON.map} Op de kaart</button>
+      <button type="button" data-share="${e._i}">${ICON.share} Delen</button>
+    </div>
+    ${here.length > 1 ? `<h2>Kies je bioscoop, ${esc(dayWd(evStart(e)))}</h2><ul class="rows">${here.map(cinemaRow).join('')}</ul>` : ''}
+    ${dates.length ? `<h2>Andere data en tijden</h2>${rows(dates)}` : ''}
+    ${more.length ? `<h2>Ook bij ${esc(e.place || 'deze plek')}</h2>${rows(more, true, true)}` : ''}
+  </div>`, shortId(e));
+}
+
+// ---------- tabbladen ----------
+function setTab(t){
+  tab = t;
+  document.body.dataset.tab = t;
+  for (const b of $('tabs').querySelectorAll('button')) b.dataset.tab === t ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current');
+  $('feed').scrollTop = 0;
+  if (t === 'map') map.resize();
+  render();
+}
+function savedLabel(){ const n = savedEvents().length; $('savedlabel').textContent = n ? `Bewaard (${n})` : 'Bewaard'; }
+function render(){
+  savedLabel(); drawChips();
+  if (tab === 'saved') renderSaved(); else renderFeed();
+  updateMap();
+  renderCarousel(true);
+}
+function keepScroll(fn){ const y = $('feed').scrollTop; fn(); $('feed').scrollTop = y; }
+$('tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setTab(b.dataset.tab); });
+
+// ---------- keuzes: periode, soort, doelgroep ----------
+function drawChips(){
+  const keep = document.activeElement, was = keep?.closest?.('#when,#types') && [keep.parentNode.id, [...keep.parentNode.children].indexOf(keep)];
+  const x = $('types').scrollLeft, on = !query && tab !== 'saved', a = AUD.find(v => v.id === aud);
+  $('when').innerHTML = WHEN.map(w => `<button type="button" data-when="${w.id}" aria-pressed="${on && w.id === when}"${w.short ? ` aria-label="${w.label}"` : ''}>${w.short || w.label}</button>`).join('');
+  $('types').innerHTML = `<button class="chip" type="button" id="fbtn" aria-haspopup="dialog" aria-pressed="${!!aud}"><span>${ICON.filter} ${aud ? esc(a.short) : 'Voor wie'}</span></button>` +
+    [{id: 'all', label: 'Alles'}, ...CATS].map(t => `<button class="chip" type="button" data-type="${t.id}" aria-pressed="${on && t.id === cat}"><span>${t.c ? `<i style="--c:${t.c}"></i>` : ''}${t.label}</span></button>`).join('');
+  $('types').scrollLeft = x;
+  if (was) $(was[0]).children[was[1]]?.focus({preventScroll: true});
+  $('faud').innerHTML = AUD.map(v => `<button type="button" data-aud="${v.id}" aria-pressed="${v.id === aud}">${v.label}</button>`).join('');
+}
+function choose(c){
+  if (c.when) when = c.when;
+  if (c.cat) cat = c.cat;
+  if (c.aud !== undefined){ aud = c.aud; store.set('aud2', aud); }
+  store.set('keuze', {day: dayKey(new Date()), when, cat});
+  clearQuery(); feedLimit = PAGE; longAll = false; openDays.clear(); markSelected(null);
+  if (tab === 'saved') setTab('feed'); else { $('feed').scrollTop = 0; render(); }
+  // Een keuze die half buiten beeld staat, schuift het beeld in.
+  for (const id of ['when', 'types']){
+    const b = $(id).querySelector('[data-when][aria-pressed=true],[data-type][aria-pressed=true]');
+    if (b) $(id).scrollLeft += Math.min(0, b.offsetLeft - $(id).offsetLeft - $(id).scrollLeft - 40) || Math.max(0, b.offsetLeft - $(id).offsetLeft + b.offsetWidth + 40 - $(id).scrollLeft - $(id).clientWidth);
+  }
+}
+function onChoice(t){
+  const w = t.closest('[data-when]'), c = t.closest('[data-type]'), a = t.closest('[data-aud]');
+  if (w) choose({when: w.dataset.when}); else if (c) choose({cat: c.dataset.type}); else if (a) choose({aud: a.dataset.aud});
+  return !!(w || c || a);
+}
+function openSheet(id){ $(id).classList.add('open'); $(id).opener = document.activeElement?.id; $(id).querySelector('button').focus(); }
+function closeSheet(s){ s.classList.remove('open'); if (s.opener) $(s.opener)?.focus({preventScroll: true}); }
+$('when').addEventListener('click', e => onChoice(e.target));
+$('types').addEventListener('click', e => { if (e.target.closest('#fbtn')) openSheet('fsheet'); else onChoice(e.target); });
+$('fsheet').addEventListener('click', e => { if (onChoice(e.target)) closeSheet($('fsheet')); });
+document.querySelectorAll('.sheet').forEach(s => s.addEventListener('click', e => { if (e.target === s) closeSheet(s); }));
+addEventListener('keydown', e => {
+  if (e.key !== 'Escape') return;
+  const s = document.querySelector('.sheet.open');
+  if (s) closeSheet(s); else closeDetail();
+});
+new ResizeObserver(() => document.documentElement.style.setProperty('--top', $('top').offsetHeight + 'px')).observe($('top'));
+
+// ---------- klikken in lijst, kaartrij en detail ----------
+async function onClick(ev){
+  const t = ev.target;
+  if (t.closest('[data-close]')) return closeDetail();
+  if (onChoice(t)) return;
+  const sv = t.closest('[data-save]');
+  if (sv){
+    const k = sv.dataset.save, on = !saved.has(k);
+    on ? saved.add(k) : saved.delete(k);
+    store.set('saved', [...saved]);
+    document.querySelectorAll(`[data-save="${CSS.escape(k)}"]`).forEach(b => {
+      b.setAttribute('aria-pressed', on);
+      if ('text' in b.dataset) b.innerHTML = `${ICON.heart} ${on ? 'Bewaard' : 'Bewaar'}`;
+    });
+    savedLabel();
+    if (tab === 'saved' && !detailOpen) keepScroll(renderSaved);
+    return;
+  }
+  const om = t.closest('[data-onmap]');
+  if (om){
+    const e = agenda.events[+om.dataset.onmap];
+    closeDetail();
+    if (!isWide()) setTab('map');
+    // Valt het evenement buiten de gekozen periode of soort, toon het dan toch.
+    markSelected(mapGroups.find(g => g.evs.some(x => keyOf(x) === keyOf(e))) || {id: '', lat: e.lat, lon: e.lon, evs: [e]});
+    map.easeTo({center: [e.lon, e.lat], zoom: Math.max(map.getZoom(), 15), padding: mapPadding(), duration: 600});
+    renderCarousel(true);
+    return;
+  }
+  const sh = t.closest('[data-share]');
+  if (sh){
+    const e = agenda.events[+sh.dataset.share], url = shareUrl(e);
+    try {
+      if (navigator.share) await navigator.share({title: e.title, text: `${e.title}, ${fmtWhen(e)}${e.place ? ' bij ' + e.place : ''}`, url});
+      else { await navigator.clipboard.writeText(url); toast('Link gekopieerd'); }
+    } catch {}
+    return;
+  }
+  const so = t.closest('[data-sort]'), day = t.closest('[data-day]');
+  if (so){ sort = so.dataset.sort; store.set('sort', sort); keepScroll(renderFeed); $('feed').querySelector(`[data-sort=${sort}]`)?.focus({preventScroll: true}); return; }
+  if (day){ openDays.add(day.dataset.day); keepScroll(renderFeed); return; }
+  if (t.closest('[data-longall]')){ longAll = true; keepScroll(renderFeed); return; }
+  if (t.closest('[data-more]')){ feedLimit += PAGE; keepScroll(renderFeed); return; }
+  if (t.closest('[data-goams]')) return setWhere(AMS);
+  if (t.closest('[data-retry]')) return loadAgenda();
+  if (t.closest('[data-clearq]')){ clearQuery(); render(); return; }
+  const c = t.closest('[data-ev]');
+  if (c) showEvent(agenda.events[+c.dataset.ev]);
+}
+['feed', 'carousel', 'detail'].forEach(id => $(id).addEventListener('click', onClick));
+
+// ---------- locatie ----------
+function setMe(lat, lon){
+  me = {lat, lon};
+  store.set('loc', {lat: +lat.toFixed(3), lon: +lon.toFixed(3)});
+  if (!meMarker){ const el = document.createElement('div'); el.className = 'me'; meMarker = new maplibregl.Marker({element: el}); }
+  meMarker.setLngLat([lon, lat]).addTo(map);
+}
+function setWhere(w){
+  where = w;
+  $('locname').textContent = w.name;
+  clearQuery();
+  feedLimit = PAGE; openDays.clear(); markSelected(null); $('feed').scrollTop = 0;
+  fitWhere(true);
+  render();
+}
+function locate(manual){
+  if (!navigator.geolocation){ noLoc(manual); return; }
+  navigator.geolocation.getCurrentPosition(pos => {
+    const {latitude: lat, longitude: lon} = pos.coords;
+    setMe(lat, lon);
+    if (!manual && where.type !== 'me' && !where.auto) return;
+    const next = isFar(me) ? FAR_AMS : {type: 'me', lat, lon, name: 'Rond mij'};
+    // Is iemand al aan het zoeken of scrollen, onderbreek dat dan niet.
+    if (!manual && (query || detailOpen || selected || tab !== 'feed' || $('feed').scrollTop > 40)){ where = next; $('locname').textContent = next.name; return; }
+    setWhere(next);
+  }, () => noLoc(manual), {enableHighAccuracy: false, maximumAge: 5 * 60 * 1000, timeout: 8000});
+}
+function noLoc(manual){ if (manual) toast('Locatie niet beschikbaar. Kies Amsterdam of een andere plaats.'); }
+$('loc').addEventListener('click', () => openSheet('locsheet'));
+$('locsheet').addEventListener('click', e => {
+  const b = e.target.closest('[data-loc]'); if (!b) return;
+  closeSheet($('locsheet'));
+  if (tab === 'saved') setTab('feed');
+  if (b.dataset.loc === 'me') locate(true); else setWhere({type: 'city', ...CITIES[b.dataset.loc]});
+});
+$('placeform').addEventListener('submit', async e => {
+  e.preventDefault();
+  const q = $('placeq').value.trim(); if (!q) return;
+  try {
+    const r = await fetch(`https://nominatim.openstreetmap.org/search?format=json&limit=1&accept-language=nl&q=${encodeURIComponent(q)}`);
+    const [hit] = await r.json();
+    if (!hit){ toast(`"${q}" niet gevonden`); return; }
+    closeSheet($('locsheet')); $('placeq').value = '';
+    if (tab === 'saved') setTab('feed');
+    setWhere({type: 'place', lat: +hit.lat, lon: +hit.lon, name: (hit.display_name || q).split(',')[0]});
+  } catch { toast('Zoeken lukte niet.'); }
+});
+
+// ---------- zoeken in evenementen ----------
+function clearQuery(){ query = null; $('q').value = ''; $('clear').style.display = 'none'; }
+function findEvents(q){
+  const words = normTxt(q).split(/\s+/).filter(Boolean);
+  return uniq(upcoming(agenda.events.filter(e => { const t = normTxt([e.title, e.place, e.kind, kindOf(e)].join(' ')); return words.every(w => t.includes(w)); })));
+}
+$('search').addEventListener('submit', e => {
+  e.preventDefault();
+  const q = $('q').value.trim(); $('q').blur();
+  if (!q){ query = null; render(); return; }
+  query = {q, evs: findEvents(q)};
+  markSelected(null); feedLimit = PAGE; $('feed').scrollTop = 0;
+  if (tab === 'saved') setTab('feed'); else render();
+  if (query.evs.length){
+    const lons = query.evs.map(x => x.lon), lats = query.evs.map(x => x.lat);
+    map.fitBounds([[Math.min(...lons), Math.min(...lats)], [Math.max(...lons), Math.max(...lats)]], {padding: mapPadding(), duration: 700, maxZoom: 15});
+  }
+  if (query.evs.length === 1) showEvent(query.evs[0]);
+});
+const endSearch = () => { const had = query; clearQuery(); if (had){ render(); fitWhere(true); } };
+$('q').addEventListener('input', () => { $('clear').style.display = $('q').value ? 'grid' : 'none'; if (!$('q').value) endSearch(); });
+$('clear').addEventListener('click', () => { endSearch(); $('q').focus(); });
+
+// ---------- als app installeren ----------
+let installEvt = null;
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; if (tab !== 'map') keepScroll(render); });
+addEventListener('appinstalled', () => { installEvt = null; toast('Dichtbij staat op je beginscherm'); });
+$('feed').addEventListener('click', async e => {
+  if (!e.target.closest('[data-install]') || !installEvt) return;
+  installEvt.prompt();
+  try { await installEvt.userChoice; } catch {}
+  installEvt = null; keepScroll(render);
+});
+if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+
+// ---------- start ----------
+async function loadAgenda(){
+  loadState = 'loading'; render();
+  try {
+    const r = await fetch('events.json'), d = await r.json();
+    if (!r.ok || !Array.isArray(d.events)) throw new Error('Geen agenda');
+    d.events = d.events.filter(e => e.title && typeof e.lat === 'number' && typeof e.lon === 'number' && !isNaN(evStart(e)));
+    agenda = d; byKey = new Map(); films = new Map(); titleDays = new Map();
+    const put = (m, k, e) => m.has(k) ? m.get(k).push(e) : m.set(k, [e]);
+    d.events.forEach((e, i) => { 
+      e._i = i; put(byKey, keyOf(e), e);
+      if (catOf(e) === 'film') put(films, filmKey(e), e);
+      const t = normTxt(e.title); if (!titleDays.has(t)) titleDays.set(t, new Set());
+      titleDays.get(t).add(e.start.slice(0, 10));
+    });
+    // Niet elke bioscoop levert beeld en tekst: leen die van dezelfde film elders.
+    const best = {};
+    const cine = d.events.filter(e => catOf(e) === 'film');
+    for (const e of cine){ const b = best[normTxt(e.title)] ||= {}; b.img ||= e.img; b.desc ||= e.desc; }
+    for (const e of cine){ e.img ||= best[normTxt(e.title)].img; e.desc ||= best[normTxt(e.title)].desc; }
+    agenda.names = (d.sources || []).filter(v => d.events.some(e => e.src === v.id)).map(v => v.name).join(', ');
+    agenda.stand = !d.generated ? '' : '; bijgewerkt ' + dayShort(new Date(d.generated));
+    loadState = 'ok';
+    migrateSaved();
+    fitWhere(false);
+  } catch { loadState = 'error'; }
+  render();
+  openFromHash();
+}
+// De app blijft op een telefoon soms dagen open: op een nieuwe dag opnieuw beginnen met een verse agenda.
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible' && !detailOpen && dayKey(new Date()) !== bootDay) location.reload();
+});
+$('locname').textContent = where.name;
+loadAgenda();
+locate(false);
+}

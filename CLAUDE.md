@@ -4,43 +4,40 @@ Lees dit eerst. Dit bestand vat samen wat er besloten en gebouwd is, zodat elke 
 
 ## Het concept
 
-Je bent in een stad en wilt weten wat er te doen is. Die informatie zit verspreid over losse platforms (Google Maps voor restaurants, Ticketmaster en Fever voor evenementen, Time Out voor tips). Dichtbij zet alles op één kaart rond je eigen locatie: evenementen (groot en klein, zoals Amsterdam Winterparadijs, markten, exposities, concerten in kleine zalen), restaurants, cafés, musea en parken.
+Je bent in Amsterdam en denkt: wat is er dit weekend of vandaag te doen? Dichtbij zet alle tijdgebonden dingen op een lijst en een kaart: evenementen (groot en klein), concerten, theater, film, tentoonstellingen, stadswandelingen, markten en festivals.
 
 Uitgangspunten:
-- De kaart is het startpunt, niet een lijst of zoekbalk.
-- Kleine lokale evenementen zijn het onderscheidende deel. Grote concerten vind je overal al.
+- Alleen dingen om te doen. Restaurants, cafés en parken zijn bewust uit de app: daarin onderscheiden we ons niet.
+- Populaire evenementen drijven boven, maar kleine lokale evenementen blijven goed vindbaar: die zijn het onderscheidende deel.
 - Eerst één stad (Amsterdam) echt compleet, dan pas uitbreiden.
 
 ## Hoe het nu werkt
 
-- `index.html`: de hele app (MapLibre GL JS 5.24.0, OpenFreeMap-tegels). Geen build-stap.
-  - Layout (naar voorbeeld van NN/g-advies, Somo en Airbnb): onderbalk met Ontdekken, Kaart en Bewaard. Ontdekken is een lijst met grote fotokaarten per dag binnen de gekozen straal (5 km, automatisch groter als er weinig is), doorlopende items onderaan. Kaart toont stippen met onderin een rij kaarten om opzij te vegen; tik op een stip toont die plek in de rij. Details openen als volledig scherm; de terugknop van de telefoon sluit ze (history.pushState). Locatieknop bovenaan: Mijn locatie, Amsterdam, Amstelveen, Aalsmeer of een andere plaats. Vanaf 900px: lijst links, kaart rechts.
-  - Opent direct op de laatst bekende locatie (localStorage), vraagt meteen de echte locatie en toont 5 km rondom.
-  - Evenementen komen uit `events.json`, gegroepeerd per locatie. Filter: vandaag, dit weekend, 2 weken (standaard), alles. Doorlopende items (meer dan 2 dagen) staan onderaan de lijst onder "Doorlopend".
-  - Plekken (restaurants, cafés, musea, theater, bezienswaardigheden, parken) komen live uit OpenStreetMap via Overpass. Standaard staan alle soorten aan. Ontdekken toont na de eerste dag een rij "In de buurt" (dichtstbijzijnde binnen 1,5 km, afwisselend per soort); die staan ook direct als kleine stippen op de kaart. Vanaf zoomniveau 13 laadt de kaart alle plekken in beeld, met namen vanaf zoom 15,5. Plekken hebben een eigen kaartlaag onder de evenementen.
-  - Ontwerpkeuzes (december 2026, op basis van NN/g: lijsten zijn beter scanbaar dan kaarten; Baymard: filters in een eigen laag met toegepaste filters als chips): Ontdekken heeft bovenaan "Uitgelicht" (grote fotokaarten van de eerste dag, om opzij te vegen) en daarna per dag een compacte lijst met foto, tijd (rood) en plek, soort, prijs en afstand. Doorlopende items ingeklapt tot 6. Eén filterrij: knop "Filters" (paneel met Wanneer: Vandaag, Morgen, Dit weekend, Komende 2 weken, Alle data; Voor wie) plus de gekozen doelgroep als wegklikbare chip, daarna de soorten. Zonder foto een getint vlak met een icoon per soort (`IC`, `KIND_IC`, `PLACE_IC`).
-  - Filterrij "Wat": Alles, Evenementen, Restaurants, Cafés en bars, Musea, Activiteiten, Theater en film, Parken. Bij een plek-soort toont Ontdekken een lijst van die plekken binnen 2,5 km en de kaart alleen die plekken; de chips voor periode en doelgroep verdwijnen dan.
-  - Zoekveld zoekt eerst in de evenementen (titel, locatie, soort), anders een plaats via Nominatim.
-  - Knoppen "Mijn buurt" en "Amsterdam". Zijn er rond de locatie te weinig evenementen, dan zoomt de app verder uit tot de dichtstbijzijnde (max 30 km).
-  - Filter "Voor wie" (Iedereen, Kinderen en gezin, Uitgaan 18+) wordt afgeleid uit titel, soort en link in `audienceOf()`: de bronnen hebben geen leeftijdsveld.
-  - Ticketmaster is bewust uit de app gehaald.
-- Deellinks: `#e/<code>` opent het evenement in Dichtbij (`shortId()` = FNV-hash van de URL van het evenement, base36). Delen gebruikt deze link; een verlopen code geeft een melding. Linkvoorbeeld via og-tags (algemeen, want de hash bereikt de server niet).
-- Installeerbaar als app (PWA): `manifest.webmanifest`, iconen in `icons/` (gemaakt van een SVG-pin), `sw.js` (eigen bestanden en agenda eerst via netwerk, bibliotheken en lettertypen uit de cache). Op Android verschijnt onder Ontdekken een knop "Installeer Dichtbij als app"; op iPhone via Delen, Zet op beginscherm.
-- `crawler/crawl.py`: haalt evenementen op en schrijft `events.json`. Alleen Python-standaardbibliotheek.
-  - Bronnen staan in `crawler/venues.json`. Per bron een `s_<parser>` functie.
-  - Hoofdbron: I amsterdam Uitagenda (ongeveer 4.300 items, robots.txt staat `?page=` toe). Detailpagina's hebben schema.org Event met coördinaten. Tijden staan als `+00:00` maar zijn Amsterdamse kloktijd; `wall()` corrigeert dat.
-  - Visit Amstelveen (officiële uitagenda Amstelveen): event-sitemap, detailpagina's met JSON-LD. startDate/endDate zijn daar de publicatieperiode; de echte speeldata staan in eventSchedule (`expand_schedule()`), meer dan 8 data wordt één doorlopend item.
-  - Aalsmeer: geen bruikbare openbare agenda gevonden (december 2026). Visit Aalsmeer laadt de agenda via een interne zoekdienst met eigen sleutel (niet gebruiken); hun event-sitemap heeft alleen oude items; het domein van het Crown Theater is een reclamesite geworden. Plekken in Aalsmeer komen wel uit OpenStreetMap. Volgende stap: Visit Aalsmeer vragen om een feed of toestemming.
-  - Bronnen met `"disabled"` in venues.json worden overgeslagen (met de reden erbij). Melkweg staat uit: GitHub krijgt van melkweg.nl een lege pagina; hun evenementen komen via I amsterdam.
-  - Faalt een bron 's nachts, dan wordt de run rood (job `alert`) en mailt GitHub de eigenaar. Handmatig draaien kan per bron: Actions, Run workflow, veld "Alleen deze bronnen".
-  - Podia: Paradiso (homepage plus sitemap, detailpagina's met JSON-LD), Melkweg (Next.js-data), Bimhuis (HTML), De Balie (WordPress REST), Tolhuistuin (JSON in de pagina), De Nieuwe Anita (HTML), OCCII (JSON-LD), Pllek (HTML).
-  - Podia gaan voor de Uitagenda; dubbele evenementen (zelfde genormaliseerde titel en dag) worden overgeslagen.
-  - Per evenement ook `img` (eerste foto), `desc` (korte beschrijving) en `soldOut` uit JSON-LD. Cache-items zonder `img` worden één keer opnieuw opgehaald.
-  - `crawler/cache.json` onthoudt detailpagina's 7 dagen, zodat een nachtelijke run alleen nieuwe pagina's ophaalt. Maximaal 2500 detailpagina's per run.
-  - Respecteert robots.txt, 1 seconde tussen verzoeken per site, eigen User-Agent `DichtbijBot`.
-- `.github/workflows/site.yml`: elke nacht crawler draaien, `events.json` en `cache.json` committen, site publiceren op GitHub Pages (Source moet op "GitHub Actions" staan). Bij een push naar `main` alleen publiceren.
+### App (`index.html`, `assets/`)
+- Statisch, zonder build-stap. MapLibre GL JS 5.24.0 met OpenFreeMap-tegels. Alle gedrag staat in `assets/app.js`, de stijl in `assets/styles.css`.
+- Onderbalk met Ontdekken, Kaart en Bewaard. Vanaf 900px lijst links en kaart rechts.
+- Periode bovenaan: Vandaag, Morgen, Dit weekend, 2 weken, Alle data. Standaard vandaag, op vrijdag en zaterdag het weekend, na 21:00 morgen.
+- Soorten als chips op basis van `cat`, plus "Voor wie".
+- Volgorde onder Alles: Populair, Tentoonstellingen, agenda per dag (op tijd of populariteit), Klein en bijzonder, In de bioscoop, doorlopend.
+- Dezelfde film op een dag is één regel met de bioscopen in het detail.
+- Deellinks `#e/<code>`: hash van URL en datum; oude links blijven werken.
+- PWA: `manifest.webmanifest`, `sw.js` (verhoog `VERSION` bij wijzigingen aan de app).
 
-Lokaal testen: `python crawler/crawl.py` (opties: `--only paradiso,melkweg` en `--max-details N`). De app lokaal openen via een webserver (`python -m http.server`), niet via file://, omdat `events.json` met fetch geladen wordt.
+### Crawler (`crawler/`, draaien met `python -m crawler`)
+- Alleen de Python-standaardbibliotheek. Bronnen staan in `crawler/data/sources.json`, parsers per soort in `crawler/sources/`.
+- `events.json`: per evenement onder meer `cat` (muziek, theater, film, expo, tour, markt, festival, uitgaan, overig) en `pop` (0 t/m 100).
+- `pop` is een schatting uit controleerbare signalen (`popularity.py`) en een handmatige tabel (`data/popularity.json`). Nieuwe grote evenementen daar toevoegen. Geen bezoekerscijfers.
+- Hoofdbron is de I amsterdam Uitagenda (robots.txt staat `?page=` toe). Tijden staan als `+00:00` maar zijn Amsterdamse kloktijd; `wall()` corrigeert dat. Losse speeldata komen uit de ingebedde JSON van de detailpagina.
+- Visit Amstelveen: `startDate`/`endDate` zijn de publicatieperiode; de echte data staan in `eventSchedule`.
+- Film: hooguit één item per film per bioscoop per dag, 14 dagen vooruit.
+- Vaste markten staan in `sources.json` met bron-URL en controledatum; na 200 dagen geeft de bron bewust een fout. Op feestdagen vallen ze weg.
+- Een bron die faalt of ineens niets vindt, houdt zijn vorige evenementen. De run wordt rood (job `alert`) en GitHub mailt de eigenaar. Handmatig per bron: Actions, Run workflow.
+- Respecteert robots.txt (ook Crawl-delay bij de filmtheaters en markten), minstens 1 seconde per site, User-Agent `DichtbijBot`.
+
+### Publiceren
+`.github/workflows/site.yml` draait bij elke push de tests en publiceert alleen de sitebestanden. Elke nacht haalt hij eerst de agenda op en commit `events.json` en `crawler/data/cache.json`.
+
+Lokaal: `python -m http.server` voor de app (niet via file://), `python -m unittest discover -s tests -t .` voor de tests.
 
 ## Bewuste keuzes
 
@@ -49,12 +46,19 @@ Lokaal testen: `python crawler/crawl.py` (opties: `--only paradiso,melkweg` en `
 - Eye Filmmuseum ontbreekt: films met tientallen voorstellingen vragen een andere aanpak.
 - Eventbrite en Facebook-evenementen zijn niet meer via een API op te halen; niet scrapen.
 - Claude laten uitlezen (LLM-extractie) is uitgesteld tot er meer dan zo'n 20 losse podia zijn; dan wordt onderhoud van losse parsers duurder dan de API.
+- De FilmHallen en The Movies staan niet aan: hun robots.txt weert AI-bots. Eerst om toestemming vragen.
+- Melkweg heeft geen eigen parser: melkweg.nl geeft GitHub een lege pagina. Hun evenementen komen via I amsterdam.
+- Aalsmeer: geen bruikbare openbare agenda gevonden. Visit Aalsmeer om een feed vragen.
+
+
 
 ## Open punten
 
-- Coördinaten van podia in `venues.json` zijn handmatig en kunnen ongeveer 100 m afwijken.
-- Meer podia en een tweede stad toevoegen.
-- Beoordelingen voor restaurants ontbreken (OpenStreetMap heeft die niet; Google Places is betaald).
+- Toestemming of een feed vragen bij I amsterdam (de grootste bron), Eye Filmmuseum, De FilmHallen en The Movies.
+- Privacyverklaring en contactadres voor verwijderverzoeken toevoegen.
+- Weinig stadswandelingen; markten hebben geen foto.
+- Doorlopende items staan elke dag in de app, ook als ze die dag dicht zijn.
+- Coördinaten van podia zijn handmatig en kunnen ongeveer 100 m afwijken.
 - Een eigen naam en merkcheck: "Dichtbij" is een werknaam.
 
 ## Schrijfstijl
