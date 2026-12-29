@@ -552,9 +552,10 @@ function outLinks(e){
   const links = [];
   if (tickets) links.push([tickets, 'Tickets']);
   if (site && site !== tickets) links.push([site, 'Website']);
-  if (source && !links.some(l => l[0] === source))
-    links.push([source, links.length ? `Info via ${agenda || 'de bron'}` : agenda ? `Meer info bij ${agenda}` : 'Meer info en tickets']);
-  return links.map(([url, label], i) => `<a${i ? '' : ' class="main"'} href="${url}" target="_blank" rel="noopener">${label}</a>`).join('');
+  if (!links.length && source) links.push([source, 'Meer info en tickets']);
+  // De agenda is alleen bronvermelding: een klein regeltje, geen knop, anders lijkt het een sponsor.
+  return {buttons: links.map(([url, label], i) => `<a${i ? '' : ' class="main"'} href="${url}" target="_blank" rel="noopener">${label}</a>`).join(''),
+    source: agenda && source ? `<p class="src">Bron: <a href="${source}" target="_blank" rel="noopener">${agenda}</a></p>` : ''};
 }
 function showEvent(e){
   const k = keyOf(e), route = `https://www.google.com/maps/dir/?api=1&destination=${e.lat},${e.lon}`;
@@ -565,6 +566,7 @@ function showEvent(e){
   const here = cinemas(e), film = catOf(e) === 'film';
   const dates = bundle(ahead.filter(x => same(x) && !(film && filmKey(x) === filmKey(e)))).slice(0, 12);
   const ids = new Set(), more = ahead.filter(x => !same(x) && venueOf(x) === venueOf(e) && !ids.has(evenId(x)) && ids.add(evenId(x))).slice(0, 12);
+  const out = outLinks(e);
   openDetail(`${photo(e, 'hero')}<div class="dbody">
     ${kindOf(e) ? `<span class="kind">${esc(kindOf(e))}</span>` : ''}
     <h1>${esc(e.title)}</h1>
@@ -575,12 +577,13 @@ function showEvent(e){
     </div>
     ${e.desc ? `<p>${esc(e.desc)}</p>` : ''}
     <div class="acts">
-      ${outLinks(e)}
+      ${out.buttons}
       <button type="button" data-save="${esc(k)}" data-text aria-pressed="${saved.has(k)}">${ICON.heart} ${saved.has(k) ? 'Bewaard' : 'Bewaar'}</button>
       <a href="${route}" target="_blank" rel="noopener">${ICON.route} Route</a>
       <button type="button" data-onmap="${e._i}">${ICON.map} Op de kaart</button>
       <button type="button" data-share="${e._i}">${ICON.share} Delen</button>
     </div>
+    ${out.source}
     ${here.length > 1 ? `<h2>Kies je bioscoop, ${esc(dayWd(evStart(e)))}</h2><ul class="rows">${here.map(cinemaRow).join('')}</ul>` : ''}
     ${dates.length ? `<h2>Andere data en tijden</h2>${rows(dates)}` : ''}
     ${more.length ? `<h2>Ook bij ${esc(e.place || 'deze plek')}</h2>${rows(more, true, true)}` : ''}

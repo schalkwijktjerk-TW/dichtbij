@@ -179,3 +179,5 @@ body:not([data-tab=map]) #maphint{display:none}
   #toast{left:calc(var(--side) + (100% - var(--side)) / 2)}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.src{font-size:13px;color:var(--mute);margin:10px 0 0}
+.src a{color:inherit}
