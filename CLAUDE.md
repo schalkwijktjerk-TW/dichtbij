@@ -43,6 +43,9 @@ Lokaal: `python -m http.server` voor de app (niet via file://), `python -m unitt
 
 ## Bewuste keuzes
 
+- Samenwerken: het werk van beide oprichters is uitgangspunt. Niets van elkaar verwijderen of terugdraaien zonder overleg; bouw voort op de laatste versie (eerst `git pull`).
+- De app blijft tweetalig (Nederlands en Engels), met automatische taalkeuze op basis van de telefoon. Nieuwe teksten altijd in beide talen toevoegen in `assets/i18n.js`.
+
 - Geen interne API's van sites gebruiken (bijvoorbeeld de GraphQL-koppeling van Paradiso met ingebouwde token). Alleen publieke pagina's, sitemaps en open koppelingen.
 - Sites die automatische bezoekers blokkeren (Bitterzoet) laten we weg tot er toestemming is.
 - Eye Filmmuseum ontbreekt: films met tientallen voorstellingen vragen een andere aanpak.
