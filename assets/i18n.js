@@ -40,7 +40,7 @@ const DICT = {
     resultsAll: s => `${s} in alle data`, loadMore: 'Meer laden', nothingFound: 'Niets gevonden', tryWord: 'Probeer een ander woord, of zoek op zaal.', backOverview: 'Terug naar het overzicht',
     saved: 'Bewaard', savedN: n => `Bewaard (${n})`, nothingSaved: 'Nog niets bewaard', savedHelp: 'Tik op het hartje bij een evenement om het hier terug te vinden.',
     // kaart
-    toMyLoc: 'Naar mijn locatie', zoomIn: 'Zoom in om evenementen te zien', nothingHere: 'Hier is niets, verschuif de kaart', nothingPeriod: 'Niets in deze periode, kies een andere',
+    toMyLoc: 'Naar mijn locatie', resetView: 'Terug naar overzicht', zoomIn: 'Zoom in om evenementen te zien', nothingHere: 'Hier is niets, verschuif de kaart', nothingPeriod: 'Niets in deze periode, kies een andere',
     // detail
     close: 'Sluiten', gone: 'Dit evenement is voorbij of staat niet meer in de agenda', municipal: 'het gemeentebesluit',
     tickets: 'Tickets', website: 'Website', moreInfo: 'Meer info en tickets', source: 'Bron: ', checkSite: '. Kijk op de site voor de dagen en tijden.', useMyLoc: 'Gebruik mijn locatie',
@@ -82,7 +82,7 @@ const DICT = {
     runsLonger: 'Running for longer', notDaily: 'Not always every day: check the website first.', overview: 'Overview', seeMore: 'See more?',
     resultsAll: s => `${s} on all dates`, loadMore: 'Load more', nothingFound: 'Nothing found', tryWord: 'Try another word, or search for a venue.', backOverview: 'Back to the overview',
     saved: 'Saved', savedN: n => `Saved (${n})`, nothingSaved: 'Nothing saved yet', savedHelp: 'Tap the heart on an event to find it here later.',
-    toMyLoc: 'To my location', zoomIn: 'Zoom in to see events', nothingHere: 'Nothing here, move the map', nothingPeriod: 'Nothing in this period, choose another',
+    toMyLoc: 'To my location', resetView: 'Back to overview', zoomIn: 'Zoom in to see events', nothingHere: 'Nothing here, move the map', nothingPeriod: 'Nothing in this period, choose another',
     close: 'Close', gone: 'This event is over or no longer in the agenda', municipal: 'the municipal decision',
     tickets: 'Tickets', website: 'Website', moreInfo: 'More info and tickets', source: 'Source: ', checkSite: '. Check the website for days and times.', useMyLoc: 'Use my location',
     save: 'Save', saveX: x => `Save ${x}`, route: 'Directions', onMap: 'On the map', share: 'Share', pickCinema: d => `Choose your cinema, ${d}`, otherDates: 'Other dates and times',

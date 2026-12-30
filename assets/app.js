@@ -446,12 +446,19 @@ map.addControl({
   onAdd(){
     const box = document.createElement('div');
     box.className = 'maplibregl-ctrl maplibregl-ctrl-group';
-    box.innerHTML = '<button type="button" class="findme" data-i18n-aria="toMyLoc" aria-label="' + t('toMyLoc') + '"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="7"/><path d="M12 1v4M12 19v4M1 12h4M19 12h4"/></svg></button>';
-    box.firstChild.addEventListener('click', goToMe);
+    box.innerHTML = '<button type="button" class="findme" data-i18n-aria="toMyLoc" aria-label="' + t('toMyLoc') + '"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="7"/><path d="M12 1v4M12 19v4M1 12h4M19 12h4"/></svg></button>' +
+      '<button type="button" class="overview" data-i18n-aria="resetView" aria-label="' + t('resetView') + '"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>';
+    box.querySelector('.findme').addEventListener('click', goToMe);
+    box.querySelector('.overview').addEventListener('click', resetView);
     return box;
   },
   onRemove(){}
 }, 'top-right');
+// Terug naar het overzicht van de gekozen plaats, bijvoorbeeld na te ver in- of uitzoomen.
+function resetView(){ markSelected(null); fitWhere(true); }
+$('maphint').addEventListener('click', e => { if (e.target.closest('[data-reset]')) resetView(); });
+// Een kneepgebaar hoort bij de kaart, niet bij de pagina: anders zoomt op een iPhone de hele app in en raak je de knoppen kwijt.
+for (const ev of ['gesturestart', 'gesturechange', 'gestureend']) document.addEventListener(ev, e => e.preventDefault(), {passive: false});
 function mapPadding(){
   const top = $('top').offsetHeight + 10;
   if (isWide()) return {top: 30, left: 30, right: 30, bottom: 150};
@@ -525,7 +532,9 @@ function renderCarousel(scrollStart){
   }
   const hint = $('maphint');
   hint.hidden = slides.length > 0 || loadState !== 'ok';
-  hint.textContent = map.getZoom() < 9 ? t('zoomIn') : mapGroups.length ? t('nothingHere') : query ? t('nothingFound') : t('nothingPeriod');
+  const lost = map.getZoom() < 9 || mapGroups.length;   // kaart verschoven of te ver uitgezoomd: bied de weg terug aan
+  hint.innerHTML = esc(map.getZoom() < 9 ? t('zoomIn') : mapGroups.length ? t('nothingHere') : query ? t('nothingFound') : t('nothingPeriod')) +
+    (lost ? `<button type="button" data-reset>${t('resetView')}</button>` : '');
   $('carousel').innerHTML = slides.map((e, i) => `<button class="slide" type="button" data-slide="${i}" data-ev="${e._i}">${photo(e, 'th')}<span><b>${esc(e.title)}</b>
     <small>${esc(fmtWhen(e))}<br>${esc([e.place, distOf(e)].filter(Boolean).join(' · '))}</small></span></button>`).join('');
   if (scrollStart) $('carousel').scrollLeft = 0;

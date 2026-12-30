@@ -1,6 +1,6 @@
 :root{color-scheme:light dark;--bg:light-dark(#fff,#111418);--soft:light-dark(#f2f3f5,#1c2027);--ink:light-dark(#111,#f2f2f2);--mute:light-dark(#5b6270,#9aa3b2);--line:light-dark(#e6e8ec,#2a2f38);--acc:#e6261f;--shadow:0 6px 24px rgba(0,0,0,.16);--top:156px;--tabs:62px}
 *{box-sizing:border-box;min-width:0}
-html,body{height:100%;margin:0}
+html,body{height:100%;margin:0;touch-action:manipulation}
 body{background:var(--bg);color:var(--ink);font:16px/1.45 Figtree,system-ui,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
 button,input{font:inherit;color:inherit}
 button{cursor:pointer;background:none;border:0;padding:0}
@@ -107,6 +107,9 @@ body:not([data-tab=map]) #carousel{display:none}
 #maphint{position:fixed;z-index:4;left:50%;transform:translateX(-50%);bottom:calc(var(--tabs) + env(safe-area-inset-bottom) + 40px);padding:10px 16px;border-radius:20px;background:var(--bg);box-shadow:var(--shadow);font-size:14px;font-weight:600;white-space:nowrap}
 body:not([data-tab=map]) #maphint{display:none}
 #maphint[hidden]{display:none!important}
+#maphint{white-space:normal;text-align:center;max-width:calc(100% - 32px);width:max-content}
+#maphint button{display:block;margin:4px auto 0;min-height:32px;font-weight:700;color:var(--acc);text-decoration:underline}
+.maplibregl-ctrl-group button.overview{width:44px;height:44px;display:grid;place-items:center}
 .maplibregl-ctrl-top-right{top:var(--top)}
 .maplibregl-ctrl-bottom-right{bottom:calc(var(--tabs) + env(safe-area-inset-bottom))}
 .me{width:18px;height:18px;border-radius:50%;background:#0a5cff;border:3px solid #fff;box-shadow:0 0 0 6px rgba(10,92,255,.25)}
