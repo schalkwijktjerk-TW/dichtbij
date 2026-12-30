@@ -182,8 +182,9 @@ const FAR_AMS = {...AMS, auto: true, note: 'Je bent verder weg, daarom zie je Am
 const lastLoc = store.get('loc', null);
 let where = !lastLoc || typeof lastLoc.lat !== 'number' || typeof lastLoc.lon !== 'number' ? {...AMS, auto: true}
   : isFar(lastLoc) ? FAR_AMS : {type: 'me', lat: lastLoc.lat, lon: lastLoc.lon, name: 'Rond mij'};
-const fromMe = () => where.type === 'me' || (me && km(me, where) < MAX_KM);
-const origin = () => fromMe() && me || where;
+// Deelt iemand de locatie, dan zijn alle afstanden vanaf daar; anders vanaf de gekozen plaats.
+const fromMe = () => !!me || where.type === 'me';
+const origin = () => me || where;
 const startName = () => where.type === 'city' ? 'het centrum' : where.name;
 const distOf = e => fmtDist(km(e, origin()));
 function areaAround(lat, lon, r){
@@ -373,7 +374,7 @@ function renderFeed(){
   const title = cat === 'all' ? `${cap(PERIOD[when])} ${whereTxt()}` : `${CAT[cat].label} ${PERIOD[when]}`;
   const facts = [plural(list.length, 'evenement', 'evenementen') + ` binnen ${Math.round(r)} km` + (where.type === 'me' ? '' : ' van ' + startName()),
     aud && AUD.find(a => a.id === aud).label.toLowerCase()].filter(Boolean).join(' · ');
-  let html = `<div class="intro"><h1>${esc(title)}</h1>${where.note ? `<p>${esc(where.note)}</p>` : ''}${list.length ? `<p>${esc(facts)}</p>` : ''}</div>`;
+  let html = `<div class="intro"><h1>${esc(title)}</h1>${where.note ? `<p>${esc(where.note)}</p>` : ''}${list.length ? `<p>${esc(facts)}</p>` : ''}${askLocation('Deel je locatie en zie de afstand')}</div>`;
   if (list.length) $('status').textContent = title + ': ' + facts;
   if (!list.length){ $('feed').innerHTML = html + emptyHtml() + foot(); return; }
 
@@ -418,6 +419,16 @@ function renderSaved(){
 const map = new maplibregl.Map({container: 'map', style: 'https://tiles.openfreemap.org/styles/liberty', center: [where.lon, where.lat], zoom: 12,
   attributionControl: {compact: true}, fadeDuration: 0});
 map.addControl(new maplibregl.NavigationControl({showCompass: false}), 'top-right');
+map.addControl({
+  onAdd(){
+    const box = document.createElement('div');
+    box.className = 'maplibregl-ctrl maplibregl-ctrl-group';
+    box.innerHTML = '<button type="button" class="findme" aria-label="Naar mijn locatie" title="Naar mijn locatie"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="7"/><path d="M12 1v4M12 19v4M1 12h4M19 12h4"/></svg></button>';
+    box.firstChild.addEventListener('click', goToMe);
+    return box;
+  },
+  onRemove(){}
+}, 'top-right');
 function mapPadding(){
   const top = $('top').offsetHeight + 10;
   if (isWide()) return {top: 30, left: 30, right: 30, bottom: 150};
@@ -557,7 +568,9 @@ function outLinks(e){
   return {buttons: links.map(([url, label], i) => `<a${i ? '' : ' class="main"'} href="${url}" target="_blank" rel="noopener">${label}</a>`).join(''),
     source: agenda && source ? `<p class="src">Bron: <a href="${source}" target="_blank" rel="noopener">${agenda}</a></p>` : ''};
 }
+let shownEvent = null;
 function showEvent(e){
+  shownEvent = e;
   const k = keyOf(e), route = `https://www.google.com/maps/dir/?api=1&destination=${e.lat},${e.lon}`;
   const many = (byKey.get(k) || []).length > 1;
   const endT = !isLong(e) && !begun(e) && !many && !moreShows(e) && e.end && !e.allDay ? ' tot ' + clock(evEnd(e)) : '';
@@ -572,7 +585,7 @@ function showEvent(e){
     <h1>${esc(e.title)}</h1>
     <div class="facts">
       <div>${ICON.clock}<span>${esc(fmtWhen(e) + endT)}${isLong(e) ? '. Kijk op de site voor de dagen en tijden.' : ''}</span></div>
-      <div>${ICON.pin}<span>${esc(e.place || '')}${e.city && e.city !== 'Amsterdam' ? ', ' + esc(e.city) : ''} · ${distOf(e)}${fromMe() ? '' : ' vanaf ' + esc(startName())}</span></div>
+      <div>${ICON.pin}<span>${esc(e.place || '')}${e.city && e.city !== 'Amsterdam' ? ', ' + esc(e.city) : ''} · ${distOf(e)}${fromMe() ? ' van jou' : ' vanaf ' + esc(startName())}${askLocation('Gebruik mijn locatie')}</span></div>
       ${e.price != null || e.soldOut ? `<div>${ICON.tag}<span>${esc([fmtPrice(e.price), e.soldOut ? 'Uitverkocht' : ''].filter(Boolean).join(' · '))}</span></div>` : ''}
     </div>
     ${e.desc ? `<p>${esc(e.desc)}</p>` : ''}
@@ -700,9 +713,21 @@ async function onClick(ev){
   const c = t.closest('[data-ev]');
   if (c) showEvent(agenda.events[+c.dataset.ev]);
 }
+$('detail').addEventListener('click', e => {
+  if (!e.target.closest('[data-locate]')) return;
+  const open = shownEvent;
+  locate(true, () => open && showEvent(open));
+});
+$('feed').addEventListener('click', e => { if (e.target.closest('[data-locate]')) locate(true); });
 ['feed', 'carousel', 'detail'].forEach(id => $(id).addEventListener('click', onClick));
 
 // ---------- locatie ----------
+// Knop om de locatie te delen; verdwijnt zodra die bekend is. De locatie blijft in de browser.
+const askLocation = label => me || !navigator.geolocation ? '' : `<button class="ask" type="button" data-locate>${ICON.pin} ${label}</button>`;
+// Op de kaart: naar je eigen plek, ook als je buiten de stad bent.
+function goToMe(){
+  locate(true, () => map.easeTo({center: [me.lon, me.lat], zoom: Math.max(map.getZoom(), 14), padding: mapPadding(), duration: 700}));
+}
 function setMe(lat, lon){
   me = {lat, lon};
   store.set('loc', {lat: +lat.toFixed(3), lon: +lon.toFixed(3)});
@@ -717,19 +742,20 @@ function setWhere(w){
   fitWhere(true);
   render();
 }
-function locate(manual){
+function locate(manual, then){
   if (!navigator.geolocation){ noLoc(manual); return; }
   navigator.geolocation.getCurrentPosition(pos => {
     const {latitude: lat, longitude: lon} = pos.coords;
     setMe(lat, lon);
-    if (!manual && where.type !== 'me' && !where.auto) return;
+    if (!manual && where.type !== 'me' && !where.auto){ keepScroll(render); return; }
     const next = isFar(me) ? FAR_AMS : {type: 'me', lat, lon, name: 'Rond mij'};
     // Is iemand al aan het zoeken of scrollen, onderbreek dat dan niet.
     if (!manual && (query || detailOpen || selected || tab !== 'feed' || $('feed').scrollTop > 40)){ where = next; $('locname').textContent = next.name; return; }
     setWhere(next);
+    then?.();
   }, () => noLoc(manual), {enableHighAccuracy: false, maximumAge: 5 * 60 * 1000, timeout: 8000});
 }
-function noLoc(manual){ if (manual) toast('Locatie niet beschikbaar. Kies Amsterdam of een andere plaats.'); }
+function noLoc(manual){ if (manual) toast('Locatie niet beschikbaar. Sta locatie toe in je browser of kies een plaats.'); }
 $('loc').addEventListener('click', () => openSheet('locsheet'));
 $('locsheet').addEventListener('click', e => {
   const b = e.target.closest('[data-loc]'); if (!b) return;

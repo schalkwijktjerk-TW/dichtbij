@@ -181,3 +181,6 @@ body:not([data-tab=map]) #maphint{display:none}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 .src{font-size:13px;color:var(--mute);margin:10px 0 0}
 .src a{color:inherit}
+.ask{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin-top:4px;padding:0;border:0;background:none;color:var(--acc);font:inherit;font-weight:700;cursor:pointer;text-align:left}
+.facts .ask{display:flex}
+.maplibregl-ctrl-group button.findme{width:44px;height:44px;display:grid;place-items:center}
