@@ -55,6 +55,24 @@ def detail(url, version=None, wall_clock=False, kind=None, extra=None, stale=Non
     return ev
 
 
+def per_pagina(url, lees, version=None):
+    """Alle evenementen van één pagina met meer speeldata, via de cache. lees(page, url) geeft een lijst."""
+    now = time.time()
+    c = cache.get(url)
+    if c and "es" in c and c.get("v") == version and now - c.get("t", 0) < CACHE_DAYS * 86400:
+        return c["es"]
+    if budget["details"] <= 0:
+        return (c or {}).get("es") or []
+    budget["details"] -= 1
+    try:
+        es = lees(web.fetch(url), url)
+    except Exception as ex:
+        print(f"    overgeslagen {url}: {ex}", file=sys.stderr)
+        return (c or {}).get("es") or []
+    cache[url] = {"t": now, "v": version, "es": es}
+    return es
+
+
 def sitemap_urls(index_url, pattern, files=3):
     """URL's met lastmod uit de eerste sitemapbestanden die bij pattern horen."""
     idx = web.fetch(index_url)

@@ -29,7 +29,8 @@ Uitgangspunten:
 - Alleen de Python-standaardbibliotheek. Bronnen staan in `crawler/data/sources.json`, parsers per soort in `crawler/sources/`.
 - `events.json`: per evenement onder meer `cat` (muziek, theater, film, expo, tour, markt, festival, uitgaan, overig) en `pop` (0 t/m 100).
 - `pop` is een schatting uit controleerbare signalen (`popularity.py`) en een handmatige tabel (`data/popularity.json`). Nieuwe grote evenementen daar toevoegen. Geen bezoekerscijfers.
-- Hoofdbron is de I amsterdam Uitagenda (robots.txt staat `?page=` toe). Tijden staan als `+00:00` maar zijn Amsterdamse kloktijd; `wall()` corrigeert dat. Losse speeldata komen uit de ingebedde JSON van de detailpagina.
+- Grote zalen lezen we rechtstreeks (`crawler/sources/zalen.py`): Concertgebouw, Stadsschouwburg (ITA), DeLaMar en Meervaart. Bij dubbele evenementen wint de zaal, zodat we steeds minder van I amsterdam afhangen. Doel: zoveel mogelijk evenementen bij de bron halen, zodat I amsterdam uiteindelijk uit kan.
+- Hoofdbron is nog de I amsterdam Uitagenda (robots.txt staat `?page=` toe). Tijden staan als `+00:00` maar zijn Amsterdamse kloktijd; `wall()` corrigeert dat. Losse speeldata komen uit de ingebedde JSON van de detailpagina.
 - Visit Amstelveen: `startDate`/`endDate` zijn de publicatieperiode; de echte data staan in `eventSchedule`.
 - Film: hooguit één item per film per bioscoop per dag, 14 dagen vooruit.
 - Vaste markten staan in `sources.json` met bron-URL en controledatum; na 200 dagen geeft de bron bewust een fout. Op feestdagen vallen ze weg.
@@ -54,6 +55,10 @@ Lokaal: `python -m http.server` voor de app (niet via file://), `python -m unitt
 - De FilmHallen en The Movies staan niet aan: hun robots.txt weert AI-bots. Eerst om toestemming vragen.
 - Melkweg heeft geen eigen parser: melkweg.nl geeft GitHub een lege pagina. Hun evenementen komen via I amsterdam.
 - Aalsmeer: geen bruikbare openbare agenda gevonden. Visit Aalsmeer om een feed vragen.
+- Theater Bellevue, Frascati, Muziekgebouw aan 't IJ, De Kleine Komedie, Bijlmer Parktheater en Singer Laren weigeren automatische bezoekers (403): eerst toestemming vragen.
+- Nationale Opera & Ballet weert ClaudeBot in robots.txt: net als bij De FilmHallen eerst toestemming vragen.
+- Carré en Vorstin laden hun speeldata pas in de browser (geen speeldata in de pagina). Niet via hun interne koppeling; eerst om een feed vragen.
+- Spant! staat niet aan: de pagina's tonen ook speeldata van andere voorstellingen, zodat tijden niet goed te koppelen zijn.
 
 
 
