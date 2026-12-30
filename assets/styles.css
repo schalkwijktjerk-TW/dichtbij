@@ -158,7 +158,12 @@ body:not([data-tab=map]) #maphint{display:none}
 
 /* breed scherm: lijst links, kaart rechts */
 @media(min-width:900px){
-  :root{--side:440px}
+  :root{--side:clamp(420px,36vw,640px)}
+  #resizer{display:block!important;position:fixed;top:0;bottom:0;left:calc(var(--side) - 5px);width:10px;z-index:30;cursor:col-resize;touch-action:none}
+  #resizer::after{content:"";position:absolute;top:50%;left:3px;width:4px;height:48px;margin-top:-24px;border-radius:2px;background:var(--line);transition:background .15s}
+  #resizer:hover::after,#resizer:focus-visible::after,body.resizing #resizer::after{background:var(--acc)}
+  body.resizing{cursor:col-resize;user-select:none}
+  body.resizing #map{pointer-events:none}
   #top{right:auto;width:var(--side)}
   #feed{right:auto;width:var(--side);display:block!important;border-right:1px solid var(--line);padding-bottom:calc(var(--tabs) + 16px)}
   body[data-tab=map] #top{background:var(--bg);pointer-events:auto}

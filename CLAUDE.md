@@ -15,7 +15,7 @@ Uitgangspunten:
 
 ### App (`index.html`, `assets/`)
 - Statisch, zonder build-stap. MapLibre GL JS 5.24.0 met OpenFreeMap-tegels. Alle gedrag staat in `assets/app.js`, de stijl in `assets/styles.css`.
-- Onderbalk met Ontdekken, Kaart en Bewaard. Vanaf 900px lijst links en kaart rechts.
+- Onderbalk met Ontdekken, Kaart en Bewaard. Vanaf 900px lijst links en kaart rechts; de lijst is standaard 36% van het scherm (420 tot 640px) en met de muis breder of smaller te slepen aan de rand (`#resizer`, onthouden als `side`, dubbelklik zet terug).
 - Periode bovenaan: Vandaag, Morgen, Dit weekend, 2 weken, Alle data. Standaard vandaag, op vrijdag en zaterdag het weekend, na 21:00 morgen.
 - Soorten als chips op basis van `cat`, plus "Voor wie".
 - Volgorde onder Alles: Populair, Tentoonstellingen, agenda per dag (op tijd of populariteit), Klein en bijzonder, In de bioscoop, doorlopend.

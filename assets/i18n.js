@@ -4,7 +4,7 @@ const DICT = {
   nl: {
     locale: 'nl-NL', decimal: ',', nominatim: 'nl',
     // vaste teksten in index.html
-    mapLabel: 'Kaart', chooseLoc: 'Locatie kiezen', searchPh: 'Zoek evenement', searchLabel: 'Zoek een evenement', clearSearch: 'Zoekopdracht wissen',
+    mapLabel: 'Kaart', resizeList: 'Breedte van de lijst aanpassen (dubbelklik: standaard)', chooseLoc: 'Locatie kiezen', searchPh: 'Zoek evenement', searchLabel: 'Zoek een evenement', clearSearch: 'Zoekopdracht wissen',
     whenLabel: 'Wanneer', typeLabel: 'Soort', mapRow: 'Evenementen op de kaart', mainMenu: 'Hoofdmenu', tabFeed: 'Ontdekken', tabMap: 'Kaart', tabSaved: 'Bewaard',
     details: 'Details', locTitle: 'Waar wil je kijken?', myLoc: 'Mijn locatie', otherPlace: 'Andere plaats of adres', choose: 'Kies', forWhomQ: 'Voor wie?', language: 'Taal',
     // periode, doelgroep, soorten
@@ -51,7 +51,7 @@ const DICT = {
   },
   en: {
     locale: 'en-GB', decimal: '.', nominatim: 'en',
-    mapLabel: 'Map', chooseLoc: 'Choose location', searchPh: 'Search events', searchLabel: 'Search for an event', clearSearch: 'Clear search',
+    mapLabel: 'Map', resizeList: 'Resize the list (double-click: default)', chooseLoc: 'Choose location', searchPh: 'Search events', searchLabel: 'Search for an event', clearSearch: 'Clear search',
     whenLabel: 'When', typeLabel: 'Type', mapRow: 'Events on the map', mainMenu: 'Main menu', tabFeed: 'Discover', tabMap: 'Map', tabSaved: 'Saved',
     details: 'Details', locTitle: 'Where do you want to look?', myLoc: 'My location', otherPlace: 'Other place or address', choose: 'Go', forWhomQ: 'For whom?', language: 'Language',
     today: 'Today', tomorrow: 'Tomorrow', weekend: 'This weekend', twoWeeks: 'Next 2 weeks', twoWeeksShort: '2 weeks', allDates: 'All dates',

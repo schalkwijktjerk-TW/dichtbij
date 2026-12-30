@@ -441,6 +441,39 @@ function renderSaved(){
 // ---------- kaart ----------
 const map = new maplibregl.Map({container: 'map', style: 'https://tiles.openfreemap.org/styles/liberty', center: [where.lon, where.lat], zoom: 12,
   attributionControl: {compact: true}, fadeDuration: 0});
+
+// Breedte van de lijst op de computer: sleep de rand tussen lijst en kaart, dubbelklik zet hem terug.
+(() => {
+  const bar = $('resizer'), root = document.documentElement;
+  const grens = w => Math.round(Math.min(Math.max(w, 360), Math.min(900, innerWidth - 360)));
+  const zet = w => { root.style.setProperty('--side', grens(w) + 'px'); map.resize(); };
+  const opgeslagen = +store.get('side');
+  if (opgeslagen) zet(opgeslagen);
+  bar.addEventListener('pointerdown', e => {
+    if (!isWide()) return;
+    e.preventDefault();
+    bar.setPointerCapture(e.pointerId);
+    document.body.classList.add('resizing');
+    const beweeg = ev => zet(ev.clientX);
+    const los = () => {
+      document.body.classList.remove('resizing');
+      bar.removeEventListener('pointermove', beweeg);
+      store.set('side', parseInt(getComputedStyle(root).getPropertyValue('--side')));
+    };
+    bar.addEventListener('pointermove', beweeg);
+    bar.addEventListener('pointerup', los, {once: true});
+    bar.addEventListener('pointercancel', los, {once: true});
+  });
+  bar.addEventListener('dblclick', () => { root.style.removeProperty('--side'); store.set('side', ''); map.resize(); });
+  bar.addEventListener('keydown', e => {
+    const stap = {ArrowLeft: -40, ArrowRight: 40}[e.key];
+    if (!stap) return;
+    e.preventDefault();
+    zet($('feed').offsetWidth + stap);
+    store.set('side', $('feed').offsetWidth);
+  });
+  addEventListener('resize', () => { if (store.get('side')) zet(+store.get('side')); });
+})();
 map.addControl(new maplibregl.NavigationControl({showCompass: false}), 'top-right');
 map.addControl({
   onAdd(){
