@@ -22,6 +22,7 @@ Uitgangspunten:
 - Dezelfde film op een dag is één regel met de bioscopen in het detail.
 - Deellinks `#e/<code>`: hash van URL en datum; oude links blijven werken.
 - Knoppen in het detail (`outLinks()`): eerst kaartverkoop (`tickets`) en eigen website (`web`) van het evenement, de agenda waar we het vonden alleen als klein bronregeltje (geen knop, dat lijkt op sponsoring). `url` blijft de sleutel voor delen en ontdubbelen.
+- Tweetalig (Nederlands en Engels): alle teksten staan in `assets/i18n.js` (`DICT.nl` en `DICT.en`) en lopen via `t('sleutel', ...)` in `app.js`; vaste teksten in `index.html` hebben `data-i18n`, `data-i18n-ph` of `data-i18n-aria`. Taal volgt de telefoon (Nederlands als die ergens `nl` noemt, anders Engels), te wisselen in het locatiemenu en onderaan de lijst; keuze in localStorage (`lang`). Titels en beschrijvingen van evenementen worden niet vertaald. Nieuwe tekst toevoegen: in beide talen in `i18n.js`.
 - PWA: `manifest.webmanifest`, `sw.js` (verhoog `VERSION` bij wijzigingen aan de app).
 
 ### Crawler (`crawler/`, draaien met `python -m crawler`)

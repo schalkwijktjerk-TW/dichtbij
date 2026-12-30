@@ -1,6 +1,6 @@
 // Service worker: de app opent ook bij slecht bereik, en haalt altijd eerst de nieuwste versie en agenda op.
-const VERSION = 'dichtbij-v6';
-const SHELL = ['./', 'index.html', 'assets/styles.css', 'assets/app.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/apple-touch-icon.png'];
+const VERSION = 'dichtbij-v7';
+const SHELL = ['./', 'index.html', 'assets/styles.css', 'assets/i18n.js', 'assets/app.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/apple-touch-icon.png'];
 const LIBS = /^https:\/\/(unpkg\.com|fonts\.googleapis\.com|fonts\.gstatic\.com)\//;
 
 self.addEventListener('install', e => {
