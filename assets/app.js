@@ -102,9 +102,12 @@ const missed = e => begun(e) && ['muziek', 'theater', 'film', 'tour'].includes(c
   (moreShows(e) ? evEnd(e) - new Date() < 2 * 36e5 : new Date() - evStart(e) > 15 * 6e4 && evEnd(e) - evStart(e) < 6 * 36e5);
 // Een middag- en avondvoorstelling staan in de agenda als één blok, bijvoorbeeld 15:00 tot 22:45.
 const moreShows = e => catOf(e) === 'theater' && !e.allDay && evEnd(e) - evStart(e) > 5 * 36e5 && evEnd(e) - evStart(e) < 18 * 36e5;
-const clock = d => d.toLocaleTimeString(LOC(), {hour:'2-digit', minute:'2-digit'});
-const dayShort = d => d.toLocaleDateString(LOC(), {day:'numeric', month:'short'});
-const dayWd = d => d.toLocaleDateString(LOC(), {weekday:'short', day:'numeric', month:'short'});
+// Een datumopmaak maken is duur; per taal en soort één keer maken scheelt veel tijd bij elke klik.
+const FMT = {};
+const fmt = (k, o) => FMT[LOC() + k] ||= new Intl.DateTimeFormat(LOC(), o);
+const clock = d => fmt('t', {hour:'2-digit', minute:'2-digit'}).format(d);
+const dayShort = d => fmt('ds', {day:'numeric', month:'short'}).format(d);
+const dayWd = d => fmt('dw', {weekday:'short', day:'numeric', month:'short'}).format(d);
 function timeOf(e){
   if (e.allDay) return t('allDay');
   if (moreShows(e) && !missed(e)) return t('fromMore', clock(evStart(e)));
@@ -124,7 +127,7 @@ function fmtWhen(e, withDay = true){
 function dayLabel(d){
   const t = new Date(); t.setHours(0, 0, 0, 0);
   const diff = Math.round((new Date(d.getFullYear(), d.getMonth(), d.getDate()) - t) / 864e5);
-  const s = d.toLocaleDateString(LOC(), {weekday:'long', day:'numeric', month:'long'});
+  const s = fmt('dl', {weekday:'long', day:'numeric', month:'long'}).format(d);
   return diff <= 0 ? t('todayComma') + s : diff === 1 ? t('tomorrowComma') + s : s.charAt(0).toUpperCase() + s.slice(1);
 }
 const fmtPrice = p => p === 0 ? t('free') : p ? t('fromPrice', p.toFixed(2).replace('.', DICT[lang].decimal)) : '';
@@ -378,7 +381,7 @@ function agendaHtml(short, after){
     const order = sort === 'pop' ? (x, y) => points(y) - points(x) || byTime(x, y) : byTime;
     for (const e of top) had.add(normTxt(e.title));
     html += `<section>${multi ? `<h3>${esc(dayLabel(d))}</h3>` : ''}${rows(top.slice().sort(order), false)}${
-      top.length < evs.length ? `<button class="more" type="button" data-day="${k}">${esc(t('showAllOn', evs.length, d.toLocaleDateString(LOC(), {weekday: 'long'})))}</button>` : ''}</section>`;
+      top.length < evs.length ? `<button class="more" type="button" data-day="${k}">${esc(t('showAllOn', evs.length, fmt('w', {weekday: 'long'}).format(d)))}</button>` : ''}</section>`;
     shown += Math.max(3, top.length);
     if (!i++) html += after;
   }
@@ -692,13 +695,15 @@ $('tabs').addEventListener('click', e => { const b = e.target.closest('button');
 function drawChips(){
   const keep = document.activeElement, was = keep?.closest?.('#when,#types') && [keep.parentNode.id, [...keep.parentNode.children].indexOf(keep)];
   const x = $('types').scrollLeft, on = !query && tab !== 'saved', a = AUD.find(v => v.id === aud);
-  $('when').innerHTML = WHEN.map(w => `<button type="button" data-when="${w.id}" aria-pressed="${on && w.id === when}"${w.short ? ` aria-label="${w.label}"` : ''}>${w.short || w.label}</button>`).join('');
-  $('types').innerHTML = `<button class="chip" type="button" id="fbtn" aria-haspopup="dialog" aria-pressed="${!!aud}"><span>${ICON.filter} ${aud ? esc(a.short) : t('forWhom')}</span></button>` +
-    [{id: 'all', label: t('all')}, ...CATS].map(t => `<button class="chip" type="button" data-type="${t.id}" aria-pressed="${on && t.id === cat}"><span>${t.c ? `<i style="--c:${t.c}"></i>` : ''}${t.label}</span></button>`).join('');
-  $('types').scrollLeft = x;
+  setHtml('when', WHEN.map(w => `<button type="button" data-when="${w.id}" aria-pressed="${on && w.id === when}"${w.short ? ` aria-label="${w.label}"` : ''}>${w.short || w.label}</button>`).join(''));
+  setHtml('types', `<button class="chip" type="button" id="fbtn" aria-haspopup="dialog" aria-pressed="${!!aud}"><span>${ICON.filter} ${aud ? esc(a.short) : t('forWhom')}</span></button>` +
+    [{id: 'all', label: t('all')}, ...CATS].map(t => `<button class="chip" type="button" data-type="${t.id}" aria-pressed="${on && t.id === cat}"><span>${t.c ? `<i style="--c:${t.c}"></i>` : ''}${t.label}</span></button>`).join(''));
+  if ($('types').scrollLeft !== x) $('types').scrollLeft = x;
   if (was) $(was[0]).children[was[1]]?.focus({preventScroll: true});
-  $('faud').innerHTML = AUD.map(v => `<button type="button" data-aud="${v.id}" aria-pressed="${v.id === aud}">${v.label}</button>`).join('');
+  setHtml('faud', AUD.map(v => `<button type="button" data-aud="${v.id}" aria-pressed="${v.id === aud}">${v.label}</button>`).join(''));
 }
+// Alleen opnieuw tekenen als er iets veranderd is: dat scheelt rekenwerk en houdt de focus en scrollpositie.
+function setHtml(id, html){ const el = $(id); if (el._html !== html){ el.innerHTML = html; el._html = html; } }
 function choose(c){
   if (c.when) when = c.when;
   if (c.cat) cat = c.cat;
@@ -891,8 +896,8 @@ function setLang(l){
 document.addEventListener('click', e => { const b = e.target.closest('[data-lang]'); if (b) setLang(b.dataset.lang); });
 
 // ---------- start ----------
-async function loadAgenda(){
-  loadState = 'loading'; render();
+async function loadAgenda(quiet = false){
+  if (!quiet){ loadState = 'loading'; render(); }
   try {
     const r = await fetch('events.json'), d = await r.json();
     if (!r.ok || !Array.isArray(d.events)) throw new Error('Geen agenda');
@@ -914,11 +919,19 @@ async function loadAgenda(){
     agenda.gen = d.generated ? new Date(d.generated) : null;
     loadState = 'ok';
     migrateSaved();
+    if (quiet) return keepScroll(render);
     fitWhere(false);
-  } catch { loadState = 'error'; }
+  } catch { if (quiet) return; loadState = 'error'; }
   render();
   openFromHash();
+  if (agendaNieuw){ agendaNieuw = false; loadAgenda(true); }
 }
+let agendaNieuw = false;
+// De service worker opent de bewaarde agenda direct; staat er online een nieuwere, dan laden we die stil in.
+navigator.serviceWorker?.addEventListener('message', e => {
+  if (e.data?.type !== 'agenda') return;
+  if (loadState === 'ok') loadAgenda(true); else agendaNieuw = true;
+});
 // De app blijft op een telefoon soms dagen open: op een nieuwe dag opnieuw beginnen met een verse agenda.
 document.addEventListener('visibilitychange', () => {
   if (document.visibilityState === 'visible' && !detailOpen && dayKey(new Date()) !== bootDay) location.reload();
