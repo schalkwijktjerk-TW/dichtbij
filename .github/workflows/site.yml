@@ -64,7 +64,9 @@ jobs:
       - name: Site klaarzetten
         run: |
           mkdir _site
-          cp -R index.html sw.js manifest.webmanifest events.json assets icons _site/
+          cp -R index.html sw.js manifest.webmanifest assets icons _site/
+          # Kleine agenda voor lijst en kaart, beschrijvingen en links apart (details.json).
+          python -m crawler.site _site
 
       - uses: actions/upload-pages-artifact@v4
         with:

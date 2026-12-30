@@ -1,6 +1,6 @@
 // Service worker: de app opent direct met de bewaarde versie en haalt ondertussen de nieuwste op.
 // Is de agenda veranderd, dan krijgt de app een seintje en laadt hij die stil opnieuw in.
-const VERSION = 'dichtbij-v10';
+const VERSION = 'dichtbij-v11';
 const SHELL = ['./', 'index.html', 'assets/styles.css', 'assets/i18n.js', 'assets/app.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/apple-touch-icon.png'];
 const LIBS = /^https:\/\/(unpkg\.com|fonts\.googleapis\.com|fonts\.gstatic\.com)\//;
 
@@ -23,7 +23,7 @@ self.addEventListener('fetch', e => {
     e.respondWith(caches.open(VERSION).then(async c => {
       const hit = await c.match(nav ? 'index.html' : req, {ignoreSearch: nav});
       const net = fetch(req).then(async res => {
-        if (res.ok && !res.redirected){
+        if (res.ok && !res.redirected && (nav || !url.search)){  // geen losse kopie per ?v=
           await c.put(nav ? 'index.html' : req, res.clone());
           if (hit && url.pathname.endsWith('/events.json') && versie(hit) !== versie(res)) seintje('agenda');
         }

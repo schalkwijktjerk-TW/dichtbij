@@ -278,7 +278,7 @@ const venueOf = e => e.lat.toFixed(3) + ',' + e.lon.toFixed(3);
 const popular = list => mix(list.filter(e => !missed(e) && !e.soldOut), 10, e => score(e) - (isLong(e) ? 12 : 0));
 function small(list, skip){
   const no = new Set(skip.map(evenId)), pops = list.map(popOf).sort((a, b) => a - b), mid = pops[Math.floor(pops.length / 2)];
-  return mix(list.filter(e => !isLong(e) && !missed(e) && !e.soldOut && !no.has(evenId(e)) && popOf(e) <= mid && e.desc && daysOf(e) < OFTEN), 10,
+  return mix(list.filter(e => !isLong(e) && !missed(e) && !e.soldOut && !no.has(evenId(e)) && popOf(e) <= mid && (e.desc || e.d) && daysOf(e) < OFTEN), 10,
     e => (e.img ? 20 : 0) + (e.src !== 'iamsterdam' ? 12 : 0) + (e.price === 0 ? 8 : 0) - Math.min(20, km(e, where) * 2));
 }
 
@@ -475,7 +475,7 @@ const map = new maplibregl.Map({container: 'map', style: 'https://tiles.openfree
     zet($('feed').offsetWidth + stap);
     store.set('side', $('feed').offsetWidth);
   });
-  addEventListener('resize', () => { if (store.get('side')) zet(+store.get('side')); });
+  addEventListener('resize', () => { if (store.get('side')) zet(+store.get('side')); if (mapStale && mapVisible()) updateMap(); });
 })();
 map.addControl(new maplibregl.NavigationControl({showCompass: false}), 'top-right');
 map.addControl({
@@ -510,7 +510,12 @@ function fc(list){
   return {type:'FeatureCollection', features: list.map(g => ({type:'Feature', geometry:{type:'Point', coordinates:[g.lon, g.lat]},
     properties:{id: g.id, c: groupColor(g), n: g.evs.length}}))};
 }
+// Op de telefoon ligt de kaart onder de lijst: alleen bijwerken als hij in beeld is (scheelt rekenwerk per klik).
+const mapVisible = () => tab === 'map' || isWide();
+let mapStale = false;
 function updateMap(){
+  if (!mapVisible()){ mapStale = true; return; }
+  mapStale = false;
   mapGroups = groups(query ? query.evs : filtered());
   map.getSource('pois')?.setData(fc(mapGroups));
   markSelected(selected && mapGroups.find(g => g.id === selected.id) || null);
@@ -640,6 +645,7 @@ function outLinks(e){
 let shownEvent = null;
 function showEvent(e){
   shownEvent = e;
+  if (!agenda.details) loadDetails();
   const k = keyOf(e), route = `https://www.google.com/maps/dir/?api=1&destination=${e.lat},${e.lon}`;
   const many = (byKey.get(k) || []).length > 1;
   const endT = !isLong(e) && !begun(e) && !many && !moreShows(e) && e.end && !e.allDay ? t('until', clock(evEnd(e))) : '';
@@ -901,6 +907,7 @@ async function loadAgenda(quiet = false){
   try {
     const r = await fetch('events.json'), d = await r.json();
     if (!r.ok || !Array.isArray(d.events)) throw new Error('Geen agenda');
+    d.events.forEach((e, i) => { e._di = i; });   // plek in details.json
     d.events = d.events.filter(e => e.title && typeof e.lat === 'number' && typeof e.lon === 'number' && !isNaN(evStart(e)));
     agenda = d; byKey = new Map(); films = new Map(); titleDays = new Map();
     const put = (m, k, e) => m.has(k) ? m.get(k).push(e) : m.set(k, [e]);
@@ -910,13 +917,10 @@ async function loadAgenda(quiet = false){
       const t = normTxt(e.title); if (!titleDays.has(t)) titleDays.set(t, new Set());
       titleDays.get(t).add(e.start.slice(0, 10));
     });
-    // Niet elke bioscoop levert beeld en tekst: leen die van dezelfde film elders.
-    const best = {};
-    const cine = d.events.filter(e => catOf(e) === 'film');
-    for (const e of cine){ const b = best[normTxt(e.title)] ||= {}; b.img ||= e.img; b.desc ||= e.desc; }
-    for (const e of cine){ e.img ||= best[normTxt(e.title)].img; e.desc ||= best[normTxt(e.title)].desc; }
+    borrowFilm(d.events);
     agenda.names = (d.sources || []).filter(v => d.events.some(e => e.src === v.id)).map(v => v.name).join(', ');
     agenda.gen = d.generated ? new Date(d.generated) : null;
+    agenda.details = d.split ? null : true;   // op de site staan beschrijving en links in details.json
     loadState = 'ok';
     migrateSaved();
     if (quiet) return keepScroll(render);
@@ -925,6 +929,32 @@ async function loadAgenda(quiet = false){
   render();
   openFromHash();
   if (agendaNieuw){ agendaNieuw = false; loadAgenda(true); }
+  setTimeout(loadDetails, 0);
+}
+// Niet elke bioscoop levert beeld en tekst: leen die van dezelfde film elders.
+function borrowFilm(evs){
+  const best = {}, cine = evs.filter(e => catOf(e) === 'film');
+  for (const e of cine){ const b = best[normTxt(e.title)] ||= {}; b.img ||= e.img; b.desc ||= e.desc; }
+  for (const e of cine){ e.img ||= best[normTxt(e.title)].img; e.desc ||= best[normTxt(e.title)].desc; }
+}
+// Beschrijving en links staan apart (details.json): de lijst staat er zo sneller, de details komen op de achtergrond.
+function loadDetails(){
+  if (loadState !== 'ok' || agenda.details) return Promise.resolve();
+  const a = agenda, gen = a.generated;
+  const get = url => fetch(url).then(r => r.ok ? r.json() : Promise.reject(new Error('details')));
+  return a.details ||= get('details.json')
+    .then(x => x.generated === gen ? x : get('details.json?v=' + encodeURIComponent(gen)))
+    .then(x => {
+      if (x.generated !== gen) throw new Error('details');
+      for (const e of a.events){
+        const rij = x.d[e._di] || [];
+        x.fields.forEach((k, j) => { if (rij[j]) e[k] = rij[j]; });
+      }
+      borrowFilm(a.events);
+      a.details = true;
+      if (a === agenda && detailOpen && shownEvent){ const y = $('detail').scrollTop; showEvent(shownEvent); $('detail').scrollTop = y; }
+    })
+    .catch(() => { a.details = null; });
 }
 let agendaNieuw = false;
 // De service worker opent de bewaarde agenda direct; staat er online een nieuwere, dan laden we die stil in.
