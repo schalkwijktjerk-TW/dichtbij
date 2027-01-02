@@ -57,8 +57,19 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add events.json crawler/data/cache.json
-          git diff --cached --quiet || { git commit -m "Agenda's bijgewerkt" && git pull --rebase && git push; }
+          # Bovenop de nieuwste main opslaan. Een herhaalde run (Re-run) of een push tijdens de run
+          # botst anders met de agenda van een eerdere run; deze run heeft de verste versie.
+          cp events.json crawler/data/cache.json "$RUNNER_TEMP"/
+          klaar=
+          for poging in 1 2 3; do
+            git fetch -q origin main && git reset -q --hard origin/main
+            cp "$RUNNER_TEMP"/events.json events.json && cp "$RUNNER_TEMP"/cache.json crawler/data/cache.json
+            git add events.json crawler/data/cache.json
+            if git diff --cached --quiet; then klaar=1; break; fi
+            if git commit -q -m "Agenda's bijgewerkt" && git push -q origin HEAD:main; then klaar=1; break; fi
+            sleep 5
+          done
+          [ -n "$klaar" ] || { echo "::error title=Opslaan mislukt::events.json kon niet worden opgeslagen"; exit 1; }
 
       # Alleen de bestanden van de site gaan online, niet de crawler, tests en documentatie.
       - name: Site klaarzetten

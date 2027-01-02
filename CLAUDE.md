@@ -41,7 +41,7 @@ Uitgangspunten:
 - Respecteert robots.txt (ook Crawl-delay bij de filmtheaters en markten), minstens 1 seconde per site, User-Agent `DichtbijBot`.
 
 ### Publiceren
-`.github/workflows/site.yml` draait bij elke push de tests en publiceert alleen de sitebestanden. Elke nacht haalt hij eerst de agenda op en commit `events.json` en `crawler/data/cache.json`.
+`.github/workflows/site.yml` draait bij elke push de tests en publiceert alleen de sitebestanden. Elke nacht haalt hij eerst de agenda op en commit `events.json` en `crawler/data/cache.json`. Het opslaan gebeurt altijd bovenop de nieuwste `main`, zodat ook een herhaalde run (Re-run) of een push tijdens de run niet meer botst.
 
 Lokaal: `python -m http.server` voor de app (niet via file://), `python -m unittest discover -s tests -t .` voor de tests.
 
@@ -61,6 +61,7 @@ Lokaal: `python -m http.server` voor de app (niet via file://), `python -m unitt
 - Theater Bellevue, Frascati, Muziekgebouw aan 't IJ, De Kleine Komedie, Bijlmer Parktheater en Singer Laren weigeren automatische bezoekers (403): eerst toestemming vragen.
 - Nationale Opera & Ballet weert ClaudeBot in robots.txt: net als bij De FilmHallen eerst toestemming vragen.
 - Carré en Vorstin laden hun speeldata pas in de browser (geen speeldata in de pagina). Niet via hun interne koppeling; eerst om een feed vragen.
+- Kriterion staat uit: de site weigert DichtbijBot sinds 30 december 2026 (403). De parser blijft staan; aanzetten zodra Kriterion toestemming geeft. Tot dan komen hun films via I amsterdam.
 - Spant! staat niet aan: de pagina's tonen ook speeldata van andere voorstellingen, zodat tijden niet goed te koppelen zijn.
 
 

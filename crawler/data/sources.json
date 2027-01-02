@@ -12,7 +12,7 @@
   {"id": "anita", "name": "De Nieuwe Anita", "lat": 52.378, "lon": 4.8705, "url": "https://denieuweanita.nl/", "parser": "anita"},
   {"id": "occii", "name": "OCCII", "lat": 52.3523, "lon": 4.8578, "url": "https://occii.org/", "parser": "occii"},
   {"id": "pllek", "name": "Pllek", "lat": 52.4005, "lon": 4.892, "url": "https://pllek.nl/agenda/", "parser": "pllek"},
-  {"id": "kriterion", "name": "Kriterion", "lat": 52.36249, "lon": 4.91067, "url": "https://kriterion.nl/", "parser": "kriterion"},
+  {"id": "kriterion", "name": "Kriterion", "lat": 52.36249, "lon": 4.91067, "url": "https://kriterion.nl/", "parser": "kriterion", "disabled": true, "reason": "Weigert DichtbijBot sinds 30 december 2026 (HTTP 403). Eerst toestemming vragen."},
   {"id": "lab111", "name": "LAB111", "lat": 52.36367, "lon": 4.86725, "url": "https://www.lab111.nl/programma/listview/", "parser": "lab111"},
   {"id": "uitkijk", "name": "De Uitkijk", "lat": 52.36476, "lon": 4.88439, "url": "https://uitkijk.nl/", "parser": "uitkijk"},
   {"id": "cinecenter", "name": "Cinecenter", "lat": 52.36506, "lon": 4.88202, "url": "https://cinecenter.nl/", "parser": "cinecenter"},
