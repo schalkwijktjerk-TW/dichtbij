@@ -1,11 +1,12 @@
 // Service worker: de app opent direct met de bewaarde versie en haalt ondertussen de nieuwste op.
 // Is de agenda veranderd, dan krijgt de app een seintje en laadt hij die stil opnieuw in.
-const VERSION = 'dichtbij-v12';
+const VERSION = 'dichtbij-v13';
 const SHELL = ['./', 'index.html', 'assets/styles.css', 'assets/i18n.js', 'assets/app.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/apple-touch-icon.png'];
 const LIBS = /^https:\/\/(unpkg\.com|fonts\.googleapis\.com|fonts\.gstatic\.com)\//;
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
+  // Altijd vers van het netwerk, niet uit de browsercache: anders kan een nieuwe versie nog oude bestanden bevatten.
+  e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL.map(u => new Request(u, {cache: 'reload'})))).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== VERSION).map(k => caches.delete(k))))

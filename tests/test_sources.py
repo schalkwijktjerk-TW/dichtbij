@@ -12,7 +12,7 @@ class Bronnen(unittest.TestCase):
             self.assertIn(s["parser"], sources.SOURCES)
             if s.get("aggregator"):  # een agenda voor de hele stad heeft geen eigen plek
                 continue
-            self.assertTrue(52.2 < s["lat"] < 52.5 and 4.7 < s["lon"] < 5.1, s["id"])
+            self.assertTrue(50.7 < s["lat"] < 53.6 and 3.3 < s["lon"] < 7.3, s["id"])  # Nederland
 
     def test_crawl_delay_wordt_gevolgd(self):
         rp = web.urllib.robotparser.RobotFileParser()

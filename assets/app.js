@@ -218,11 +218,14 @@ let slides = [];                  // wat er in de kaartrij staat
 function km(a, b){ return Math.hypot((a.lon - b.lon) * 111.32 * Math.cos(b.lat * Math.PI / 180), (a.lat - b.lat) * 110.57); }
 const fmtDist = d => d < 1 ? Math.round(d * 100) * 10 + ' m' : d.toFixed(1).replace('.', DICT[lang].decimal) + ' km';
 // De agenda beslaat nu alleen Amsterdam en omgeving: wie verder weg is, krijgt Amsterdam te zien.
-const isFar = p => km(p, AMS) > FAR_KM;
-const FAR_AMS = {...AMS, auto: true, far: true};
+// Wie ver van elke agenda is, krijgt de dichtstbijzijnde plaats met evenementen. Voor het laden is dat alleen Amsterdam.
+const agendaPlaces = () => loadState === 'ok' ? PLACES.filter(p => placeCount(p) >= MIN_EVENTS) : [AMS];
+const nearestAgenda = p => agendaPlaces().reduce((b, q) => km(p, q) < km(p, b) ? q : b, AMS);
+const isFar = p => km(p, nearestAgenda(p)) > FAR_KM;
+const farFrom = p => ({...nearestAgenda(p), type: 'city', auto: true, far: true});
 const lastLoc = store.get('loc', null);
 let where = !lastLoc || typeof lastLoc.lat !== 'number' || typeof lastLoc.lon !== 'number' ? {...AMS, auto: true}
-  : isFar(lastLoc) ? FAR_AMS : {type: 'me', lat: lastLoc.lat, lon: lastLoc.lon, name: t('aroundMe')};
+  : isFar(lastLoc) ? farFrom(lastLoc) : {type: 'me', lat: lastLoc.lat, lon: lastLoc.lon, name: t('aroundMe')};
 // Deelt iemand de locatie, dan zijn alle afstanden vanaf daar; anders vanaf de gekozen plaats.
 const fromMe = () => !!me || where.type === 'me';
 const origin = () => me || where;
@@ -302,7 +305,7 @@ function small(list, skip){
 const IC = {
   music: '<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>',
   stage: '<path d="M4 4h16v6a8 8 0 0 1-16 0z"/><path d="M9 9h.01M15 9h.01M9 13c1.5 1 4.5 1 6 0"/>',
-  expo: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="m3 16 5-5 4 4 3-3 6 6"/>',
+  expo: '<path d="M3 21h18M5 21V11M9.5 21V11M14.5 21V11M19 21V11M2.5 11h19L12 3.5z"/>',
   fest: '<path d="M5 21V4h12l-2.5 4L17 12H5"/>',
   tour: '<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',
   film: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 5v14M17 5v14M3 12h18"/>',
@@ -422,7 +425,7 @@ function renderFeed(){
   const title = cat === 'all' ? t('title', cap(PERIOD[when]), whereTxt()) : t('catTitle', CAT[cat].label, PERIOD[when]);
   const facts = [t('within', plural(list.length, ...t('event')), Math.round(r), where.type === 'me' ? '' : startName()),
     aud && AUD.find(a => a.id === aud).label.toLowerCase()].filter(Boolean).join(' · ');
-  let html = `<div class="intro"><h1>${esc(title)}</h1>${where.far ? `<p>${esc(t('farNote'))}</p>` : ''}${list.length ? `<p>${esc(facts)}</p>` : ''}${askLocation(t('askLoc'))}</div>`;
+  let html = `<div class="intro"><h1>${esc(title)}</h1>${where.far ? `<p>${esc(t('farNote', where.name))}</p>` : ''}${list.length ? `<p>${esc(facts)}</p>` : ''}${askLocation(t('askLoc'))}</div>`;
   if (list.length) $('status').textContent = title + ': ' + facts;
   if (!list.length){ $('feed').innerHTML = html + emptyHtml() + foot(); return; }
 
@@ -501,6 +504,11 @@ const map = new maplibregl.Map({container: 'map', style: 'https://tiles.openfree
   addEventListener('resize', () => { if (store.get('side')) zet(+store.get('side')); if (mapStale && mapVisible()) updateMap(); });
 })();
 map.addControl(new maplibregl.NavigationControl({showCompass: false}), 'top-right');
+// De kaartvermelding staat ingeklapt achter het i-knopje (ook onderaan de lijst genoemd); MapLibre klapt hem anders bij het openen uit.
+const foldCredit = () => document.querySelectorAll('.maplibregl-ctrl-attrib.maplibregl-compact').forEach(el => {
+  el.classList.remove('maplibregl-compact-show'); el.removeAttribute('open');
+});
+map.once('load', foldCredit); map.once('idle', foldCredit);
 map.addControl({
   onAdd(){
     const box = document.createElement('div');
@@ -1014,7 +1022,7 @@ function locate(manual, then){
     const {latitude: lat, longitude: lon} = pos.coords;
     setMe(lat, lon);
     if (!manual && where.type !== 'me' && !where.auto){ keepScroll(render); return; }
-    const next = isFar(me) ? FAR_AMS : {type: 'me', lat, lon, name: t('aroundMe')};
+    const next = isFar(me) ? farFrom(me) : {type: 'me', lat, lon, name: t('aroundMe')};
     // Is iemand al aan het zoeken of scrollen, onderbreek dat dan niet.
     if (!manual && (query || detailOpen || selected || tab !== 'feed' || $('feed').scrollTop > 40)){ where = next; $('locname').textContent = next.name; return; }
     setWhere(next);
@@ -1071,7 +1079,13 @@ $('feed').addEventListener('click', async e => {
   try { await installEvt.userChoice; } catch {}
   installEvt = null; keepScroll(render);
 });
-if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+if ('serviceWorker' in navigator){
+  addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+  // Staat er een nieuwe versie van de app klaar, dan één keer herladen: zo zie je die meteen en niet pas de keer erna.
+  const hadSW = !!navigator.serviceWorker.controller;
+  let herladen = false;
+  navigator.serviceWorker.addEventListener('controllerchange', () => { if (hadSW && !herladen && !detailOpen){ herladen = true; location.reload(); } });
+}
 
 // ---------- taal wisselen ----------
 function setLang(l){
@@ -1108,6 +1122,7 @@ async function loadAgenda(quiet = false){
     agenda.details = d.split ? null : true;   // op de site staan beschrijving en links in details.json
     loadState = 'ok';
     migrateSaved();
+    if (where.far && lastLoc){ const p = me || lastLoc; where = isFar(p) ? farFrom(p) : {type: 'me', lat: p.lat, lon: p.lon, name: t('aroundMe')}; $('locname').textContent = where.name; }
     if (quiet) return keepScroll(render);
     fitWhere(false);
   } catch { if (quiet) return; loadState = 'error'; }

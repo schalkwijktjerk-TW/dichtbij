@@ -2,13 +2,14 @@
 
 Alleen feiten (titel, datum, tijd, prijs, link) van de eigen site van de zaal, met robots.txt en DichtbijBot.
 """
+import html
 import re
 import urllib.parse
-from datetime import datetime
+from datetime import datetime, timedelta
 
 from .. import web
 from ..pages import detail, per_pagina
-from ..parsing import AMS, clean, fout, image_of, is_event, iso, jsonld, price_of, short, sold_out
+from ..parsing import AMS, clean, fout, image_of, is_event, iso, jsonld, nu, price_of, short, sold_out, wall
 
 
 def _iso(s):
@@ -23,8 +24,15 @@ def _meta(page, prop):
     return clean(m.group(1)) if m else ""
 
 
-def ld_alle(page, url, stad=None):
-    """Alle schema.org-evenementen op een pagina (een voorstelling met meer speeldata)."""
+# schema.org-soort van een evenement naar de soort die categories.py kent.
+LD_KIND = {"MusicEvent": "Concert", "TheaterEvent": "Voorstelling", "ComedyEvent": "Voorstelling", "DanceEvent": "Voorstelling",
+           "ScreeningEvent": "Film", "ExhibitionEvent": "Expositie", "Festival": "Festival"}
+
+
+def ld_alle(page, url, stad=None, klok=False):
+    """Alle schema.org-evenementen op een pagina (een voorstelling met meer speeldata).
+    klok: de tijd staat er als UTC maar is Amsterdamse kloktijd (zoals bij I amsterdam)."""
+    tijd = wall if klok else _iso
     out = []
     for e in (o for o in jsonld(page) if is_event(o)):
         if not e.get("startDate"):
@@ -36,8 +44,10 @@ def ld_alle(page, url, stad=None):
         plaats = addr.get("addressLocality", "") if isinstance(addr, dict) else str(addr)
         if stad and plaats and stad.lower() not in plaats.lower():
             continue  # op tournee
-        out.append({"title": clean(e.get("name")), "start": _iso(e["startDate"]),
-                    "end": _iso(e["endDate"]) if e.get("endDate") else None, "url": url,
+        soort = e.get("@type")
+        soort = next((LD_KIND[x] for x in (soort if isinstance(soort, list) else [soort]) if x in LD_KIND), None)
+        out.append({"title": clean(html.unescape(e.get("name") or "")), "start": tijd(e["startDate"]),
+                    "end": tijd(e["endDate"]) if e.get("endDate") else None, "url": url, "kind": soort,
                     "price": price_of(e.get("offers")), "soldOut": sold_out(e.get("offers")),
                     "img": image_of(e.get("image")) or image_of(_meta(page, "image")),
                     "desc": short(e.get("description") or _meta(page, "description"))})
@@ -117,3 +127,34 @@ def s_meervaart(v):
     for u in urls:
         out += per_pagina(u, ld_alle)
     return _met_plek(out, v)
+
+
+def _links(v):
+    """Evenementpagina's van een podium: uit de agendapagina, of (met "sitemap") uit de nieuwste sitemapbestanden."""
+    if v.get("sitemap"):
+        subs = [u for u in re.findall(r"<loc>\s*([^<\s]+)", web.fetch(v["sitemap"])) if re.search(v.get("files", "."), u)]
+        grens = (nu() - timedelta(days=120)).date().isoformat()
+        items = []
+        for sm in subs[-v.get("nfiles", 2):]:
+            for blok in re.findall(r"<url>(.*?)</url>", web.fetch(sm), re.S):
+                loc = re.search(r"<loc>\s*([^<\s]+)", blok)
+                lm = re.search(r"<lastmod>([^<]+)", blok)
+                if loc and re.search(v["match"], loc.group(1)) and (lm.group(1) if lm else "9") >= grens:
+                    items.append((lm.group(1) if lm else "", loc.group(1)))
+        return [u for _, u in sorted(items, reverse=True)]
+    urls = []
+    for page in v.get("pages") or [v["url"]]:
+        urls += [urllib.parse.urljoin(page, u) for u in re.findall(r'href="([^"#]+)"', web.fetch(page))]
+    return [u for u in dict.fromkeys(urls) if re.search(v["match"], u)]
+
+
+def s_ldlijst(v):
+    """Algemeen: een podium waarvan elke evenementpagina schema.org-gegevens heeft. In sources.json: match (welke links),
+    eventueel sitemap en files, max (aantal pagina's), klok (tijd als UTC maar eigenlijk kloktijd), city en kind."""
+    urls = _links(v)[:v.get("max", 150)]
+    if not urls:
+        fout(v, "geen evenementen in de agenda")
+    out = []
+    for u in urls:
+        out += per_pagina(u, lambda page, url: ld_alle(page, url, klok=v.get("klok", False)))
+    return [dict(e, place=v["name"], city=v.get("city"), kind=e.get("kind") or v.get("kind")) for e in out]

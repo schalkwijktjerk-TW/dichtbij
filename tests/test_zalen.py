@@ -36,6 +36,23 @@ class Zalen(unittest.TestCase):
                          [("Titanique", "2027-02-27T15:00+01:00", 35.0), ("Titanique", "2027-02-27T20:00+01:00", 35.0)])
         self.assertTrue(es[1]["tickets"].endswith("/2/"))
 
+    def test_kloktijd_en_soort(self):
+        page = ld({"@type": "MusicEvent", "name": "Music Saves &amp;#038; Ukraine", "startDate": "2027-01-19T20:00:00+00:00"},
+                  {"@type": "TheaterEvent", "name": "Buurman", "startDate": "2027-01-02T15:30:00+01:00"})
+        es = zalen.ld_alle(page, "u", klok=True)
+        self.assertEqual(es[0]["start"], "2027-01-19T20:00+01:00")  # kloktijd, niet 21:00
+        self.assertEqual(es[0]["title"], "Music Saves & Ukraine")
+        self.assertEqual([e["kind"] for e in es], ["Concert", "Voorstelling"])
+
+    def test_ldlijst_zet_plek_en_stad(self):
+        from unittest import mock
+        detail = ld({"@type": "MusicEvent", "name": "WENDE", "startDate": "2027-03-05T20:00", "location": {"name": "Grolsch Zaal"}})
+        paginas = {"https://p/agenda": '<a href="/event/wende/">x</a><a href="/over/">y</a>', "https://p/event/wende/": detail}
+        v = {"id": "p", "name": "Paard", "city": "Den Haag", "url": "https://p/agenda", "match": "/event/[^/]+/$", "kind": "Concert"}
+        with mock.patch.object(zalen.web, "fetch", lambda u: paginas[u]), mock.patch.dict(zalen.per_pagina.__globals__["cache"], {}, clear=True):
+            es = zalen.s_ldlijst(v)
+        self.assertEqual([(e["title"], e["place"], e["city"], e["start"]) for e in es], [("WENDE", "Paard", "Den Haag", "2027-03-05T20:00+01:00")])
+
 
 if __name__ == "__main__":
     unittest.main()

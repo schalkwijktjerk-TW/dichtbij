@@ -29,7 +29,7 @@ const DICT = {
     todayComma: 'Vandaag, ', tomorrowComma: 'Morgen, ', until: t => ` tot ${t}`, nowAndLater: 'Nu en later', fromTime: t => `vanaf ${t}`,
     // prijs en plaats
     free: 'Gratis', fromPrice: p => `vanaf € ${p}`, soldOut: 'Uitverkocht', inCinemas: n => `Draait in ${n} bioscopen`,
-    aroundMe: 'Rond mij', aroundYou: 'rond jou', inPlace: p => `in ${p}`, centre: 'het centrum', farNote: 'Je bent verder weg, daarom zie je Amsterdam.',
+    aroundMe: 'Rond mij', aroundYou: 'rond jou', inPlace: p => `in ${p}`, centre: 'het centrum', farNote: p => `Je bent verder weg, daarom zie je ${p}.`,
     event: ['evenement', 'evenementen'], result: ['resultaat', 'resultaten'],
     within: (n, r, from) => `${n} binnen ${r} km${from ? ' van ' + from : ''}`, fromYou: ' van jou', fromPlace: p => ` vanaf ${p}`,
     // Ontdekken
@@ -77,7 +77,7 @@ const DICT = {
     nowThrough: d => `Now, until ${d}`, andLater: ' and later', and: ' and ', stillThrough: d => `Until ${d}`, through: d => `until ${d}`, range: (a, b) => `${a} to ${b}`,
     todayComma: 'Today, ', tomorrowComma: 'Tomorrow, ', until: t => ` until ${t}`, nowAndLater: 'Now and later', fromTime: t => `from ${t}`,
     free: 'Free', fromPrice: p => `from €${p}`, soldOut: 'Sold out', inCinemas: n => `Showing in ${n} cinemas`,
-    aroundMe: 'Near me', aroundYou: 'near you', inPlace: p => `in ${p}`, centre: 'the centre', farNote: 'You are further away, so you see Amsterdam.',
+    aroundMe: 'Near me', aroundYou: 'near you', inPlace: p => `in ${p}`, centre: 'the centre', farNote: p => `You are further away, so you see ${p}.`,
     event: ['event', 'events'], result: ['result', 'results'],
     within: (n, r, from) => `${n} within ${r} km${from ? ' of ' + from : ''}`, fromYou: ' from you', fromPlace: p => ` from ${p}`,
     install: 'Install Dichtbij as an app', sources: 'Sources: ', updated: d => `; updated ${d}`, mapCredit: 'Map: OpenFreeMap, © OpenStreetMap contributors.',
