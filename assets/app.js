@@ -125,8 +125,8 @@ function fmtWhen(e, withDay = true){
   return withDay && !begun(e) ? dayWd(evStart(e)) + ', ' + timeOf(e).toLowerCase() : timeOf(e);
 }
 function dayLabel(d){
-  const t = new Date(); t.setHours(0, 0, 0, 0);
-  const diff = Math.round((new Date(d.getFullYear(), d.getMonth(), d.getDate()) - t) / 864e5);
+  const now = new Date(); now.setHours(0, 0, 0, 0);
+  const diff = Math.round((new Date(d.getFullYear(), d.getMonth(), d.getDate()) - now) / 864e5);
   const s = fmt('dl', {weekday:'long', day:'numeric', month:'long'}).format(d);
   return diff <= 0 ? t('todayComma') + s : diff === 1 ? t('tomorrowComma') + s : s.charAt(0).toUpperCase() + s.slice(1);
 }
