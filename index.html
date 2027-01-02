@@ -33,15 +33,15 @@
 
 <header id="top">
   <div id="row">
-    <button id="loc" type="button" aria-label="Locatie kiezen" data-i18n-aria="chooseLoc"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span id="locname">Rond mij</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m6 9 6 6 6-6"/></svg></button>
+    <button id="loc" type="button" data-menu="loc" aria-haspopup="menu" aria-expanded="false" aria-label="Locatie kiezen" data-i18n-aria="chooseLoc"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span id="locname">Rond mij</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m6 9 6 6 6-6"/></svg></button>
+    <button id="langbtn" type="button" data-menu="lang" aria-haspopup="menu" aria-expanded="false" aria-label="Taal kiezen" data-i18n-aria="chooseLang"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span id="langcode">NL</span></button>
     <form id="search" role="search">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
       <input id="q" type="search" placeholder="Zoek evenement" data-i18n-ph="searchPh" autocomplete="off" enterkeyhint="search" aria-label="Zoek een evenement" data-i18n-aria="searchLabel">
       <button type="button" id="clear" aria-label="Zoekopdracht wissen" data-i18n-aria="clearSearch"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
     </form>
   </div>
-  <div id="when" role="group" aria-label="Wanneer" data-i18n-aria="whenLabel"></div>
-  <div id="types" role="group" aria-label="Soort" data-i18n-aria="typeLabel"></div>
+  <div id="bar" role="toolbar" aria-label="Filters"></div>
 </header>
 
 <main id="feed"></main>
@@ -58,28 +58,19 @@
 
 <section id="detail" role="dialog" aria-modal="true" aria-label="Details" data-i18n-aria="details"></section>
 
-<div id="locsheet" class="sheet" role="dialog" aria-modal="true" aria-labelledby="loctitle">
+<div id="datesheet" class="sheet" role="dialog" aria-modal="true" aria-labelledby="dtitle">
   <div>
-    <h3 id="loctitle" data-i18n="locTitle">Waar wil je kijken?</h3>
-    <button class="opt" type="button" data-loc="me"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.5" fill="currentColor"/><path d="M12 1v4M12 19v4M1 12h4M19 12h4"/></svg><span data-i18n="myLoc">Mijn locatie</span></button>
-    <button class="opt" type="button" data-loc="ams"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 21V9l8-6 8 6v12M9 21v-6h6v6"/></svg>Amsterdam</button>
-    <button class="opt" type="button" data-loc="amv"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 21V9l8-6 8 6v12M9 21v-6h6v6"/></svg>Amstelveen</button>
-    <button class="opt" type="button" data-loc="aal"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 21V9l8-6 8 6v12M9 21v-6h6v6"/></svg>Aalsmeer</button>
-    <form id="placeform">
-      <input id="placeq" type="search" placeholder="Andere plaats of adres" data-i18n-ph="otherPlace" autocomplete="off" aria-label="Andere plaats of adres" data-i18n-aria="otherPlace">
-      <button type="submit" data-i18n="choose">Kies</button>
-    </form>
-    <h4 class="langh" data-i18n="language">Taal</h4>
-    <div class="seg" id="langseg"><button type="button" data-lang="nl" aria-pressed="false">Nederlands</button><button type="button" data-lang="en" aria-pressed="false">English</button></div>
+    <h3 id="dtitle" data-i18n="dateTitle">Kies een datum</h3>
+    <div class="seg" id="dmode"><button type="button" data-dmode="one" aria-pressed="true" data-i18n="onDay">Op één dag</button><button type="button" data-dmode="range" aria-pressed="false" data-i18n="fromTo">Van t/m</button></div>
+    <div class="drow">
+      <label><span id="dfromlbl">Op</span><input type="date" id="dfrom"></label>
+      <label id="dtobox" hidden><span data-i18n="dateTo">Tot en met</span><input type="date" id="dto"></label>
+    </div>
+    <button type="button" class="dgo" id="dgo" data-i18n="showDates">Toon</button>
   </div>
 </div>
 
-<div id="fsheet" class="sheet" role="dialog" aria-modal="true" aria-labelledby="fst">
-  <div>
-    <h3 id="fst" data-i18n="forWhomQ">Voor wie?</h3>
-    <div class="seg" id="faud"></div>
-  </div>
-</div>
+<div id="menu" role="menu" hidden></div>
 
 <div id="toast" role="status"></div>
 

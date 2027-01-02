@@ -16,17 +16,21 @@ Uitgangspunten:
 ### App (`index.html`, `assets/`)
 - Statisch, zonder build-stap. MapLibre GL JS 5.24.0 met OpenFreeMap-tegels. Alle gedrag staat in `assets/app.js`, de stijl in `assets/styles.css`.
 - Onderbalk met Ontdekken, Kaart en Bewaard. Vanaf 900px lijst links en kaart rechts; de lijst is standaard 36% van het scherm (420 tot 640px) en met de muis breder of smaller te slepen aan de rand (`#resizer`, onthouden als `side`, dubbelklik zet terug).
-- Periode bovenaan: Vandaag, Morgen, Dit weekend, 2 weken, Alle data. Standaard vandaag, op vrijdag en zaterdag het weekend, na 21:00 morgen.
-- Soorten als chips op basis van `cat`, plus "Voor wie".
+- Bovenaan: plaatsknop (`#loc`), taalknop (`#langbtn`) en zoeken. Daaronder één filterbalk (`#bar`) met keuzemenu's Wanneer, Categorie en Voor wie (werking naar voorbeeld van ticketapps, eigen uiterlijk). Links verschijnt "Wis filters" zodra er iets anders dan de start gekozen is; dat zet terug naar vandaag, alles, iedereen en laat de plaats staan. Menu's: één `#menu`-element, `openMenu(id, knop)`, inhoud uit `menuHtml()`.
+- Start: vandaag, alle soorten, iedereen; zonder gedeelde locatie Amsterdam centrum (vragenlijst januari 2027). Keuzes van dezelfde dag blijven bewaard (`keuze`).
+- Wanneer: Vandaag, Morgen, Dit weekend, 2 weken, Alle data, en "Kies een datum": een kalender (`#datesheet`) voor één dag of van t/m (`when = 'date'`, `dates = {from, to}`).
+- Plaatsmenu: Mijn locatie, Kies op de kaart (vizier en "Hier kijken"), de plaatsen uit `PLACES` met minstens 3 evenementen binnen 4 km, en zoeken. Grote steden zonder evenementen tonen "Nog geen agenda"; een onbekende plaats zoekt via OpenStreetMap.
 - Volgorde onder Alles: Populair, Tentoonstellingen, agenda per dag (op tijd of populariteit), Klein en bijzonder, In de bioscoop, doorlopend.
 - Dezelfde film op een dag is één regel met de bioscopen in het detail.
 - Deellinks `#e/<code>`: hash van URL en datum; oude links blijven werken.
 - Knoppen in het detail (`outLinks()`): eerst kaartverkoop (`tickets`) en eigen website (`web`) van het evenement, de agenda waar we het vonden alleen als klein bronregeltje (geen knop, dat lijkt op sponsoring). `url` blijft de sleutel voor delen en ontdubbelen.
-- Tweetalig (Nederlands en Engels): alle teksten staan in `assets/i18n.js` (`DICT.nl` en `DICT.en`) en lopen via `t('sleutel', ...)` in `app.js`; vaste teksten in `index.html` hebben `data-i18n`, `data-i18n-ph` of `data-i18n-aria`. Taal volgt de telefoon (Nederlands als die ergens `nl` noemt, anders Engels), te wisselen in het locatiemenu en onderaan de lijst; keuze in localStorage (`lang`). Titels en beschrijvingen van evenementen worden niet vertaald. Nieuwe tekst toevoegen: in beide talen in `i18n.js`.
+- Talen: Nederlands en Engels volledig; Duits, Frans, Spaans, Italiaans, Portugees, Pools, Turks en Chinees voor knoppen en menu's (`MORE` in `assets/i18n.js`), de rest valt terug op Engels. Alle teksten lopen via `t('sleutel', ...)`; vaste teksten in `index.html` hebben `data-i18n`, `data-i18n-ph` of `data-i18n-aria`. Taal volgt de telefoon (Nederlands als die ergens `nl` noemt, anders de eerste taal die we hebben, anders Engels), te wisselen met de taalknop; keuze in localStorage (`lang`). Titels en beschrijvingen van evenementen worden niet vertaald. Nieuwe tekst: minstens in Nederlands en Engels, en in de andere talen als het een knop of menu is.
 - PWA: `manifest.webmanifest`, `sw.js` (verhoog `VERSION` bij wijzigingen aan de app).
 - Snelheid: de service worker geeft eerst de bewaarde versie (app en agenda) en haalt ondertussen de nieuwste op. Is `events.json` veranderd (ETag), dan stuurt hij een bericht en laadt de app de agenda stil opnieuw in (`loadAgenda(true)`), met behoud van de scrollpositie. Een nieuwe app-versie is daardoor pas bij het volgende openen zichtbaar. `index.html` laadt `events.json` vooraf (preload) en het lettertype zonder te blokkeren. Datumopmaak gaat via vaste `Intl.DateTimeFormat`-objecten (`fmt()`), knoppenbalken worden alleen opnieuw getekend als ze veranderen (`setHtml()`).
 - Online staat een kleine agenda: bij het publiceren splitst `python -m crawler.site _site` het volledige `events.json` in `events.json` zonder `desc`, `web` en `tickets` (met `split: true` en `d: 1` als er een beschrijving is) en `details.json` (per evenement op dezelfde plek, met `generated` als controle). De app haalt `details.json` op de achtergrond op (`loadDetails()`) en vult een open detail daarna aan. In de repository en lokaal blijft `events.json` volledig; de app werkt met beide.
 - Op de telefoon ligt de kaart onder de lijst: `updateMap()` doet pas iets als de kaart in beeld komt (`mapVisible()`).
+- Kaart: elke plek is een rondje in de kleur van de soort met het icoon uit de lijst (`markerImages()`, laag `pts`); meer soorten op één plek is een rode kalender, een getal rechtsboven telt de evenementen. Clusters vallen vanaf zoom 14 uiteen. Naar de kaart gaan centreert op de gekozen plaats als die veranderd is. Je eigen locatie is een blauwe stip als je die deelt.
+- In het detail staat de bron klein onderaan. "Populair" staat ook binnen een soort (vanaf 4 evenementen).
 
 ### Crawler (`crawler/`, draaien met `python -m crawler`)
 - Alleen de Python-standaardbibliotheek. Bronnen staan in `crawler/data/sources.json`, parsers per soort in `crawler/sources/`.
@@ -48,7 +52,7 @@ Lokaal: `python -m http.server` voor de app (niet via file://), `python -m unitt
 ## Bewuste keuzes
 
 - Samenwerken: het werk van beide oprichters is uitgangspunt. Niets van elkaar verwijderen of terugdraaien zonder overleg; bouw voort op de laatste versie (eerst `git pull`).
-- De app blijft tweetalig (Nederlands en Engels), met automatische taalkeuze op basis van de telefoon. Nieuwe teksten altijd in beide talen toevoegen in `assets/i18n.js`.
+- De app is meertalig met automatische taalkeuze op basis van de telefoon. Nederlands en Engels altijd volledig; nieuwe teksten minstens in die twee talen toevoegen in `assets/i18n.js`.
 
 - Geen interne API's van sites gebruiken (bijvoorbeeld de GraphQL-koppeling van Paradiso met ingebouwde token). Alleen publieke pagina's, sitemaps en open koppelingen.
 - Sites die automatische bezoekers blokkeren (Bitterzoet) laten we weg tot er toestemming is.

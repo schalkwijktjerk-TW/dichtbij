@@ -13,29 +13,15 @@ svg{display:block}
 body[data-tab=map] #top{background:transparent;pointer-events:none}
 body[data-tab=map] #top>*{pointer-events:auto}
 #row{display:flex;gap:8px;align-items:center}
-#loc{flex:none;display:flex;align-items:center;gap:4px;height:44px;padding:0 10px 0 12px;border-radius:22px;background:var(--soft);font-weight:700;font-size:15px;max-width:44%}
+#loc{flex:none;display:flex;align-items:center;gap:4px;height:44px;padding:0 10px 0 12px;border-radius:22px;background:var(--soft);font-weight:700;font-size:15px;max-width:50%}
+#langbtn{flex:none;display:flex;align-items:center;gap:4px;height:44px;padding:0 10px;border-radius:22px;background:var(--soft);font-weight:700;font-size:13px}
 #loc span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #loc svg{flex:none}
-body[data-tab=map] #loc,body[data-tab=map] #search{background:var(--bg);box-shadow:var(--shadow)}
-#search{flex:1;display:flex;align-items:center;gap:4px;height:44px;padding:0 4px 0 12px;border-radius:22px;background:var(--soft)}
+body[data-tab=map] #loc,body[data-tab=map] #langbtn,body[data-tab=map] #search{background:var(--bg);box-shadow:var(--shadow)}
+#search{flex:1;min-width:0;display:flex;align-items:center;gap:4px;height:44px;padding:0 4px 0 12px;border-radius:22px;background:var(--soft)}
 #search svg{flex:none;color:var(--mute)}
-#q{flex:1;height:100%;border:0;background:transparent;font-size:16px;outline:none}
+#q{flex:1;min-width:0;height:100%;border:0;background:transparent;font-size:16px;outline:none}
 #clear{display:none;place-items:center;width:36px;height:36px;border-radius:50%}
-#when{display:flex;justify-content:space-between;overflow-x:auto;scrollbar-width:none;margin:4px -12px 0;padding:0 6px;border-bottom:1px solid var(--line)}
-#when button{position:relative;flex:none;height:44px;padding:0 6px;font-size:15px;font-weight:700;color:var(--mute);white-space:nowrap}
-#when button[aria-pressed=true]{color:var(--ink);font-weight:800}
-#when button[aria-pressed=true]::after{content:"";position:absolute;left:6px;right:6px;bottom:0;height:3px;border-radius:3px 3px 0 0;background:var(--acc)}
-body[data-tab=map] #when{margin:8px 0 0;border:0;border-radius:22px;background:var(--bg);box-shadow:var(--shadow)}
-body[data-tab=map] #when button{padding:0 5px;font-size:14px}
-#types{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:3px 12px;margin:0 -12px}
-#when::-webkit-scrollbar,#types::-webkit-scrollbar{display:none}
-#when button:focus-visible,#types .chip:focus-visible{outline-offset:-3px}
-.chip{flex:none;display:flex;align-items:center;height:44px;white-space:nowrap}
-.chip>span{display:flex;align-items:center;gap:6px;height:34px;padding:0 13px;border-radius:17px;border:1px solid var(--line);background:var(--bg);font-size:14px;font-weight:600}
-.chip i{width:9px;height:9px;border-radius:50%;background:var(--c)}
-body[data-tab=map] .chip>span{border-color:transparent;box-shadow:0 2px 8px rgba(0,0,0,.15)}
-.chip[aria-pressed=true]>span{background:var(--ink);border-color:var(--ink);color:var(--bg)}
-.chip[aria-pressed=true] i{box-shadow:0 0 0 2px var(--bg)}
 
 /* lijst (Ontdekken en Bewaard) */
 #feed{position:fixed;z-index:3;inset:0;overflow-y:auto;overscroll-behavior:contain;background:var(--bg);padding:var(--top) 0 calc(var(--tabs) + env(safe-area-inset-bottom) + 16px)}
@@ -167,10 +153,8 @@ body:not([data-tab=map]) #maphint{display:none}
   #top{right:auto;width:var(--side)}
   #feed{right:auto;width:var(--side);display:block!important;border-right:1px solid var(--line);padding-bottom:calc(var(--tabs) + 16px)}
   body[data-tab=map] #top{background:var(--bg);pointer-events:auto}
-  body[data-tab=map] #loc,body[data-tab=map] #search{background:var(--soft);box-shadow:none}
-  body[data-tab=map] .chip>span{border-color:var(--line);box-shadow:none}
-  body[data-tab=map] #when{margin:4px -12px 0;border-bottom:1px solid var(--line);border-radius:0;box-shadow:none}
-  body[data-tab=map] #when button{padding:0 6px;font-size:15px}
+  body[data-tab=map] #loc,body[data-tab=map] #langbtn,body[data-tab=map] #search{background:var(--soft);box-shadow:none}
+  body[data-tab=map] .fb{box-shadow:none;border-color:var(--line)}
   .hrow{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
   .hrow::-webkit-scrollbar{display:block}
   .hrow.feat>.big{width:260px}
@@ -194,5 +178,35 @@ body:not([data-tab=map]) #maphint{display:none}
 .maplibregl-ctrl-group button.findme{width:44px;height:44px;display:grid;place-items:center}
 
 /* taalkeuze */
-.langh{margin:16px 0 8px;font-size:15px;color:var(--mute)}
-.langlink{margin-top:8px;padding:6px 0;font-size:13px;font-weight:600;color:var(--ink);text-decoration:underline}
+
+/* Filterbalk: keuzemenu's voor Wanneer, Categorie en Voor wie; links Wis filters zodra er iets gekozen is. */
+#bar{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:8px 12px 8px;margin:0 -12px;border-bottom:1px solid var(--line)}
+#bar::-webkit-scrollbar{display:none}
+body[data-tab=map] #bar{border-bottom:0}
+.fb{flex:none;display:flex;align-items:center;gap:6px;height:40px;padding:0 12px;border-radius:20px;border:1px solid var(--line);background:var(--bg);font-size:14px;font-weight:700;white-space:nowrap}
+.fb svg{flex:none}
+.fb.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.fb.clear{background:var(--soft);border-color:var(--soft)}
+body[data-tab=map] .fb{border-color:transparent;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+#menu{position:fixed;z-index:20;min-width:220px;overflow-y:auto;padding:6px;border-radius:16px;background:var(--bg);box-shadow:0 10px 36px rgba(0,0,0,.28);border:1px solid var(--line)}
+#menu[hidden]{display:none}
+#menu button{display:flex;align-items:center;gap:8px;width:100%;min-height:44px;padding:0 10px;border-radius:10px;font-size:15px;font-weight:600;text-align:left}
+#menu button:hover,#menu button:focus-visible{background:var(--soft)}
+#menu button[disabled]{color:var(--mute);cursor:default}
+#menu button[disabled]:hover{background:none}
+#menu button small{margin-left:auto;font-size:12px;font-weight:600;color:var(--mute);white-space:nowrap}
+#menu .ck{flex:none;width:16px;display:grid;place-items:center;color:var(--acc)}
+#menu .ml{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#menu [aria-checked=true] .ml{font-weight:800}
+#menu .dot{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--c);color:#fff}
+#menu hr{border:0;border-top:1px solid var(--line);margin:6px 4px}
+#cityform{display:flex;align-items:center;gap:6px;height:44px;margin:2px 0 0;padding:0 10px;border-radius:10px;background:var(--soft);color:var(--mute)}
+#cityform input{flex:1;min-width:0;height:100%;border:0;background:none;font:inherit;font-size:16px;color:var(--ink);outline:none}
+/* Kalender */
+.drow{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0}
+.drow label{flex:1;min-width:140px;display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:700;color:var(--mute)}
+.drow label[hidden]{display:none}
+.drow input{height:46px;border:1px solid var(--line);border-radius:12px;padding:0 10px;background:var(--bg);color:var(--ink);font:inherit;font-size:16px}
+.dgo{width:100%;height:48px;border-radius:24px;background:var(--acc);color:#fff;font-weight:800;font-size:16px}
+/* Kiezen op de kaart: een vizier in het midden */
+body.picking #map::after{content:"";position:absolute;left:50%;top:50%;width:28px;height:28px;margin:-14px 0 0 -14px;border:3px solid var(--acc);border-radius:50%;box-shadow:0 0 0 4px rgba(255,255,255,.8);pointer-events:none;z-index:2}

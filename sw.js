@@ -1,6 +1,6 @@
 // Service worker: de app opent direct met de bewaarde versie en haalt ondertussen de nieuwste op.
 // Is de agenda veranderd, dan krijgt de app een seintje en laadt hij die stil opnieuw in.
-const VERSION = 'dichtbij-v11';
+const VERSION = 'dichtbij-v12';
 const SHELL = ['./', 'index.html', 'assets/styles.css', 'assets/i18n.js', 'assets/app.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/apple-touch-icon.png'];
 const LIBS = /^https:\/\/(unpkg\.com|fonts\.googleapis\.com|fonts\.gstatic\.com)\//;
 
